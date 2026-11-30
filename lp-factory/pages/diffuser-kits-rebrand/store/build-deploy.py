@@ -107,9 +107,10 @@ CART = r'''
       var u={},n=0;(c.items||[]).forEach(function(l){if(mine.indexOf(l.variant_id)>-1){u[l.key]=0;n++}});
       return n?post('/cart/update.js',{updates:u}):0;
     }).then(function(){return post('/cart/add.js',{items:items})}).then(function(){
-      /* owner 2026-11-30: "Make all the pages go to drawer". The theme's cart drawer reloads and opens with the kit in it;
-         without the drawer, the cart page opens it. The channel pixel sends AddToCart right after /cart/add.js. */
-      setTimeout(function(){setBusy(false);if(!(window.MCCart&&window.MCCart.open()))location.href='/cart'},500);
+      /* owner 2026-11-30: "Make all the pages go to drawer". The theme's cart drawer reloads and opens with the kit in it.
+         On a theme without that drawer the page goes straight to checkout, as before. The channel pixel sends AddToCart
+         right after /cart/add.js. */
+      setTimeout(function(){if(window.MCCart&&window.MCCart.open()){setBusy(false);return}location.href='/checkout'},800);
     }).catch(function(){setBusy(false);say('Something went wrong adding to your cart. Please try again.')});
   }
   if(!CFG.plans){st.freq=0;var s3=$('#step3');if(s3)s3.hidden=true;

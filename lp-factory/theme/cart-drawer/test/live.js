@@ -12,7 +12,8 @@ const TRACK = [['meta', /facebook\.com\/tr|connect\.facebook\.net/], ['triplewha
     pg.on('pageerror', (e) => { if (/mcc|MCCart|cart-drawer/i.test(e.stack || '')) pg.errs.push(e.message); });
     if (process.env.PREVIEW) { await pg.goto(SITE + '/?preview_theme_id=' + process.env.PREVIEW + '&pb=0', { waitUntil: 'domcontentloaded', timeout: 60000 }); say('theme in this browser: ' + JSON.stringify(await pg.evaluate(() => window.Shopify && Shopify.theme && { id: Shopify.theme.id, name: Shopify.theme.name, role: Shopify.theme.role }))); }
     return pg; }
-  const api = (pg, path, body) => pg.evaluate(async ([p, b]) => { const r = await fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b || {}) }); let j = null; try { j = await r.json(); } catch (e) {} return { status: r.status, j }; }, [path, body]);
+  const api = async (pg, path, body) => { await pg.waitForTimeout(PACE); return api1(pg, path, body); };
+  const api1 = (pg, path, body) => pg.evaluate(async ([p, b]) => { const r = await fetch(p, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b || {}) }); let j = null; try { j = await r.json(); } catch (e) {} return { status: r.status, j }; }, [path, body]);
   const cart1 = (pg) => pg.evaluate(async () => { const c = await (await fetch('/cart.js', { headers: { Accept: 'application/json' } })).json(); return { total: c.total_price, n: c.item_count, items: c.items.map((i) => ({ v: i.variant_id, q: i.quantity, line: i.final_line_price, plan: i.selling_plan_allocation ? i.selling_plan_allocation.selling_plan.id : 0, disc: (i.line_level_discount_allocations || []).map((d) => d.discount_application && d.discount_application.title) })) }; });
   // human pace between cart reads; if the store answers with a page in place of the cart (its bot check), wait once, then stop: the check is not worked around
   const cart = async (pg) => { await pg.waitForTimeout(1500); try { return await cart1(pg); } catch (e) { say('  (the store answered a cart read with a page, waiting 45 s once)'); await pg.waitForTimeout(45000); return cart1(pg); } };
@@ -22,7 +23,8 @@ const TRACK = [['meta', /facebook\.com\/tr|connect\.facebook\.net/], ['triplewha
       footGap: ft ? Math.round(r.bottom - R(ft).bottom) : null, footH: ft ? Math.round(R(ft).height) : null, terms: terms ? { h: Math.round(R(terms).height), html: terms.innerHTML.replace(/\s+/g, ' ').slice(0, 160) } : null, fast: fast ? { h: Math.round(R(fast).height), kids: fast.querySelectorAll('*').length, html: fast.innerHTML.replace(/\s+/g, ' ').slice(0, 200) } : null,
       thumbs: [...d.querySelectorAll('.mcc-thumb img, .mcc-up img')].filter((i) => i.complete && !i.naturalWidth).length, over: document.documentElement.scrollWidth - innerWidth, text: d.innerText }; });
   const settle = async (pg) => { await pg.waitForTimeout(250); await pg.waitForFunction(() => !document.getElementById('cart-drawer').classList.contains('mcc-busy'), null, { timeout: 20000 }); await pg.waitForTimeout(700); };
-  const tap = async (pg, sel) => { await pg.locator('#cart-drawer ' + sel).first().click(); await settle(pg); };
+  const PACE = +process.env.PACE || 0;   // extra pause before each cart action, to stay at a person's pace
+  const tap = async (pg, sel) => { await pg.waitForTimeout(PACE); await pg.locator('#cart-drawer ' + sel).first().click(); await settle(pg); };
   const pixels = (pg, since) => { const m = {}; for (const [n, h, ev, t] of pg.reqs) if (t >= since) { const k = n + (n === 'shopify' ? '' : '@' + h) + (ev ? ':' + ev : ''); m[k] = (m[k] || 0) + 1; } return JSON.stringify(m); };
 
   // ---- phone ----
@@ -30,12 +32,13 @@ const TRACK = [['meta', /facebook\.com\/tr|connect\.facebook\.net/], ['triplewha
   let res = await pg.goto(SITE + '/pages/diffuser-kits-2', { waitUntil: 'domcontentloaded', timeout: 60000 }); say('kits page ' + res.status());
   await pg.waitForFunction(() => window.customElements && customElements.get('cart-drawer'), null, { timeout: 30000 }); await pg.waitForTimeout(2500);
   say('pixels loaded on the kits page: ' + pixels(pg, 0));
-  let r = await read(pg); ok(r.isNew === true, 'the new drawer is on the page'); ok(await pg.evaluate(() => !!(window.MCCart && window.MCCart.open)), 'window.MCCart.open is there for the pages');
-  let a = await api(pg, '/cart/clear.js'); say('clear ' + a.status);
-  let t0 = Date.now(); a = await api(pg, '/cart/add.js', { items: [{ id: K[0], quantity: 1 }, { id: V.golden, quantity: 1 }] }); say('add kit + scent: ' + a.status + (a.status !== 200 ? ' ' + JSON.stringify(a.j).slice(0, 200) : ''));
+  let r = await read(pg), a, t0, c; ok(r.isNew === true, 'the new drawer is on the page'); ok(await pg.evaluate(() => !!(window.MCCart && window.MCCart.open)), 'window.MCCart.open is there for the pages');
+  if (process.env.PART !== '2') {
+  a = await api(pg, '/cart/clear.js'); say('clear ' + a.status);
+  t0 = Date.now(); a = await api(pg, '/cart/add.js', { items: [{ id: K[0], quantity: 1 }, { id: V.golden, quantity: 1 }] }); say('add kit + scent: ' + a.status + (a.status !== 200 ? ' ' + JSON.stringify(a.j).slice(0, 200) : ''));
   if (a.status !== 200) { say('STOP: the store refused the cart request (' + a.status + '), nothing more can be read from here.'); fs.writeFileSync(OUT + '/live.txt', log.join('\n')); await br.close(); process.exit(2); }
   await pg.waitForTimeout(2500); say('after a plain cart/add.js: ' + pixels(pg, t0));
-  let c = await cart(pg); say('cart: ' + JSON.stringify(c)); ok(c.total === 8900 && c.items.some((i) => i.v === V.golden && i.line === 0), 'store rule: the scent is free with the kit, total $89');
+  c = await cart(pg); say('cart: ' + JSON.stringify(c)); ok(c.total === 8900 && c.items.some((i) => i.v === V.golden && i.line === 0), 'store rule: the scent is free with the kit, total $89');
   const opened = await pg.evaluate(() => window.MCCart.open()); await pg.waitForTimeout(1800); r = await read(pg); ok(opened && r.open && r.lines.length === 2, 'MCCart.open() opens the drawer on the kits page with the cart in it: ' + r.lines.length + ' lines');
   await pg.screenshot({ path: OUT + '/1-kits-page-drawer.png' });
   await pg.goto(SITE + '/cart', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForFunction(() => { const d = document.getElementById('cart-drawer'); return d && d.hasAttribute('open'); }, null, { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(2500);
@@ -54,8 +57,9 @@ const TRACK = [['meta', /facebook\.com\/tr|connect\.facebook\.net/], ['triplewha
   await tap(pg, '.mcc-up:nth-of-type(3) .mcc-add'); c = await cart(pg); ok(c.total === 19895, 'a third scent is paid: ' + c.total);
   await tap(pg, '.mcc-line--kit .mcc-qty button:first-child'); c = await cart(pg); ok(c.items.some((i) => i.v === K[0]) && c.total === 16890, 'minus: back to one diffuser, one scent free: ' + c.total);
   await pg.screenshot({ path: OUT + '/4-kit1-three-scents.png' });
+  } else { await pg.goto(SITE + '/cart', { waitUntil: 'domcontentloaded', timeout: 60000 }); await pg.waitForTimeout(3000); }
   // ---- refills ----
-  await api(pg, '/cart/clear.js'); a = await api(pg, '/cart/add.js', { items: [{ id: K[1], quantity: 1 }, { id: V.golden, quantity: 1, selling_plan: P30 }, { id: V.midnight, quantity: 1, selling_plan: P30 }] }); say('add kit of two + two refill scents: ' + a.status);
+  await api(pg, '/cart/clear.js'); a = await api(pg, '/cart/add.js', { items: [{ id: K[1], quantity: 1 }, { id: V.golden, quantity: 1, selling_plan: P30 }, { id: V.midnight, quantity: 1, selling_plan: P30 }] }); say('add kit of two + two refill scents: ' + a.status); if (a.status !== 200) { say('STOP: the store refused the cart request (' + a.status + ').'); fs.writeFileSync(OUT + '/live.txt', log.join('\n')); await br.close(); process.exit(2); }
   await pg.waitForTimeout(1500); await pg.evaluate(() => document.dispatchEvent(new CustomEvent('cart:refresh'))); await pg.waitForTimeout(3000); r = await read(pg); c = await cart(pg); say('D ' + JSON.stringify({ ...r, text: undefined })); say('refill cart: ' + JSON.stringify(c));
   ok(c.total === 15900, 'refill cart is $159 today'); ok(!r.moreH && !r.slot, 'refill cart: no add a scent, no slot'); ok(r.lines.filter((x) => /Refills every 30 days, \$29\.95/.test(x) && /Qty 1/.test(x)).length === 2, 'two locked refill scents: ' + r.lines[1]);
   ok(r.rows.some((x) => /Then \$59\.90 every 30 days for your refills/.test(x)), 'refill line: ' + r.rows.join(' || ')); await pg.screenshot({ path: OUT + '/5-refills.png' });

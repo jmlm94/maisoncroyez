@@ -9,7 +9,7 @@ root.textContent="";while(t.firstChild)root.appendChild(t.firstChild);root.style
   var DIFF={1:89,2:159,3:239},LIST=39.95,REFILL=29.95; /* refills on subscription: $10 off each scent, the store's "04/10 Sub for Offer #2 and #3" plans (30 / 60 / 90 days) */
   var ORDER=['golden','crisp','chilled','honey','euphoric','wildwood','midnight'];
   var NAME={golden:'Golden Blossom Harmony',crisp:'Crisp Citrus Scape',chilled:'Chilled Citrus',honey:'Honey Nectar',euphoric:'Euphoric Bloom',wildwood:'Wildwood Mystique',midnight:'Midnight Sensation'};
-  var AUTO=['midnight','golden','crisp']; /* the three the earlier notes name as best sellers, Midnight Sensation first */
+  var AUTO=['midnight','golden','euphoric']; /* the three best sellers by bottles sold (store orders, 2026-11-27); Midnight Sensation first */
   var AUTOT={1:'Can’t decide? Take our best seller.',2:'Can’t decide? Take our best sellers.',3:'Can’t decide? Take our best sellers.'};
   /* one free scent per diffuser: the picks must add up to the number of diffusers */
   var st={diff:2,picks:{},freq:30}; /* freq: days between refills, 0 = no refills */
@@ -86,7 +86,7 @@ root.textContent="";while(t.firstChild)root.appendChild(t.firstChild);root.style
     ['pointerup','keydown'].forEach(function(e){document.addEventListener(e,function(){if(v.paused)kick()},{passive:true})})}
   $('#stick').classList.add('on'); /* the sticky button is there from the start */
 
-  /* ---- the store: one kit variant + the picked scents (on the refill plan, or one-time) -> /cart/add.js -> checkout.
+  /* ---- the store: one kit variant + the picked scents (on the refill plan, or one-time) -> /cart/add.js -> the cart drawer.
      The free scents come from the automatic discounts "Diffuser kit: N free scent(s)". Lines this page owns are removed
      first, so the checkout holds exactly what the page shows. No plans yet (CFG.plans = null): step 3 is hidden and the
      scents go in one-time. ---- */
@@ -105,7 +105,10 @@ root.textContent="";while(t.firstChild)root.appendChild(t.firstChild);root.style
       var u={},n=0;(c.items||[]).forEach(function(l){if(mine.indexOf(l.variant_id)>-1){u[l.key]=0;n++}});
       return n?post('/cart/update.js',{updates:u}):0;
     }).then(function(){return post('/cart/add.js',{items:items})}).then(function(){
-      setTimeout(function(){location.href='/checkout'},800); /* the channel pixel sends AddToCart right after /cart/add.js */
+      /* owner 2026-11-30: "Make all the pages go to drawer". The theme's cart drawer reloads and opens with the kit in it.
+         On a theme without that drawer the page goes straight to checkout, as before. The channel pixel sends AddToCart
+         right after /cart/add.js. */
+      setTimeout(function(){if(window.MCCart&&window.MCCart.open()){setBusy(false);return}location.href='/checkout'},800);
     }).catch(function(){setBusy(false);say('Something went wrong adding to your cart. Please try again.')});
   }
   if(!CFG.plans){st.freq=0;var s3=$('#step3');if(s3)s3.hidden=true;

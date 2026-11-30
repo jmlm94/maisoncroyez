@@ -44,3 +44,28 @@ scent free), the empty cart, no sideways scroll at 390 and 1280, every button at
 Refills for scents-only carts; whether the kits page opens the drawer instead of going straight to checkout; fast-pay
 buttons under the main button; sending /cart to the drawer; short scent names instead of the store's product titles.
 Before any deploy: re-read the theme skill's Shop Pay Installments rules (the line must be Shopify's own component).
+
+## Round 2 (2026-11-30, artifact version 2): his six comments on the artifact ("Add comment changes")
+The threads were not sent to Claude, so they stay open on the page; he resolves them there.
+1. On the three kit sizes: "Let's only include one diffuser instead of three options and change the narrative to something
+   like: Living Room or Bedroom? Add one more diffuser for 25% OFF because you'll need it" -> one offer card at the top:
+   "Living room or bedroom?" / "One diffuser covers up to 600 sq ft. Add one more for $70 instead of $89. It comes with
+   its own free scent." and one dark button "Add one more diffuser | $70" ("One more room?" and $80 with two; a short
+   "Three rooms covered" line with three). NOT "25% off": with today's kit prices the second diffuser is 21% off and the
+   third 10%; 25% would need the two-diffuser kit at $155.75. Put to him under "Yours to decide".
+   The kit line got a plus / minus for diffusers (1 to 3), since the size steps are gone.
+2. On the kit line's small text: "3 bullet points, caps at the beginning of each" -> "1 Diffuser" / "1 Free Scent" /
+   "Lifetime Warranty" as three bullets.
+3. On the pay bar: "This needs to be 100% fixed scroll proof please." -> the drawer is now a panel of fixed height (640 px
+   on a phone, 760 px on a desktop, less on a short screen); the header and the pay bar never move and the lines scroll
+   between them, as the real drawer will. Before, the bar was only sticky inside a page-length drawer.
+4. On the three promises: "Add Caps at the beginning of each" -> "Free Shipping from Miami" / "30 Days or Every Dollar
+   Back" / "Lifetime Warranty" (read as capitals on each main word; the items already started with one).
+5. On "Add a scent.": ": at the end." -> "Add a scent:" (and "Best sellers:" in the empty cart, same component).
+6. On "Want these scents again?": "Delete this." -> the refills box is gone. A plan picked on the kits page still shows on
+   its scent line and under the total. The refill question for scents-only carts is closed; the note that his plans make
+   the first bottle free for anyone stays under "Yours to decide".
+Checks (scratchpad cart/test.js): the offer adds the second diffuser and opens the free-scent slot; totals $89.00 /
+$159.00 / $198.95 with a third scent / $239.00 with three; minus goes back; the pay bar's position is identical before
+and after the lines are scrolled; no sideways scroll; every button at least 40 px; no script errors.
+My rating for conversion, given to him the same day: 7.5 of 10 (see chat); what would raise it is in the chat too.

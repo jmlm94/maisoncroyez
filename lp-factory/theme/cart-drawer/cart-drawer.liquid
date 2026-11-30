@@ -27,13 +27,11 @@
   assign reference_total = 0
   assign last_scent_key = nil
   assign last_scent_qty = 0
+  assign pending_free = 0
   for line_item in cart.items
-    assign unit_ref = line_item.variant.price
-    if line_item.variant.compare_at_price > unit_ref
+    assign unit_ref = line_item.original_price
+    if kit != blank and line_item.product_id == kit.id and line_item.variant.compare_at_price > unit_ref
       assign unit_ref = line_item.variant.compare_at_price
-    endif
-    if line_item.original_price > unit_ref
-      assign unit_ref = line_item.original_price
     endif
     assign line_ref = unit_ref | times: line_item.quantity
     assign reference_total = reference_total | plus: line_ref
@@ -60,6 +58,8 @@
         assign refill_total = refill_total | plus: rp
         assign refill_units = refill_units | plus: line_item.quantity
         assign refill_keys = refill_keys | append: line_item.key | append: '|'
+      else
+        assign pending_free = pending_free | plus: line_item.final_line_price
       endif
     endif
   endfor
@@ -68,6 +68,10 @@
     assign refill_cart = true
   endif
   assign open_slots = diffusers | minus: scent_units
+  assign show_slot = false
+  if open_slots > 0 and section.blocks.size > 0
+    assign show_slot = true
+  endif
   assign plan_lower = refill_plan.name | downcase
   assign saved = reference_total | minus: cart.total_price
 -%}
@@ -143,8 +147,28 @@
     <div class="cart-drawer__inner">
       {{ mcc_head }}
       <div class="mcc-body">
-        {%- comment -%} One offer: one more diffuser. Shown when the kit is in the cart once and a bigger kit exists. {%- endcomment -%}
-        {%- if has_kit and kit_line.quantity == 1 -%}
+        {%- comment -%} A diffuser without its scent yet: the free scent is a slot to fill. {%- endcomment -%}
+        {%- if show_slot -%}
+          <div class="mcc-slot">
+            <p class="mcc-h">{% render 'mc-cart-icon', icon: 'gift' %}{% if open_slots == 1 %}{{ s.slot_title_one | escape }}{% else %}{{ s.slot_title_many | escape }}{% endif %}</p>
+            <p class="mcc-slot-p">{{ s.slot_text | escape | replace: '[n]', open_slots }}{% if refill_cart and s.slot_refill_text != blank %} {{ s.slot_refill_text | escape | replace: '[plan]', plan_lower }}{% endif %}</p>
+            {%- if pending_free > 0 and s.slot_pending_text != blank -%}
+              {%- assign after_pick = cart.total_price | minus: pending_free | money -%}
+              <p class="mcc-slot-drop">{% render 'mc-cart-icon', icon: 'check' %}{{ s.slot_pending_text | escape | replace: '[total]', after_pick }}</p>
+            {%- endif -%}
+            <div class="mcc-chips">
+              {%- for block in section.blocks -%}
+                {%- assign p = block.settings.product -%}
+                {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+                <button type="button" data-mcc="add" data-id="{{ p.selected_or_first_available_variant.id }}"{% if refill_cart %} data-plan="{{ refill_plan.id }}"{% endif %} {{ block.shopify_attributes }}>
+                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 }}{%- endif -%}
+                  <span>{{ p.title | split: ' – ' | first }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- comment -%} Else one offer: one more diffuser. Shown when the kit is in the cart once and a bigger kit exists. {%- endcomment -%}
+        {%- elsif has_kit and kit_line.quantity == 1 -%}
           {%- assign single_price = kit.variants.first.price | money_without_trailing_zeros -%}
           {%- if diffusers < kit.variants.size -%}
             {%- assign next_variant = kit.variants[diffusers] -%}
@@ -192,12 +216,9 @@
               if pass == 2 and is_kit
                 continue
               endif
-              assign unit_ref = line_item.variant.price
-              if line_item.variant.compare_at_price > unit_ref
+              assign unit_ref = line_item.original_price
+              if is_kit and line_item.variant.compare_at_price > unit_ref
                 assign unit_ref = line_item.variant.compare_at_price
-              endif
-              if line_item.original_price > unit_ref
-                assign unit_ref = line_item.original_price
               endif
               assign line_ref = unit_ref | times: line_item.quantity
               assign locked = false
@@ -264,23 +285,7 @@
           {%- endfor -%}
         </ul>
 
-        {%- comment -%} A diffuser without its scent yet: the free scent is a slot to fill. {%- endcomment -%}
-        {%- if open_slots > 0 and section.blocks.size > 0 -%}
-          <div class="mcc-slot">
-            <p class="mcc-h">{% render 'mc-cart-icon', icon: 'gift' %}{% if open_slots == 1 %}{{ s.slot_title_one | escape }}{% else %}{{ s.slot_title_many | escape }}{% endif %}</p>
-            <p class="mcc-slot-p">{{ s.slot_text | escape | replace: '[n]', open_slots }}{% if refill_cart and s.slot_refill_text != blank %} {{ s.slot_refill_text | escape | replace: '[plan]', plan_lower }}{% endif %}</p>
-            <div class="mcc-chips">
-              {%- for block in section.blocks -%}
-                {%- assign p = block.settings.product -%}
-                {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
-                <button type="button" data-mcc="add" data-id="{{ p.selected_or_first_available_variant.id }}"{% if refill_cart %} data-plan="{{ refill_plan.id }}"{% endif %} {{ block.shopify_attributes }}>
-                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 }}{%- endif -%}
-                  <span>{{ p.title | split: ' – ' | first }}</span>
-                </button>
-              {%- endfor -%}
-            </div>
-          </div>
-        {%- elsif refill_cart == false and section.blocks.size > 0 -%}
+        {%- if show_slot == false and refill_cart == false and section.blocks.size > 0 -%}
           {%- if diffusers > 0 or has_scent_lines -%}
             <div class="mcc-more">
               <p class="mcc-h">{{ s.add_title | escape }}</p>
@@ -401,6 +406,8 @@
   /* the free scent still to pick */
   #cart-drawer .mcc-slot{border:1.5px dashed var(--mc-ink);border-radius:16px;padding:14px;display:grid;gap:10px;background:var(--mc-paper)}
   #cart-drawer .mcc-slot-p{font-size:14px;color:var(--mc-drift);margin-top:-4px}
+  #cart-drawer .mcc-slot-drop{display:flex;align-items:flex-start;gap:6px;font-size:14px;font-weight:700;color:var(--mc-ok);line-height:1.35;margin-top:-4px}
+  #cart-drawer .mcc-slot-drop .mcc-ic{font-size:16px;margin-top:2px}
   #cart-drawer .mcc-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   #cart-drawer .mcc-chips button{display:grid;justify-items:center;align-content:start;gap:5px;text-align:center;font-size:12px;font-weight:600;line-height:1.2;min-height:44px}
   #cart-drawer .mcc-chips img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover}
@@ -435,7 +442,7 @@
   #cart-drawer .mcc-go .mcc-ic{font-size:18px}
   #cart-drawer .mcc-go i{font-style:normal;opacity:.55;font-weight:400}
   #cart-drawer .mcc-fast{min-height:44px}
-  #cart-drawer .mcc-terms{background-color:var(--mc-paper);font-size:13px;color:var(--mc-drift);text-align:center}
+  #cart-drawer .mcc-terms{background-color:var(--mc-paper);font-size:12px;color:var(--mc-drift);text-align:center}
   #cart-drawer .mcc-terms:empty{display:none}
   /* empty cart */
   #cart-drawer .mcc-empty{display:grid;gap:16px;padding:22px 20px 24px;align-content:start;text-align:left;justify-items:stretch;max-width:none;margin:0}
@@ -538,6 +545,7 @@
     { "type": "text", "id": "slot_title_many", "label": "Title, several", "default": "Pick your free scents" },
     { "type": "text", "id": "slot_text", "label": "Text", "default": "[n] still to choose. Tap one to add it." },
     { "type": "text", "id": "slot_refill_text", "label": "Added with refills", "default": "It comes on your refill plan, [plan]." },
+    { "type": "text", "id": "slot_pending_text", "label": "While scents are still paid", "info": "[total] is the total once every free scent is picked.", "default": "Once picked, your scents are free and your total drops to [total]." },
     { "type": "header", "content": "Add a scent" },
     { "type": "text", "id": "add_title", "label": "Title", "default": "Add a scent:" },
     { "type": "text", "id": "best_title", "label": "Title in the empty cart", "default": "Best sellers:" },

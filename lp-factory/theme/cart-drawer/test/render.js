@@ -1,5 +1,5 @@
 // Renders the cart drawer section with LiquidJS and a small cart simulator that follows the store's rules:
-// kit variants $89 / $159 / $239, scents $39.95, one free one-time scent per diffuser, refill plan = $0 today then $29.95.
+// kit variants $89 / $159 / $239, scents $39.95 (compare-at $49.95), one free one-time scent per diffuser once all are picked, refill plan = $0 today then $29.95.
 const { Liquid } = require('liquidjs'); const fs = require('fs');
 const DIR = __dirname + '/../';
 const IMG = 'https://maisoncroyez.com/cdn/shop/files/mc-home-door-kits.webp', IMG2 = 'https://maisoncroyez.com/cdn/shop/files/mc-home-door-scents.webp';
@@ -20,12 +20,12 @@ block('schema', null);
 const src = fs.readFileSync(DIR + 'cart-drawer.liquid', 'utf8');
 const schema = JSON.parse(src.split('{% schema %}')[1].split('{% endschema %}')[0]);
 const settings = {}; for (const s of schema.settings) if (s.id && s.default !== undefined) settings[s.id] = s.default;
-const KIT = { id: 15507003506797, title: 'Maison Croyez Diffuser Kit', price: 8900, available: true, has_only_default_variant: false, featured_image: IMG,
+const KIT = { id: 15507003506797, title: 'Maison Croyez Diffuser Kits', price: 8900, available: true, has_only_default_variant: false, featured_image: IMG,
   variants: [{ id: 68206141505645, price: 8900, compare_at_price: null, title: '1 Diffuser' }, { id: 68206141538413, price: 15900, compare_at_price: 17800, title: '2 Diffusers' }, { id: 68206141571181, price: 23900, compare_at_price: 26700, title: '3 Diffusers' }] };
 const S = [['golden', 41212020457581, 'Golden Blossom Harmony – Love (100ml)', 'Smells like fresh flowers and a little honey.'], ['midnight', 41212019933293, 'Midnight Sensation – Love Manifestation (100ml)', 'Smells like warm vanilla and soft musk.'],
   ['euphoric', 41212020752493, 'Euphoric Bloom – Energy (100ml)', 'Smells like bright florals and citrus.'], ['chilled', 41212021506157, 'Chilled Citrus – Relaxation and Concentration (100ml)', 'Smells like cool citrus and mint.'],
   ['crisp', 41212018655341, 'Crisp Citrus Scape – Abundance (100ml)', 'Smells like fresh lemon and green leaves.'], ['wildwood', 41212021669997, 'Wildwood Mystique – Purification (100ml)', 'Smells like cedar, moss and smoke.'], ['honey', 41212021342317, 'Honey Nectar – Turning Ideas Into Reality (100ml)', 'Smells like honey and warm flowers.']];
-const SCENTS = S.map(([k, vid, title, smells], i) => ({ key: k, smells, product: { id: 9000 + i, title, price: 3995, available: true, has_only_default_variant: true, featured_image: IMG2, selected_or_first_available_variant: { id: vid } , variants: [{ id: vid, price: 3995, compare_at_price: null, title: 'Default Title' }] } }));
+const SCENTS = S.map(([k, vid, title, smells], i) => ({ key: k, smells, product: { id: 9000 + i, title, price: 3995, available: true, has_only_default_variant: true, featured_image: IMG2, selected_or_first_available_variant: { id: vid } , variants: [{ id: vid, price: 3995, compare_at_price: 4995, title: 'Default Title' }] } }));
 Object.assign(settings, { kit_product: KIT, kit_image: IMG, kits_link: '/pages/diffuser-kits-2', scents_image: IMG2, scents_link: '/collections/power-fragrances',
   quote: '“Just bought my 2nd one for the other side of my house. Visitors always comment on how wonderful my house smells.”', quote_author: 'Michael C., verified purchase', rating_text: '4.7 | 124 reviews' });
 const blocks = SCENTS.map((s) => ({ shopify_attributes: '', settings: { product: s.product, smells_like: s.smells } }));
@@ -33,7 +33,9 @@ const PLANS = { 7883817069: 'Every 30 days', 7883849837: 'Every 60 days', 788388
 // state: [{ id: variantId, q, plan }]
 function cartOf(lines) {
   let diffusers = 0; for (const l of lines) { const i = KIT.variants.findIndex((v) => v.id === l.id); if (i >= 0) diffusers += (i + 1) * l.q; }
-  let free = diffusers; const items = [];
+  // the store's rule: the N scents of an N-diffuser kit turn free only once N one-time scents are in the cart
+  const once = lines.filter((l) => !l.plan && SCENTS.some((s) => s.product.variants[0].id === l.id)).reduce((a, l) => a + l.q, 0);
+  let free = once >= diffusers ? diffusers : 0; const items = [];
   for (const l of lines) {
     const ki = KIT.variants.findIndex((v) => v.id === l.id); const sc = SCENTS.find((s) => s.product.variants[0].id === l.id);
     const product = ki >= 0 ? KIT : sc.product; const variant = ki >= 0 ? KIT.variants[ki] : sc.product.variants[0];

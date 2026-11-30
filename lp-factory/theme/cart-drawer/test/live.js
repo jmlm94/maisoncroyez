@@ -23,7 +23,7 @@ const TRACK = [['meta', /facebook\.com\/tr|connect\.facebook\.net/], ['triplewha
       thumbs: [...d.querySelectorAll('.mcc-thumb img, .mcc-up img')].filter((i) => i.complete && !i.naturalWidth).length, over: document.documentElement.scrollWidth - innerWidth, text: d.innerText }; });
   const settle = async (pg) => { await pg.waitForTimeout(250); await pg.waitForFunction(() => !document.getElementById('cart-drawer').classList.contains('mcc-busy'), null, { timeout: 20000 }); await pg.waitForTimeout(700); };
   const tap = async (pg, sel) => { await pg.locator('#cart-drawer ' + sel).first().click(); await settle(pg); };
-  const pixels = (pg, since) => { const m = {}; for (const [n, h, ev, t] of pg.reqs) if (t >= since) { const k = n + (ev ? ':' + ev : ''); m[k] = (m[k] || 0) + 1; } return JSON.stringify(m); };
+  const pixels = (pg, since) => { const m = {}; for (const [n, h, ev, t] of pg.reqs) if (t >= since) { const k = n + (n === 'shopify' ? '' : '@' + h) + (ev ? ':' + ev : ''); m[k] = (m[k] || 0) + 1; } return JSON.stringify(m); };
 
   // ---- phone ----
   let pg = await ctx(390, 844);

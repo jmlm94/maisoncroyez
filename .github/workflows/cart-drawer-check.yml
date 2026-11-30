@@ -1,0 +1,41 @@
+name: cart-drawer-check
+# Real-cart check of the Maison Croyez cart drawer on the store (lp-factory/theme/cart-drawer/test/live.js): the drawer's lines,
+# offer, free-scent slot, refill rules, Shop Pay banner, fast-pay buttons, the tracking requests after each add, and the
+# hand-off to checkout. Nothing is bought and the cart is cleared at the end. PREVIEW holds an unpublished theme id, or is
+# empty to check the published theme. Results land in lp-factory/theme/cart-drawer/checks/.
+# [run 1 preview 189770465389]
+on:
+  push:
+    branches: [claude/maison-diffuser-perf-fixes-f45ggl]
+    paths: ['.github/workflows/cart-drawer-check.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PREVIEW: "189770465389"
+      OUT: lp-factory/theme/cart-drawer/checks
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-audit --no-fund playwright@1.47.2 && npx playwright install --with-deps chromium
+      - name: Real cart run
+        continue-on-error: true
+        run: |
+          mkdir -p "$OUT"
+          node lp-factory/theme/cart-drawer/test/live.js 2>&1 | tee "$OUT/console.txt"
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "mc-recon"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "cart-drawer-check: preview ${PREVIEW:-published}" || exit 0
+          git pull --rebase -q origin "$GITHUB_REF_NAME" || true
+          git push

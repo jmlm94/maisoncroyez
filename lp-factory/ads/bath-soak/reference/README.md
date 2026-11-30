@@ -22,3 +22,15 @@ Artifact "Bath Soak Reference": https://claude.ai/artifact/LWUqs62stRVWJWhVifhfk
 - Open: grams per bath, weight on the label, the back of the pouch, price, pouch or sachets, final scent names. Three of
   the older pictures (pages/bath-soak/img/soak-pour, how-pour, night scenes) show the pouch larger than a 250 g pouch
   would be and are left out of the pack.
+
+## Round 2 (2026-11-30): "this one is not good" (07-drift-off-pour)
+The flakes came out of the bottom corner of the pouch. Checked every pouring picture for the same fault:
+- out: ads/img/pour-lavender (the one he flagged) and ads/img/r5-foot-b (it pours while the opening is the highest point);
+  pages/bath-soak/img/soak-pour has the same fault and was never in the pack. All three are still used elsewhere (the
+  bath soak page proposal and the static ads); not changed there yet.
+- in: 07-drift-off-pour is now ads/img/r5-aches-a (the wordmark end points down and the flakes leave from it), cropped to
+  the pouch and the hand on the Drift off sheet; 11 is now 11-be-here-in-hand (r3-wired); the Be here sheet shows the
+  pouch among eucalyptus instead of the basin pour.
+- Rule kept in make-pack.py: in a pouring picture the flakes must leave from the wordmark (zip) end.
+- A stale copy refs/11-be-here-foot-soak.jpg may remain on disk (refs/ is not committed and the zip is built from the
+  list, so it is not handed over).

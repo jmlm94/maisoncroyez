@@ -13,7 +13,11 @@ P = os.path.join(D, '..', '..', '..', 'pages', 'bath-soak', 'img')
 A = os.path.join(D, '..', 'img')
 BG = (249, 246, 238)  # Cream
 def src(name): return os.path.join(A if name.startswith('@') else P, name.lstrip('@') + '.webp')
-def load(name): return Image.open(src(name)).convert('RGB')
+def load(name):
+    # a name, or (name, (left, top, right, bottom)) as fractions of the picture, to show only the pouch and the hand
+    if isinstance(name, tuple):
+        im = load(name[0]); w, h = im.size; a, b, c, d = name[1]; return im.crop((int(w * a), int(h * b), int(w * c), int(h * d)))
+    return Image.open(src(name)).convert('RGB')
 def fill(im, w, h, cx=.5, cy=.5): return ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(cx, cy))
 
 # name in the pack: (source, what it is for)
@@ -24,22 +28,25 @@ REFS = [
     ('04-range-front', 'soak-lineup', 'The three scents'),
     ('05-range-on-the-tub', '@r2-three', 'Size next to a hand'),
     ('06-unwind-pour', '@r2-pour', 'Pouring, held in one hand'),
-    ('07-drift-off-pour', '@pour-lavender', 'Pouring under the tap'),
+    ('07-drift-off-pour', '@r5-aches-a', 'Pouring into the bath'),
     ('08-unwind-evening', 'soak-dusk', 'On the tub at night'),
     ('09-be-here-on-the-tub', '@r3-prep', 'On the tub by day'),
     ('10-drift-off-foot-soak', 'foot-soak', 'Foot soak'),
-    ('11-be-here-foot-soak', '@r5-foot-b', 'Pouring into a basin'),
+    ('11-be-here-in-hand', '@r3-wired', 'Held on her lap, for size'),
     ('12-flakes', 'flakes', 'The flakes, close'),
     ('13-unwind-sandalwood', 'scent-unwind', 'Unwind with sandalwood'),
     ('14-be-here-eucalyptus', 'scent-be-here', 'Be here with eucalyptus'),
     ('15-drift-off-lavender', 'scent-drift-off', 'Drift off with lavender'),
     ('16-unwind-in-hand', '@r3-honest', 'Held up, for size'),
 ]
+# Left out on purpose (owner 2026-11-30, "this one is not good"): pour-lavender and pages/.../soak-pour, where the flakes
+# come out of the BOTTOM corner of the pouch, and r5-foot-b, where the pouch pours while its opening is the highest point.
+# In a pouring picture the wordmark end (the zip) must be the end the flakes leave from.
 # sheet: the front picture large on the left, four supporting pictures on the right
 SHEETS = {
     'unwind': ('soak-unwind', ['scent-unwind', 'soak-dusk', '@r2-pour', 'flakes']),
-    'be-here': ('soak-be-here', ['scent-be-here', '@r3-prep', '@r5-foot-b', 'flakes']),
-    'drift-off': ('soak-drift-off', ['scent-drift-off', '@pour-lavender', 'foot-soak', 'flakes']),
+    'be-here': ('soak-be-here', ['scent-be-here', '@r3-prep', 'ing-be-here', 'flakes']),
+    'drift-off': ('soak-drift-off', ['scent-drift-off', ('@r5-aches-a', (.36, .38, .88, .90)), ('foot-soak', (.22, 0, 1, 1)), 'flakes']),
 }
 W, H, G = 2048, 1152, 12
 for d in ('sheets', 'refs', 'web'): os.makedirs(os.path.join(D, d), exist_ok=True)

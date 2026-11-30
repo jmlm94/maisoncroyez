@@ -1,0 +1,579 @@
+{%- comment -%}
+  Maison Croyez cart drawer in the new brand (2026-11-30). It replaces the Impact drawer's markup. Kept on purpose: the
+  <cart-drawer id="cart-drawer"> element and the two parts the theme script re-renders after every cart change
+  (.cart-drawer__inner and [slot="footer"]), so every add to cart on the theme still opens and refreshes it.
+  Every price, discount and refill plan is read from the cart; nothing is typed in. Copy, products and pictures are
+  settings. The small script at the end handles the drawer's own buttons and lets a page open it: window.MCCart.open().
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign kit = s.kit_product
+  assign scent_ids = ','
+  for block in section.blocks
+    if block.settings.product != blank
+      assign scent_ids = scent_ids | append: block.settings.product.id | append: ','
+    endif
+  endfor
+  assign diffusers = 0
+  assign kit_line = nil
+  assign has_kit = false
+  assign scent_units = 0
+  assign has_scent_lines = false
+  assign refill_plan = nil
+  assign has_refill = false
+  assign refill_total = 0
+  assign refill_units = 0
+  assign refill_keys = ''
+  assign reference_total = 0
+  assign last_scent_key = nil
+  assign last_scent_qty = 0
+  for line_item in cart.items
+    assign unit_ref = line_item.variant.price
+    if line_item.variant.compare_at_price > unit_ref
+      assign unit_ref = line_item.variant.compare_at_price
+    endif
+    if line_item.original_price > unit_ref
+      assign unit_ref = line_item.original_price
+    endif
+    assign line_ref = unit_ref | times: line_item.quantity
+    assign reference_total = reference_total | plus: line_ref
+    if kit != blank and line_item.product_id == kit.id
+      assign kit_line = line_item
+      assign has_kit = true
+      for v in kit.variants
+        if v.id == line_item.variant_id
+          assign n = forloop.index | times: line_item.quantity
+          assign diffusers = diffusers | plus: n
+        endif
+      endfor
+    endif
+    assign pid = ',' | append: line_item.product_id | append: ','
+    if scent_ids contains pid
+      assign has_scent_lines = true
+      assign scent_units = scent_units | plus: line_item.quantity
+      assign last_scent_key = line_item.key
+      assign last_scent_qty = line_item.quantity
+      if line_item.selling_plan_allocation
+        assign refill_plan = line_item.selling_plan_allocation.selling_plan
+        assign has_refill = true
+        assign rp = line_item.selling_plan_allocation.price_adjustments.last.price | times: line_item.quantity
+        assign refill_total = refill_total | plus: rp
+        assign refill_units = refill_units | plus: line_item.quantity
+        assign refill_keys = refill_keys | append: line_item.key | append: '|'
+      endif
+    endif
+  endfor
+  assign refill_cart = false
+  if diffusers > 0 and has_refill
+    assign refill_cart = true
+  endif
+  assign open_slots = diffusers | minus: scent_units
+  assign plan_lower = refill_plan.name | downcase
+  assign saved = reference_total | minus: cart.total_price
+-%}
+
+{%- capture mcc_head -%}
+  <div class="mcc-head">
+    <p class="mcc-title">
+      {{- s.title | escape -}}
+      {%- if cart.item_count > 0 -%}
+        <span>{{ cart.item_count }} {% if cart.item_count == 1 %}{{ s.count_one | escape }}{% else %}{{ s.count_many | escape }}{% endif %}</span>
+      {%- endif -%}
+    </p>
+    <button type="button" is="close-button" class="mcc-x" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+      {%- render 'mc-cart-icon', icon: 'x' -%}
+    </button>
+  </div>
+{%- endcapture -%}
+
+{%- capture mcc_trust -%}
+  <ul class="mcc-trust" role="list">
+    {%- if s.trust_1 != blank -%}<li>{% render 'mc-cart-icon', icon: 'truck' %}{{ s.trust_1 | escape }}</li>{%- endif -%}
+    {%- if s.trust_2 != blank -%}<li>{% render 'mc-cart-icon', icon: 'rotate-ccw' %}{{ s.trust_2 | escape }}</li>{%- endif -%}
+    {%- if s.trust_3 != blank -%}<li>{% render 'mc-cart-icon', icon: 'shield-check' %}{{ s.trust_3 | escape }}</li>{%- endif -%}
+  </ul>
+{%- endcapture -%}
+
+<cart-drawer
+  {% if request.design_mode %}
+    handle-section-events
+  {% endif %}
+  class="cart-drawer drawer drawer--lg mcc"
+  id="cart-drawer"
+>
+  {%- if cart.item_count == 0 -%}
+    {{ mcc_head }}
+    <div class="mcc-empty empty-state">
+      <p class="mcc-empty-t">{{ s.empty_title | escape }}</p>
+      {%- if s.empty_text != blank -%}<p class="mcc-empty-p">{{ s.empty_text | escape }}</p>{%- endif -%}
+      <div class="mcc-doors">
+        {%- if s.kits_link != blank -%}
+          <a href="{{ s.kits_link }}">
+            {%- if s.kit_image != blank -%}{{ s.kit_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', sizes: '180px' }}{%- endif -%}
+            <b>{{ s.door_kits_title | escape }}</b>
+            {%- if kit != blank -%}{%- assign from_price = kit.price | money_without_trailing_zeros -%}<span>{{ s.door_kits_text | escape | replace: '[price]', from_price }}</span>{%- endif -%}
+          </a>
+        {%- endif -%}
+        {%- if s.scents_link != blank -%}
+          <a href="{{ s.scents_link }}">
+            {%- if s.scents_image != blank -%}{{ s.scents_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', sizes: '180px' }}{%- endif -%}
+            <b>{{ s.door_scents_title | escape }}</b>
+            {%- assign first_scent = section.blocks.first.settings.product -%}
+            {%- if first_scent != blank -%}{%- assign scent_price = first_scent.price | money -%}<span>{{ s.door_scents_text | escape | replace: '[price]', scent_price }}</span>{%- endif -%}
+          </a>
+        {%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <div class="mcc-more">
+          <p class="mcc-h">{{ s.best_title | escape }}</p>
+          {%- for block in section.blocks limit: 3 -%}
+            {%- assign p = block.settings.product -%}
+            {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+            <div class="mcc-up" {{ block.shopify_attributes }}>
+              {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}{%- endif -%}
+              <div><b>{{ p.title | split: ' – ' | first }}</b>{%- if block.settings.smells_like != blank -%}<span>{{ block.settings.smells_like | escape }}</span>{%- endif -%}</div>
+              <button type="button" class="mcc-add" data-mcc="add" data-id="{{ p.selected_or_first_available_variant.id }}">{% render 'mc-cart-icon', icon: 'plus' %}{{ p.price | money }}</button>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {{ mcc_trust }}
+    </div>
+  {%- else -%}
+    <div class="cart-drawer__inner">
+      {{ mcc_head }}
+      <div class="mcc-body">
+        {%- comment -%} One offer: one more diffuser. Shown when the kit is in the cart once and a bigger kit exists. {%- endcomment -%}
+        {%- if has_kit and kit_line.quantity == 1 -%}
+          {%- assign single_price = kit.variants.first.price | money_without_trailing_zeros -%}
+          {%- if diffusers < kit.variants.size -%}
+            {%- assign next_variant = kit.variants[diffusers] -%}
+            {%- assign add_price = next_variant.price | minus: kit_line.variant.price | money_without_trailing_zeros -%}
+            <div class="mcc-offer">
+              {%- if s.kit_image != blank -%}{{ s.kit_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 }}{%- endif -%}
+              <div>
+                <p class="mcc-offer-t">{% if diffusers == 1 %}{{ s.offer_title_first | escape }}{% else %}{{ s.offer_title_more | escape }}{% endif %}</p>
+                <p class="mcc-offer-p">{{ s.offer_text | escape | replace: '[add]', add_price | replace: '[single]', single_price }}</p>
+              </div>
+              <button type="button" class="mcc-btn" data-mcc="swap" data-up data-key="{{ kit_line.key }}" data-to="{{ next_variant.id }}">
+                {%- render 'mc-cart-icon', icon: 'plus' -%}<span>{{ s.offer_button | escape }}</span><i>/</i><span>{{ add_price }}</span>{%- render 'mc-cart-icon', icon: 'arrow-right' -%}
+              </button>
+            </div>
+          {%- elsif s.offer_full != blank -%}
+            {%- assign kit_saved = kit_line.variant.compare_at_price | minus: kit_line.variant.price | money_without_trailing_zeros -%}
+            <div class="mcc-band"><span>{{ s.offer_full | escape | replace: '[saved]', kit_saved | replace: '[n]', diffusers }}</span></div>
+          {%- endif -%}
+        {%- elsif has_kit == false and has_scent_lines and kit != blank and kit.available -%}
+          {%- assign kit_price = kit.price | money_without_trailing_zeros -%}
+          <div class="mcc-band">
+            <span>{{ s.band_text | escape }}</span>
+            <button type="button" class="mcc-add" data-mcc="add" data-id="{{ kit.variants.first.id }}">{% render 'mc-cart-icon', icon: 'plus' %}{{ s.band_button | escape }}, {{ kit_price }}</button>
+          </div>
+        {%- endif -%}
+
+        <ul class="mcc-lines" role="list">
+          {%- comment -%} Two passes: the kit first, then everything else, whatever order the cart keeps them in. {%- endcomment -%}
+          {%- for pass in (1..2) -%}
+          {%- for line_item in cart.items -%}
+            {%- if line_item.properties._bundle_component -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign pid = ',' | append: line_item.product_id | append: ','
+              assign is_scent = false
+              if scent_ids contains pid
+                assign is_scent = true
+              endif
+              assign is_kit = false
+              if kit != blank and line_item.product_id == kit.id
+                assign is_kit = true
+              endif
+              if pass == 1 and is_kit == false
+                continue
+              endif
+              if pass == 2 and is_kit
+                continue
+              endif
+              assign unit_ref = line_item.variant.price
+              if line_item.variant.compare_at_price > unit_ref
+                assign unit_ref = line_item.variant.compare_at_price
+              endif
+              if line_item.original_price > unit_ref
+                assign unit_ref = line_item.original_price
+              endif
+              assign line_ref = unit_ref | times: line_item.quantity
+              assign locked = false
+              if is_scent and refill_cart and line_item.selling_plan_allocation
+                assign locked = true
+              endif
+            -%}
+            <li class="mcc-line{% if is_kit %} mcc-line--kit{% endif %}">
+              <div class="mcc-thumb">
+                {%- if line_item.image != blank -%}
+                  {{ line_item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 72, height: 72 }}
+                {%- elsif is_kit and s.kit_image != blank -%}
+                  {{ s.kit_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 72, height: 72 }}
+                {%- endif -%}
+              </div>
+              <div class="mcc-info">
+                <p class="mcc-name">{% if is_scent %}{{ line_item.product.title | split: ' – ' | first }}{% else %}{{ line_item.product.title | default: line_item.title }}{% endif %}</p>
+                {%- if is_kit -%}
+                  {%- if diffusers == 1 -%}
+                    <p class="mcc-sub">{{ s.kit_note_one | escape }}</p>
+                  {%- else -%}
+                    <p class="mcc-sub">{{ s.kit_note_many | escape | replace: '[n]', diffusers }}</p>
+                  {%- endif -%}
+                {%- elsif is_scent -%}
+                  <p class="mcc-sub">{% if line_item.final_line_price == 0 and diffusers > 0 %}{{ s.scent_free_note | escape }}{% else %}{{ s.scent_note | escape }}{% endif %}</p>
+                  {%- if line_item.selling_plan_allocation -%}
+                    <p class="mcc-plan">{% render 'mc-cart-icon', icon: 'calendar-check' %}{{ s.refill_prefix | escape }} {{ line_item.selling_plan_allocation.selling_plan.name | downcase }}, {{ line_item.selling_plan_allocation.price_adjustments.last.price | money }}</p>
+                  {%- endif -%}
+                {%- else -%}
+                  {%- unless line_item.product.has_only_default_variant -%}<p class="mcc-sub">{{ line_item.variant.title }}</p>{%- endunless -%}
+                  {%- if line_item.selling_plan_allocation -%}<p class="mcc-sub">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>{%- endif -%}
+                  {%- for property in line_item.properties -%}
+                    {%- assign first_char = property.first | slice: 0 -%}
+                    {%- if property.last == blank or first_char == '_' -%}{%- continue -%}{%- endif -%}
+                    <p class="mcc-sub">{{ property.first }}: {{ property.last }}</p>
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+              <div class="mcc-pr">
+                {%- if line_item.final_line_price == 0 -%}<b class="free">{{ s.free_label | escape }}</b>{%- else -%}<b>{{ line_item.final_line_price | money }}</b>{%- endif -%}
+                {%- if line_ref > line_item.final_line_price -%}<s>{{ line_ref | money }}</s>{%- endif -%}
+              </div>
+              <div class="mcc-ctl">
+                {%- if is_kit and line_item.quantity == 1 -%}
+                  {%- assign prev_i = diffusers | minus: 2 -%}
+                  <span class="mcc-qty">
+                    <button type="button" aria-label="{{ s.less_label | escape }}" {% if diffusers < 2 %}disabled{% else %}data-mcc="swap" data-key="{{ line_item.key }}" data-to="{{ kit.variants[prev_i].id }}"{% if refill_cart and scent_units >= diffusers %} data-drop="{{ last_scent_key }}" data-drop-q="{{ last_scent_qty | minus: 1 }}"{% endif %}{% endif %}>{% render 'mc-cart-icon', icon: 'minus' %}</button>
+                    <span>{{ diffusers }}</span>
+                    <button type="button" aria-label="{{ s.more_label | escape }}" {% if diffusers >= kit.variants.size %}disabled{% else %}data-mcc="swap" data-up data-key="{{ line_item.key }}" data-to="{{ kit.variants[diffusers].id }}"{% endif %}>{% render 'mc-cart-icon', icon: 'plus' %}</button>
+                  </span>
+                {%- elsif locked -%}
+                  <span class="mcc-fixed">{{ s.qty_label | escape }} {{ line_item.quantity }}</span>
+                {%- else -%}
+                  <span class="mcc-qty">
+                    <button type="button" aria-label="{{ s.less_label | escape }}" data-mcc="qty" data-key="{{ line_item.key }}" data-q="{{ line_item.quantity | minus: 1 }}">{% render 'mc-cart-icon', icon: 'minus' %}</button>
+                    <span>{{ line_item.quantity }}</span>
+                    <button type="button" aria-label="{{ s.more_label | escape }}" data-mcc="qty" data-key="{{ line_item.key }}" data-q="{{ line_item.quantity | plus: 1 }}">{% render 'mc-cart-icon', icon: 'plus' %}</button>
+                  </span>
+                {%- endif -%}
+                <button type="button" class="mcc-rm" data-mcc="{% if is_kit %}remove{% else %}qty{% endif %}" data-key="{{ line_item.key }}" data-q="0"{% if is_kit and refill_cart %} data-also="{{ refill_keys }}"{% endif %}>{% render 'mc-cart-icon', icon: 'trash' %}{{ s.remove_label | escape }}<span class="sr-only"> {{ line_item.product.title | escape }}</span></button>
+              </div>
+            </li>
+          {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- comment -%} A diffuser without its scent yet: the free scent is a slot to fill. {%- endcomment -%}
+        {%- if open_slots > 0 and section.blocks.size > 0 -%}
+          <div class="mcc-slot">
+            <p class="mcc-h">{% render 'mc-cart-icon', icon: 'gift' %}{% if open_slots == 1 %}{{ s.slot_title_one | escape }}{% else %}{{ s.slot_title_many | escape }}{% endif %}</p>
+            <p class="mcc-slot-p">{{ s.slot_text | escape | replace: '[n]', open_slots }}{% if refill_cart and s.slot_refill_text != blank %} {{ s.slot_refill_text | escape | replace: '[plan]', plan_lower }}{% endif %}</p>
+            <div class="mcc-chips">
+              {%- for block in section.blocks -%}
+                {%- assign p = block.settings.product -%}
+                {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+                <button type="button" data-mcc="add" data-id="{{ p.selected_or_first_available_variant.id }}"{% if refill_cart %} data-plan="{{ refill_plan.id }}"{% endif %} {{ block.shopify_attributes }}>
+                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 88, height: 88 }}{%- endif -%}
+                  <span>{{ p.title | split: ' – ' | first }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- elsif refill_cart == false and section.blocks.size > 0 -%}
+          {%- if diffusers > 0 or has_scent_lines -%}
+            <div class="mcc-more">
+              <p class="mcc-h">{{ s.add_title | escape }}</p>
+              {%- for block in section.blocks -%}
+                {%- assign p = block.settings.product -%}
+                {%- if p == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+                <div class="mcc-up" {{ block.shopify_attributes }}>
+                  {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}{%- endif -%}
+                  <div><b>{{ p.title | split: ' – ' | first }}</b>{%- if block.settings.smells_like != blank -%}<span>{{ block.settings.smells_like | escape }}</span>{%- endif -%}</div>
+                  <button type="button" class="mcc-add" data-mcc="add" data-id="{{ p.selected_or_first_available_variant.id }}">{% render 'mc-cart-icon', icon: 'plus' %}{{ p.price | money }}</button>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if s.quote != blank -%}
+          <div class="mcc-quote">
+            <blockquote>{{ s.quote | escape }}</blockquote>
+            <div>
+              <span class="mcc-stars" aria-hidden="true">{% for i in (1..5) %}{% render 'mc-cart-icon', icon: 'star' %}{% endfor %}</span>
+              {%- if s.quote_author != blank -%}<span>{{ s.quote_author | escape }}</span>{%- endif -%}
+              {%- if s.rating_text != blank -%}<span>{{ s.rating_text | escape }}</span>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {{ mcc_trust }}
+      </div>
+    </div>
+
+    <div slot="footer" class="mcc-foot">
+      <div class="mcc-rows">
+        <div><span>{{ s.subtotal_label | escape }}</span><span>{% if saved > 0 %}<s>{{ reference_total | money }}</s>{% endif %}<b>{{ cart.total_price | money }}</b></span></div>
+        <div class="mcc-row2">
+          {%- if saved > 0 -%}
+            <span class="mcc-save">{% render 'mc-cart-icon', icon: 'check' %}{{ s.save_label | escape }} {{ saved | money }}</span>
+          {%- else -%}
+            <span>{{ s.taxes_label | escape }}</span>
+          {%- endif -%}
+          <span>{{ s.shipping_label | escape }}</span>
+        </div>
+        {%- if refill_total > 0 and s.refill_then != blank -%}
+          {%- assign refill_money = refill_total | money -%}
+          <p class="mcc-then">{{ s.refill_then | escape | replace: '[amount]', refill_money | replace: '[plan]', plan_lower | replace: '[n]', refill_units }}</p>
+        {%- endif -%}
+      </div>
+      {%- form 'cart', cart, class: 'mcc-form' -%}
+        {%- if s.show_installments -%}<div class="mcc-terms">{{ form | payment_terms }}</div>{%- endif -%}
+        <button type="submit" name="checkout" class="mcc-go">{% render 'mc-cart-icon', icon: 'lock' %}<span>{{ s.checkout_label | escape }}</span><i>|</i><span>{{ cart.total_price | money }}</span></button>
+        {%- if s.show_fast_pay and additional_checkout_buttons -%}
+          <div class="mcc-fast additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</cart-drawer>
+
+{%- assign mc_f = shop.url | append: '/cdn/shop/files/mc-dkr-f-' -%}
+<style>
+  @font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url({{ mc_f }}dm-400.woff2) format("woff2")}
+  @font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url({{ mc_f }}dm-500.woff2) format("woff2")}
+  @font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url({{ mc_f }}dm-600.woff2) format("woff2")}
+  @font-face{font-family:"DM Sans";font-style:normal;font-weight:700 800;font-display:swap;src:url({{ mc_f }}dm-700.woff2) format("woff2")}
+  /* the drawer opens full size: the whole screen on a phone, a full-height panel on a desktop */
+  #cart-drawer{--mc-cream:#F9F6EE;--mc-paper:#FFFDF9;--mc-sand:#EAE1D1;--mc-stone:#CFC4B1;--mc-drift:#6E655B;--mc-night:#161210;--mc-sig:#6169DF;--mc-ink:#4B55D6;--mc-wash:#E7E8FB;--mc-ok:#2E6B4F;
+    --rounded-sm:0px;--dialog-background:249 246 238;--background:249 246 238;--text-color:22 18 16;--drawer-body-padding:0px;--drawer-footer-padding:0px;--drawer-content-max-height:none;
+    padding:0;top:0;height:100%;width:100%;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5;letter-spacing:normal;color:var(--mc-night);-webkit-font-smoothing:antialiased}
+  #cart-drawer::part(content){height:100%;max-height:none;border-radius:0}
+  #cart-drawer::part(body){padding:0;display:block;overscroll-behavior:contain}
+  #cart-drawer::part(footer){padding:0;border:0;margin:0}
+  @media screen and (min-width:700px){#cart-drawer{width:480px}}
+  #cart-drawer :where(p,ul,li,blockquote,h2,h3){margin:0;padding:0}
+  #cart-drawer :where(ul){list-style:none}
+  #cart-drawer :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;letter-spacing:inherit;text-transform:none;min-height:0;box-shadow:none}
+  #cart-drawer :where(a){color:inherit;text-decoration:none}
+  #cart-drawer :where(img){display:block;max-width:100%;height:auto}
+  #cart-drawer .mcc-ic{width:1em;height:1em;flex:none;display:block}
+  #cart-drawer button:focus-visible,#cart-drawer a:focus-visible{outline:2px solid var(--mc-ink);outline-offset:2px;border-radius:6px}
+  #cart-drawer.mcc-busy .cart-drawer__inner,#cart-drawer.mcc-busy .mcc-empty{opacity:.55;pointer-events:none;transition:opacity .15s}
+  /* header: stays at the top while the lines scroll */
+  #cart-drawer .mcc-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 20px;background:var(--mc-cream);border-bottom:1px solid var(--mc-sand)}
+  #cart-drawer .mcc-title{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+  #cart-drawer .mcc-title span{font-weight:500;font-size:15px;letter-spacing:0;color:var(--mc-drift);margin-left:8px}
+  #cart-drawer .mcc-x{position:static;width:44px;height:44px;border-radius:50%;background:var(--mc-sand);display:grid;place-items:center;font-size:20px}
+  #cart-drawer .mcc-body{display:grid;gap:16px;padding:16px 20px 22px;align-content:start}
+  #cart-drawer .mcc-h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  #cart-drawer .mcc-h .mcc-ic{font-size:20px;color:var(--mc-ink)}
+  /* one more diffuser */
+  #cart-drawer .mcc-offer{background:var(--mc-wash);border-radius:16px;padding:14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+  #cart-drawer .mcc-offer img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+  #cart-drawer .mcc-offer-t{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  #cart-drawer .mcc-offer-p{font-size:14.5px;line-height:1.4;margin-top:3px}
+  #cart-drawer .mcc-btn{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:var(--mc-night);color:var(--mc-cream);font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
+  #cart-drawer .mcc-btn .mcc-ic{font-size:16px}
+  #cart-drawer .mcc-btn i{font-style:normal;opacity:.5;font-weight:400}
+  #cart-drawer .mcc-band{background:var(--mc-wash);border-radius:16px;padding:14px;display:grid;gap:10px;justify-items:start;font-size:15px;line-height:1.4}
+  /* lines */
+  #cart-drawer .mcc-line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--mc-sand)}
+  #cart-drawer .mcc-line:first-child{padding-top:0}
+  #cart-drawer .mcc-thumb{width:72px;height:72px;border-radius:12px;overflow:hidden;background:var(--mc-sand)}
+  #cart-drawer .mcc-thumb img{width:72px;height:72px;object-fit:cover}
+  #cart-drawer .mcc-name{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+  #cart-drawer .mcc-sub{font-size:14px;color:var(--mc-drift);line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+  #cart-drawer .mcc-plan{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:600;color:var(--mc-ink)}
+  #cart-drawer .mcc-plan .mcc-ic{font-size:15px}
+  #cart-drawer .mcc-pr{text-align:right;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+  #cart-drawer .mcc-pr b{display:block;font-size:16px;font-weight:700}
+  #cart-drawer .mcc-pr b.free{color:var(--mc-ink)}
+  #cart-drawer .mcc-pr s{font-size:13px;color:var(--mc-drift)}
+  #cart-drawer .mcc-ctl{grid-column:2 / -1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-2px}
+  #cart-drawer .mcc-qty{display:inline-flex;align-items:center;border-radius:999px;box-shadow:inset 0 0 0 1px var(--mc-stone);background:var(--mc-paper)}
+  #cart-drawer .mcc-qty button{width:44px;height:40px;display:grid;place-items:center;font-size:16px}
+  #cart-drawer .mcc-qty button[disabled]{opacity:.3;cursor:default}
+  #cart-drawer .mcc-qty span{min-width:22px;text-align:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+  #cart-drawer .mcc-fixed{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;color:var(--mc-drift);font-variant-numeric:tabular-nums}
+  #cart-drawer .mcc-rm{min-height:40px;padding:0 4px;display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mc-drift);text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+  #cart-drawer .mcc-rm .mcc-ic{font-size:16px}
+  /* the free scent still to pick */
+  #cart-drawer .mcc-slot{border:1.5px dashed var(--mc-ink);border-radius:16px;padding:14px;display:grid;gap:10px;background:var(--mc-paper)}
+  #cart-drawer .mcc-slot-p{font-size:14px;color:var(--mc-drift);margin-top:-4px}
+  #cart-drawer .mcc-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #cart-drawer .mcc-chips button{display:grid;justify-items:center;align-content:start;gap:5px;text-align:center;font-size:12px;font-weight:600;line-height:1.2;min-height:44px}
+  #cart-drawer .mcc-chips img{width:100%;aspect-ratio:1;border-radius:12px;object-fit:cover}
+  /* add a scent */
+  #cart-drawer .mcc-more{display:grid;gap:8px}
+  #cart-drawer .mcc-up{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--mc-paper);box-shadow:inset 0 0 0 1px var(--mc-sand)}
+  #cart-drawer .mcc-up img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+  #cart-drawer .mcc-up b{display:block;font-size:15px;font-weight:700;line-height:1.25}
+  #cart-drawer .mcc-up span{display:block;font-size:13px;color:var(--mc-drift);line-height:1.3}
+  #cart-drawer .mcc-add{min-height:44px;padding:0 14px;border-radius:999px;background:var(--mc-night);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #cart-drawer .mcc-add .mcc-ic{font-size:15px}
+  /* proof */
+  #cart-drawer .mcc-quote{display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--mc-sand)}
+  #cart-drawer .mcc-quote blockquote{font-size:15px;line-height:1.45;border:0;quotes:none}
+  #cart-drawer .mcc-quote div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mc-drift)}
+  #cart-drawer .mcc-stars{display:inline-flex;gap:1px;color:var(--mc-night);font-size:14px}
+  #cart-drawer .mcc-stars .mcc-ic{fill:currentColor}
+  #cart-drawer .mcc-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+  #cart-drawer .mcc-trust li{display:grid;justify-items:center;align-content:start;gap:5px;font-size:12.5px;font-weight:600;line-height:1.25}
+  #cart-drawer .mcc-trust .mcc-ic{font-size:20px;color:var(--mc-ink)}
+  /* pay bar: the drawer's footer, it never scrolls */
+  #cart-drawer .mcc-foot{background:var(--mc-paper);border-top:1px solid var(--mc-stone);padding:10px 20px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;box-shadow:0 -10px 24px rgba(22,18,16,.07)}
+  #cart-drawer .mcc-rows{display:grid;gap:3px;font-size:15px}
+  #cart-drawer .mcc-rows > div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+  #cart-drawer .mcc-rows s{color:var(--mc-drift);margin-right:6px;font-size:14px}
+  #cart-drawer .mcc-row2{font-size:14px;color:var(--mc-drift)}
+  #cart-drawer .mcc-save{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--mc-ok)}
+  #cart-drawer .mcc-save .mcc-ic{font-size:15px}
+  #cart-drawer .mcc-then{font-size:13px;color:var(--mc-drift);line-height:1.35}
+  #cart-drawer .mcc-form{display:grid;gap:8px;margin:0}
+  #cart-drawer .mcc-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:999px;background:var(--mc-sig);color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  #cart-drawer .mcc-go .mcc-ic{font-size:18px}
+  #cart-drawer .mcc-go i{font-style:normal;opacity:.55;font-weight:400}
+  #cart-drawer .mcc-fast{min-height:44px}
+  #cart-drawer .mcc-terms{background-color:var(--mc-paper);font-size:13px;color:var(--mc-drift);text-align:center}
+  #cart-drawer .mcc-terms:empty{display:none}
+  /* empty cart */
+  #cart-drawer .mcc-empty{display:grid;gap:16px;padding:22px 20px 24px;align-content:start;text-align:left;justify-items:stretch;max-width:none;margin:0}
+  #cart-drawer .mcc-empty-t{font-size:22px;font-weight:700;letter-spacing:-.03em}
+  #cart-drawer .mcc-empty-p{font-size:15px;color:var(--mc-drift);margin-top:-10px}
+  #cart-drawer .mcc-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #cart-drawer .mcc-doors a{display:grid;gap:8px;align-content:start;border-radius:16px;background:var(--mc-paper);box-shadow:inset 0 0 0 1px var(--mc-sand);padding:8px 8px 12px}
+  #cart-drawer .mcc-doors img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+  #cart-drawer .mcc-doors b{font-size:16px;font-weight:700;padding:0 4px}
+  #cart-drawer .mcc-doors span{font-size:13px;color:var(--mc-drift);padding:0 4px;margin-top:-6px;line-height:1.3}
+</style>
+
+<script>
+(function(){
+  if(window.__mcCart)return;window.__mcCart=1;
+  var root=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+  function drawer(){return document.getElementById('cart-drawer')}
+  function sid(){var d=drawer(),w=d&&d.closest('.shopify-section');return w?w.id.replace('shopify-section-',''):null}
+  function post(path,body){
+    var id=sid();if(id)body.sections=[id];
+    return fetch(root+path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})});
+  }
+  /* cart/add.js answers with the added lines; the theme's refresh needs the whole cart plus the section's new HTML */
+  function withCart(added){return fetch(root+'cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(c){c.sections=added.sections;return c})}
+  function refresh(cart){document.documentElement.dispatchEvent(new CustomEvent('cart:change',{bubbles:true,detail:{baseEvent:'variant:add',cart:cart}}))}
+  function busy(on){var d=drawer();if(d)d.classList.toggle('mcc-busy',!!on)}
+  document.addEventListener('click',function(e){
+    var d=drawer(),b=e.target.closest&&e.target.closest('[data-mcc]');
+    if(!b||!d||!d.contains(b))return;
+    e.preventDefault();if(d.classList.contains('mcc-busy'))return;
+    var a=b.getAttribute('data-mcc'),p,u;
+    if(a==='qty'){p=post('cart/change.js',{id:b.getAttribute('data-key'),quantity:+b.getAttribute('data-q')})}
+    else if(a==='swap'&&b.hasAttribute('data-up')){
+      /* one more diffuser goes in through cart/add.js, so the store's add-to-cart tracking sees it; then the smaller kit leaves */
+      p=post('cart/add.js',{items:[{id:+b.getAttribute('data-to'),quantity:1}]}).then(function(){return post('cart/change.js',{id:b.getAttribute('data-key'),quantity:0})});
+    }
+    else if(a==='swap'||a==='remove'){
+      u={};u[b.getAttribute('data-key')]=0;
+      if(a==='swap')u[b.getAttribute('data-to')]=1;
+      if(b.getAttribute('data-drop'))u[b.getAttribute('data-drop')]=+b.getAttribute('data-drop-q');
+      (b.getAttribute('data-also')||'').split('|').forEach(function(k){if(k)u[k]=0});
+      p=post('cart/update.js',{updates:u});
+    }
+    else if(a==='add'){
+      var it={id:+b.getAttribute('data-id'),quantity:1};if(b.getAttribute('data-plan'))it.selling_plan=+b.getAttribute('data-plan');
+      p=post('cart/add.js',{items:[it]}).then(withCart);
+    }
+    else return;
+    busy(1);
+    p.then(refresh).catch(function(){document.dispatchEvent(new CustomEvent('cart:refresh'))}).then(function(){busy(0)});
+  });
+  /* a page that has just added to the cart calls window.MCCart.open(): the drawer reloads from the server and opens.
+     It answers false when the drawer is not ready, so the page can fall back to the cart page. */
+  window.MCCart={open:function(){var d=drawer();if(!d||typeof d.show!=='function')return false;document.dispatchEvent(new CustomEvent('cart:refresh'));d.show();return true}};
+  /* the cart page itself opens the drawer, so every page that still sends buyers to /cart shows the same cart */
+  var path=location.pathname.replace(/\/+$/,'');
+  if(path===(root+'cart').replace(/\/+$/,'')&&window.customElements&&customElements.whenDefined){
+    customElements.whenDefined('cart-drawer').then(function(){var d=drawer();if(d&&typeof d.show==='function')setTimeout(function(){d.show()},60)});
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "paragraph", "content": "Maison Croyez cart drawer. Prices, free scents and refill plans come from the cart. The scents offered inside it are the blocks below, in that order." },
+    { "type": "header", "content": "Products" },
+    { "type": "product", "id": "kit_product", "label": "Diffuser kit", "info": "Its options, in order, are 1, 2 and 3 diffusers." },
+    { "type": "image_picker", "id": "kit_image", "label": "Kit picture" },
+    { "type": "url", "id": "kits_link", "label": "Kits page (empty cart)" },
+    { "type": "image_picker", "id": "scents_image", "label": "Scents picture (empty cart)" },
+    { "type": "url", "id": "scents_link", "label": "Scents page (empty cart)" },
+    { "type": "header", "content": "Header" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Your cart" },
+    { "type": "text", "id": "count_one", "label": "Count, one", "default": "item" },
+    { "type": "text", "id": "count_many", "label": "Count, several", "default": "items" },
+    { "type": "header", "content": "One more diffuser", "info": "[add] is the price of the extra diffuser, [single] the price of one, [saved] the saving on the kit, [n] the number of diffusers." },
+    { "type": "text", "id": "offer_title_first", "label": "Title with one diffuser", "default": "Living room or bedroom?" },
+    { "type": "text", "id": "offer_title_more", "label": "Title with two", "default": "One more room?" },
+    { "type": "textarea", "id": "offer_text", "label": "Text", "default": "One diffuser covers up to 600 sq ft. Add one more for [add] instead of [single]. It comes with its own free scent." },
+    { "type": "text", "id": "offer_button", "label": "Button", "default": "Add Diffuser" },
+    { "type": "textarea", "id": "offer_full", "label": "Text with the largest kit", "default": "Three rooms covered. You save [saved] on the diffusers and get [n] free scents." },
+    { "type": "textarea", "id": "band_text", "label": "Scents without a kit: text", "default": "Add a diffuser kit and one of these scents is free. Shipping is already free on this order." },
+    { "type": "text", "id": "band_button", "label": "Scents without a kit: button", "default": "Add a kit" },
+    { "type": "header", "content": "Lines", "info": "[n] is the number of diffusers." },
+    { "type": "text", "id": "kit_note_one", "label": "Kit note, one diffuser", "default": "Includes 1 Free Scent on your order." },
+    { "type": "text", "id": "kit_note_many", "label": "Kit note, several", "default": "Includes [n] Free Scents on your order." },
+    { "type": "text", "id": "scent_free_note", "label": "Scent note, free", "default": "100ml, free with your kit." },
+    { "type": "text", "id": "scent_note", "label": "Scent note", "default": "100ml" },
+    { "type": "text", "id": "refill_prefix", "label": "Refill line starts with", "default": "Refills" },
+    { "type": "text", "id": "free_label", "label": "Free", "default": "FREE" },
+    { "type": "text", "id": "qty_label", "label": "Quantity", "default": "Qty" },
+    { "type": "text", "id": "remove_label", "label": "Remove", "default": "Remove" },
+    { "type": "text", "id": "less_label", "label": "One less (for screen readers)", "default": "One less" },
+    { "type": "text", "id": "more_label", "label": "One more (for screen readers)", "default": "One more" },
+    { "type": "header", "content": "Free scent to pick", "info": "[n] is how many are left, [plan] the refill plan." },
+    { "type": "text", "id": "slot_title_one", "label": "Title, one", "default": "Pick your free scent" },
+    { "type": "text", "id": "slot_title_many", "label": "Title, several", "default": "Pick your free scents" },
+    { "type": "text", "id": "slot_text", "label": "Text", "default": "[n] still to choose. Tap one to add it." },
+    { "type": "text", "id": "slot_refill_text", "label": "Added with refills", "default": "It comes on your refill plan, [plan]." },
+    { "type": "header", "content": "Add a scent" },
+    { "type": "text", "id": "add_title", "label": "Title", "default": "Add a scent:" },
+    { "type": "text", "id": "best_title", "label": "Title in the empty cart", "default": "Best sellers:" },
+    { "type": "header", "content": "Proof" },
+    { "type": "textarea", "id": "quote", "label": "Customer quote", "info": "A real review only." },
+    { "type": "text", "id": "quote_author", "label": "Who said it" },
+    { "type": "text", "id": "rating_text", "label": "Rating" },
+    { "type": "text", "id": "trust_1", "label": "Promise 1", "default": "Free Shipping from Miami" },
+    { "type": "text", "id": "trust_2", "label": "Promise 2", "default": "30 Days or Every Dollar Back" },
+    { "type": "text", "id": "trust_3", "label": "Promise 3", "default": "Lifetime Warranty" },
+    { "type": "header", "content": "Pay bar", "info": "[amount] is the refill total, [plan] the plan, [n] the number of refill bottles." },
+    { "type": "text", "id": "subtotal_label", "label": "Subtotal", "default": "Subtotal" },
+    { "type": "text", "id": "save_label", "label": "You save", "default": "You save" },
+    { "type": "text", "id": "taxes_label", "label": "Taxes", "default": "Taxes at checkout" },
+    { "type": "text", "id": "shipping_label", "label": "Shipping", "default": "Free shipping" },
+    { "type": "textarea", "id": "refill_then", "label": "Refill line", "default": "Then [amount] [plan] for your refills. Cancel any time." },
+    { "type": "text", "id": "checkout_label", "label": "Button", "default": "Checkout" },
+    { "type": "checkbox", "id": "show_fast_pay", "label": "Show fast-pay buttons", "default": true },
+    { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay payment options", "default": true },
+    { "type": "header", "content": "Empty cart", "info": "[price] is the lowest price." },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "Your cart is empty." },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Start with a kit, or pick a scent for the diffuser you have." },
+    { "type": "text", "id": "door_kits_title", "label": "Kits title", "default": "Diffuser kits" },
+    { "type": "text", "id": "door_kits_text", "label": "Kits text", "default": "From [price], first scents free" },
+    { "type": "text", "id": "door_scents_title", "label": "Scents title", "default": "Scents" },
+    { "type": "text", "id": "door_scents_text", "label": "Scents text", "default": "Seven scents, [price] each" }
+  ],
+  "blocks": [
+    {
+      "type": "scent",
+      "name": "Scent",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Scent" },
+        { "type": "text", "id": "smells_like", "label": "Smells like", "default": "Smells like" }
+      ]
+    }
+  ]
+}
+{% endschema %}

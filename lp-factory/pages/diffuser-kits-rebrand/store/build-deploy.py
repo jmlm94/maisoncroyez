@@ -88,7 +88,7 @@ js = js.replace(a, "  $('#cta').addEventListener('click',function(){checkout()})
 # round 19: the sticky button only scrolls to step 1 (no cart), so the page's own handler stays as it is
 a = "  render();\n})();"; assert js.count(a) == 1
 CART = r'''
-  /* ---- the store: one kit variant + the picked scents (on the refill plan, or one-time) -> /cart/add.js -> checkout.
+  /* ---- the store: one kit variant + the picked scents (on the refill plan, or one-time) -> /cart/add.js -> the cart drawer.
      The free scents come from the automatic discounts "Diffuser kit: N free scent(s)". Lines this page owns are removed
      first, so the checkout holds exactly what the page shows. No plans yet (CFG.plans = null): step 3 is hidden and the
      scents go in one-time. ---- */
@@ -107,7 +107,9 @@ CART = r'''
       var u={},n=0;(c.items||[]).forEach(function(l){if(mine.indexOf(l.variant_id)>-1){u[l.key]=0;n++}});
       return n?post('/cart/update.js',{updates:u}):0;
     }).then(function(){return post('/cart/add.js',{items:items})}).then(function(){
-      setTimeout(function(){location.href='/checkout'},800); /* the channel pixel sends AddToCart right after /cart/add.js */
+      /* owner 2026-11-30: "Make all the pages go to drawer". The theme's cart drawer reloads and opens with the kit in it;
+         without the drawer, the cart page opens it. The channel pixel sends AddToCart right after /cart/add.js. */
+      setTimeout(function(){setBusy(false);if(!(window.MCCart&&window.MCCart.open()))location.href='/cart'},500);
     }).catch(function(){setBusy(false);say('Something went wrong adding to your cart. Please try again.')});
   }
   if(!CFG.plans){st.freq=0;var s3=$('#step3');if(s3)s3.hidden=true;

@@ -53,7 +53,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .cd-qty button[disabled]{opacity:.3;cursor:default}
 .cd-fixed{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;color:var(--drift);font-variant-numeric:tabular-nums}
 .cd-band{background:var(--wash);border-radius:16px;padding:14px;display:grid;gap:10px;justify-items:start;font-size:15px;line-height:1.4}
-.cd-band .cd-add{background:var(--paper)}
 .cd-band>.ic{font-size:20px;color:var(--ink)}
 /* lines */
 .cd-lines{display:grid}
@@ -94,7 +93,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .cd-up b{display:block;font-size:15px;font-weight:700;line-height:1.25}
 .cd-up span{display:block;font-size:13px;color:var(--drift);line-height:1.3}
 .cd-up em{font-style:normal;font-size:12px;font-weight:600;color:var(--ink)}
-.cd-add{min-height:44px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--night);display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;white-space:nowrap}
+.cd-add{min-height:44px;padding:0 14px;border-radius:999px;background:var(--night);color:#fff;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;white-space:nowrap}
 .cd-add .ic{font-size:15px}
 /* proof */
 .cd-quote{display:grid;gap:8px;padding:14px;border-radius:16px;background:var(--sand)}
@@ -168,7 +167,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     <section>
       <h2>What is in it.</h2>
       <ul>
-        <li><b>One offer at the top: one more diffuser for 25% off.</b> "Living room or bedroom?" Each extra diffuser is $66 instead of $89 and brings its own free scent. One tap adds it; the plus and minus on the kit line change it back.</li>
+        <li><b>Built, round 5 (2026-11-30).</b> This page now shows the drawer as it is built on the store: your prices ($89, $159, $239), the product's Shopify name, all seven scents with "Smells like", black buttons, and the drawer opening full size.</li>
+        <li><b>One offer at the top: one more diffuser.</b> "Living room or bedroom?" The second diffuser is $70 instead of $89, the third $80, and each brings its own free scent. One tap adds it; the plus and minus on the kit line change it back.</li>
         <li><b>The free scent is a slot to fill.</b> Add a diffuser and the cart asks which scent comes with it. A free thing left unclaimed is the strongest pull in a cart.</li>
         <li><b>FREE and the struck price on every line.</b> The buyer sees $39.95 crossed out next to each scent, and one green line with the total saved.</li>
         <li><b>The cart does not offer refills.</b> You removed that box. Refills picked on the kits page still show on each scent line and under the total, so the buyer sees what she agreed to.</li>
@@ -223,7 +223,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     <section>
       <h2>Yours to decide.</h2>
       <ul>
-        <li><b>The new kit prices.</b> "25% off" is true only if the kits cost $155 for two diffusers and $221 for three. Today they are $159 and $239. I change them on the store, the kits page and the home page in the same deploy, once you say yes to those two numbers.</li>
         <li><b>Your refill plans make the first bottle free for anyone.</b> They take $39.95 off the first payment, kit or no kit. The cart is closed to it now, but your scent pages still let a buyer pick refills without a kit. That needs a change to the plan in Subi.</li>
         <li><b>The full cart page</b> at /cart. I would send it to this drawer so there is one cart to keep right.</li>
         <li><b>Scent names.</b> The store still calls them "Golden Blossom Harmony – Love (100ml)". The drawer can show the short names from the new pages.</li>
@@ -244,9 +243,10 @@ var S={golden:{n:'Golden Blossom Harmony',s:'Golden Blossom',k:'Honey floral',l:
   crisp:{n:'Crisp Citrus Scape',s:'Crisp Citrus',k:'Fresh citrus',l:'Citrus peel and green leaves.'},
   wildwood:{n:'Wildwood Mystique',s:'Wildwood',k:'Pine forest',l:'Pine and juniper.'},
   honey:{n:'Honey Nectar',s:'Honey Nectar',k:'Milk and honey',l:'Warm milk and honey.'}};
+var SM={golden:'Smells like fresh flowers and a little honey.',midnight:'Smells like white flowers and soft musk.',euphoric:'Smells like white peach and jasmine tea.',chilled:'Smells like lavender and eucalyptus.',crisp:'Smells like fresh citrus peel and green leaves.',wildwood:'Smells like pine and juniper.',honey:'Smells like warm milk and honey.'};
 var ORDER=['golden','midnight','euphoric','chilled','crisp','wildwood','honey']; /* by bottles sold this year */
 var PAIR={euphoric:['midnight'],midnight:['euphoric','golden'],golden:['midnight']}; /* most common pairs in this year's orders */
-var KIT={1:{p:8900,was:8900},2:{p:15500,was:17800},3:{p:22100,was:26700}} /* PROPOSED prices: today the store has $159 and $239 */,PRICE=3995,REFILL=2995;
+var KIT={1:{p:8900,was:8900},2:{p:15900,was:17800},3:{p:23900,was:26700}} /* the store's prices (owner 2026-11-30: no to $155 / $221) */,PRICE=3995,REFILL=2995;
 var PRESETS={kit1:{kit:1,scents:[['golden',1]],plan:0},kit2:{kit:2,scents:[['euphoric',1],['midnight',1]],plan:30},scents:{kit:0,scents:[['midnight',1],['chilled',1]],plan:0},empty:{kit:0,scents:[],plan:0}};
 var st=JSON.parse(JSON.stringify(PRESETS.kit1)),root=document.getElementById('cart'),toastEl=document.getElementById('toast'),tt;
 function $(c){return '$'+(c/100).toFixed(2)}
@@ -271,19 +271,19 @@ function head(n){return '<div class="cd-head"><h2>Your cart'+(n?'<span>'+pl(n,'i
 function offer(){
   if(st.kit>=3)return '<div class="cd-band"><span><b>Three rooms covered.</b> You save '+d(KIT[3].was-KIT[3].p)+' on the diffusers and get 3 free scents.</span></div>';
   var n=st.kit+1,add=KIT[n].p-KIT[st.kit].p;
-  return '<div class="cd-offer"><img src="'+IMG.kit+'" alt="" width="64" height="64"><div><h3>'+(st.kit===1?'Living room or bedroom?':'One more room?')+'</h3><p>One diffuser covers up to 600 sq ft. <b>Add '+(st.kit===1?'one more':'a third')+' for '+Math.floor((8900-add)/89)+'% off:</b> '+d(add)+' instead of $89. It comes with its own free scent.</p></div>'+
-    '<button type="button" class="cd-btn" data-a="more:'+n+'">'+I.plus+'Add one more diffuser <i>|</i> '+d(add)+'</button></div>';
+  return '<div class="cd-offer"><img src="'+IMG.kit+'" alt="" width="64" height="64"><div><h3>'+(st.kit===1?'Living room or bedroom?':'One more room?')+'</h3><p>One diffuser covers up to 600 sq ft. Add one more for '+d(add)+' instead of $89. It comes with its own free scent.</p></div>'+
+    '<button type="button" class="cd-btn" data-a="more:'+n+'">'+I.plus+'Add Diffuser <i>/</i> '+d(add)+I.arrow_right+'</button></div>';
 }
 function band(){return '<div class="cd-band"><span><b>Add a diffuser kit and one of these scents is free.</b> Shipping is already free on this order.</span><button type="button" class="cd-add" data-a="kit:1">'+I.plus+'Add a kit, $89</button></div>'}
 function kitLine(c){
-  return '<li class="cd-line"><img src="'+IMG.kit+'" alt="" width="72" height="72"><div><h3>Diffuser kit</h3><ul class="cd-bul"><li>'+st.kit+' Diffuser'+(st.kit>1?'s':'')+'</li><li>'+st.kit+' Free Scent'+(st.kit>1?'s':'')+'</li><li>Lifetime Warranty</li></ul></div>'+
+  return '<li class="cd-line"><img src="'+IMG.kit+'" alt="" width="72" height="72"><div><h3>Maison Croyez Diffuser Kits</h3><p class="cd-sub">Includes '+st.kit+' Free Scent'+(st.kit>1?'s':'')+' on your order.</p></div>'+
     '<div class="cd-pr"><b>'+$(c.k.p)+'</b>'+(c.k.was>c.k.p?'<s>'+$(c.k.was)+'</s>':'')+'</div>'+
     '<div class="cd-ctl"><span class="cd-qty"><button type="button" data-a="kit:'+(st.kit-1)+'" aria-label="One diffuser less"'+(st.kit<2?' disabled':'')+'>'+I.minus+'</button><span aria-label="Diffusers">'+st.kit+'</span><button type="button" data-a="kit:'+(st.kit+1)+'" aria-label="One more diffuser"'+(st.kit>2?' disabled':'')+'>'+I.plus+'</button></span>'+
     '<button type="button" class="cd-rm" data-a="rmkit">'+I.trash+'Remove<span class="sr"> the diffuser kit</span></button></div></li>';
 }
 function scentLine(r){
   var s=S[r.id],price=r.paid?'<b>'+$(r.paid*PRICE)+'</b>'+(r.free?'<s>'+$(r.q*PRICE)+'</s>':''):'<b class="free">FREE</b><s>'+$(r.q*PRICE)+'</s>';
-  var sub=s.k+', 100 ml'+(r.free&&r.paid?' | '+r.free+' free with your kit':r.free?' | free with your kit':'');
+  var sub=(r.free&&!r.paid)?'100ml, free with your kit.':'100ml';
   var plan=(st.plan&&st.kit&&r.free)?'<span class="cd-plan">'+I.calendar_check+'Refills every '+st.plan+' days, '+$(REFILL)+'</span>':'';
   return '<li class="cd-line"><img src="'+IMG[r.id]+'" alt="" width="72" height="72"><div><h3>'+s.n+'</h3><p class="cd-sub">'+sub.replace(' | ',', ')+'</p>'+plan+'</div><div class="cd-pr">'+price+'</div>'+
     '<div class="cd-ctl">'+(refillCart()?'<span class="cd-fixed">Qty '+r.q+'</span>':'<span class="cd-qty"><button type="button" data-a="dec:'+r.id+'" aria-label="One less '+s.n+'">'+I.minus+'</button><span aria-label="Quantity">'+r.q+'</span><button type="button" data-a="inc:'+r.id+'" aria-label="One more '+s.n+'">'+I.plus+'</button></span>')+
@@ -296,9 +296,9 @@ function slot(n){
 }
 function more(c){
   if(refillCart())return '';
-  var list=suggest();if(!list.length)return '';
+  var list=ORDER.map(function(id){return{id:id}});
   var h='<div class="cd-more"><h3>Add a scent:</h3>';
-  list.forEach(function(o){var s=S[o.id],free=c.open>0;h+='<div class="cd-up"><img src="'+IMG[o.id]+'" alt="" width="56" height="56"><div><b>'+s.n+'</b><span>'+s.l+'</span>'+(o.why?'<em>'+o.why+'</em>':'')+'</div><button type="button" class="cd-add" data-a="add:'+o.id+'" aria-label="Add '+s.n+', '+(free?'free with your kit':$(PRICE))+'">'+I.plus+(free?'Free':$(PRICE))+'</button></div>'});
+  list.forEach(function(o){var s=S[o.id],free=c.open>0;h+='<div class="cd-up"><img src="'+IMG[o.id]+'" alt="" width="56" height="56"><div><b>'+s.n+'</b><span>'+SM[o.id]+'</span></div><button type="button" class="cd-add" data-a="add:'+o.id+'" aria-label="Add '+s.n+', '+(free?'free with your kit':$(PRICE))+'">'+I.plus+(free?'Free':$(PRICE))+'</button></div>'});
   return h+'</div>';
 }
 function proof(){

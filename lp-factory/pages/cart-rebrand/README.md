@@ -103,3 +103,11 @@ Checks: totals $89.00 / $155.00 / $194.95 with a third scent / $221.00; refills 
 both fast-pay buttons 44 px high; all earlier checks still pass.
 Left under "Yours to decide": the two kit prices, the refill plan on the scent pages (Subi), /cart to the drawer, short
 scent names.
+
+## Round 5, as built (2026-11-30)
+Owner: "No to the proposal. Add comment changes. Deploy. […] Make it full size please." The kit prices stay $89 / $159 /
+$239; the offer says "$70 instead of $89" (third: $80), button "+ Add Diffuser / $70 →". Five comments applied: Shopify
+product title on the kit line, "Includes N Free Scent(s) on your order.", "100ml, free with your kit.", all seven scents
+with "Smells like …", black add buttons. The real drawer is in lp-factory/theme/cart-drawer/ (see its README for where it
+is live). Artifact https://claude.ai/artifact/4GR7yjavUhw3Yde7KX8nuk version 5. A second copy of the page was published by
+mistake at https://claude.ai/artifact/RAkUs3gFqXXc5XVLfuZHA5 (same content).

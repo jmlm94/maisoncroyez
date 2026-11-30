@@ -242,3 +242,9 @@ His word: "Ok we're ready to deploy. You can also fix the PDF yourself then." St
 - Live check (page-shot-supply run sp9-35e85d7, shots/20261127T2221-*): the live body matches the repo byte for byte;
   phone and desktop show the title "One payment. No more monthly charges." and the banner "BLACK FRIDAY OFFER", reach
   step 3 with no page errors; the real cart run added the 12-month supply at $359.40, landed on checkout, cart cleared.
+
+## sp10 (2026-11-30): the button opens the cart drawer
+- Owner: "Make all the pages go to drawer instead from now on." After the add to cart the app calls `window.MCCart.open()`;
+  without the drawer on the page it goes straight to checkout as before.
+- App 134,810 B at commit 3ea74d28 via fileUpdate 46573254148205; css unchanged; page 163021881453 body = page-body.html
+  (key sp10-3ea74d2), 22:58Z. The live body matches the repo byte for byte.

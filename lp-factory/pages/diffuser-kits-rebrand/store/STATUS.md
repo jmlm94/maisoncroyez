@@ -158,3 +158,10 @@ reconnects; the standing push-live instruction is on hold until then. Live page 
 
 ## 2026-11-27: best sellers
 Owner: "Switch to euphoric bloom". Store units put Euphoric Bloom third and Crisp Citrus Scape fifth. pdp.src.html and the preview now use Midnight Sensation, Golden Blossom Harmony, Euphoric Bloom for "Can't decide?". NOT on the live page yet: the store files in this folder are unchanged (key dkr20-trim) because Shopify is still disconnected. Deploy on his word.
+
+## 2026-11-30: dkr21-drawer
+Owner: "Make all the pages go to drawer instead from now on." After its add to cart the page calls `window.MCCart.open()`
+(the theme's new cart drawer); on a theme without that drawer it goes straight to checkout as before. The build also ships
+the Euphoric Bloom best-seller switch from 2026-11-27. Deployed 22:46Z: fileUpdate js 47043376775277 from raw @ 3ea74d28
+(css unchanged), pageUpdate 163782164589, key dkr21-drawer; the live body matches page-body.html. Until the theme with the
+new drawer is published the page behaves as before (checkout).

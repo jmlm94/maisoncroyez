@@ -1,0 +1,116 @@
+{
+  "type": "custom.overlay",
+  "name": "Overlay group",
+  "sections": {
+    "newsletter-popup": {
+      "type": "newsletter-popup",
+      "disabled": true,
+      "settings": {
+        "apparition_delay": 5,
+        "show_only_on_index": true,
+        "show_only_for_visitors": true,
+        "show_only_once": true,
+        "title": "Signup for our newsletter",
+        "button_text": "Subscribe",
+        "subtext": "Describe what your customers will receive when subscribing to your newsletter."
+      }
+    },
+    "privacy-banner": {
+      "type": "privacy-banner",
+      "disabled": true,
+      "settings": {
+        "privacy_bar_title": "Cookie policy",
+        "privacy_bar_content": "<p>We use cookies and similar technologies to provide the best experience on our website. Refer to our Privacy Policy for more information.</p>"
+      }
+    },
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "blocks": {
+        "scent_golden": {
+          "type": "scent",
+          "settings": {
+            "product": "golden-blossom-harmony-for-love-100ml",
+            "smells_like": "Smells like fresh flowers and a little honey."
+          }
+        },
+        "scent_midnight": {
+          "type": "scent",
+          "settings": {
+            "product": "midnight-sensation-for-love-manifestation-100ml",
+            "smells_like": "Smells like white flowers and soft musk."
+          }
+        },
+        "scent_euphoric": {
+          "type": "scent",
+          "settings": {
+            "product": "euphoric-bloom-for-energy-100ml",
+            "smells_like": "Smells like white peach and jasmine tea."
+          }
+        },
+        "scent_chilled": {
+          "type": "scent",
+          "settings": {
+            "product": "chilled-citrus-for-relaxation-and-concentration-100ml",
+            "smells_like": "Smells like lavender and eucalyptus."
+          }
+        },
+        "scent_crisp": {
+          "type": "scent",
+          "settings": {
+            "product": "crisp-citrus-scape-for-abundance-100ml",
+            "smells_like": "Smells like fresh citrus peel and green leaves."
+          }
+        },
+        "scent_wildwood": {
+          "type": "scent",
+          "settings": {
+            "product": "wildwood-mystique-for-purification-100ml",
+            "smells_like": "Smells like pine and juniper."
+          }
+        },
+        "scent_honey": {
+          "type": "scent",
+          "settings": {
+            "product": "honey-nectar-for-turning-ideas-into-reality-100ml",
+            "smells_like": "Smells like warm milk and honey."
+          }
+        }
+      },
+      "block_order": [
+        "scent_golden",
+        "scent_midnight",
+        "scent_euphoric",
+        "scent_chilled",
+        "scent_crisp",
+        "scent_wildwood",
+        "scent_honey"
+      ],
+      "settings": {
+        "kit_product": "maison-croyez-diffuser-kit",
+        "kit_image": "shopify://shop_images/mc-home-door-kits.webp",
+        "kits_link": "shopify://pages/diffuser-kits-2",
+        "scents_image": "shopify://shop_images/mc-home-door-scents.webp",
+        "scents_link": "shopify://collections/power-fragrances",
+        "quote": "“Just bought my 2nd one for the other side of my house. Visitors always comment on how wonderful my house smells.”",
+        "quote_author": "Michael C., verified purchase",
+        "rating_text": "4.7 | 124 reviews"
+      }
+    },
+    "search-drawer": {
+      "type": "search-drawer",
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "show_article_category": true,
+        "search_menu": "",
+        "search_menu_show_title": true
+      }
+    }
+  },
+  "order": [
+    "newsletter-popup",
+    "privacy-banner",
+    "cart-drawer",
+    "search-drawer"
+  ]
+}

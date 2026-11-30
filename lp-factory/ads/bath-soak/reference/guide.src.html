@@ -1,0 +1,212 @@
+<title>Bath Soak Reference</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=Roboto+Mono:wght@400..700&display=swap">
+<style>
+/* Layout: a working reference, pictures first, then text to copy. Sheets slide sideways, singles sit in a grid,
+   every block of text has its own copy button. One committed look: the brand's colours plus the three pouch colours. */
+:root{
+  --cream:#F9F6EE;--paper:#FFFDF9;--sand:#EAE1D1;--stone:#CFC4B1;--drift:#6E655B;--night:#161210;
+  --sig:#6169DF;--ink:#4B55D6;--wash:#E7E8FB;--ok:#2E6B4F;--no:#9A3324;
+  --unwind:#A9512F;--behere:#2F5D4B;--driftoff:#5A4694;
+  --f:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--m:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--night);font-family:var(--f);font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+p,h1,h2,h3,ul,figure,pre{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.note{background:var(--night);color:var(--cream);text-align:center;font:500 11px/1.4 var(--m);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px}
+header.w{padding-block:30px 6px}
+h1{font-size:clamp(34px,5vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.04}
+header p{margin-top:10px;color:var(--drift);font-size:18px;max-width:36em}
+section{padding-block:26px}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+h2+p{color:var(--drift);margin-top:8px;max-width:40em}
+/* sheets: sideways */
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.car figure{flex:0 0 min(88%,760px);scroll-snap-align:start;background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sand)}
+.car img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.car figcaption{padding:12px 14px 14px;display:grid;gap:2px}
+.car b{font-size:17px}
+.car span{font-size:14.5px;color:var(--drift)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+/* singles */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.grid figure{background:var(--paper);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--sand)}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.grid figcaption{padding:8px 10px 10px;font-size:13.5px;line-height:1.3}
+.grid figcaption b{display:block;font:500 11px/1.3 var(--m);letter-spacing:.06em;color:var(--drift);margin-bottom:2px}
+/* facts */
+.facts{margin-top:16px;display:grid;gap:0;background:var(--paper);border-radius:16px;box-shadow:inset 0 0 0 1px var(--sand);overflow:hidden}
+.facts div{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:14px;padding:12px 16px;border-bottom:1px solid var(--sand)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-weight:700}
+.facts dd{margin:0;min-width:0}
+.facts small{display:block;color:var(--drift);font-size:14px;margin-top:2px}
+.sc{display:grid;gap:6px}
+.sc span{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.sc code{font:500 13px var(--m);color:var(--drift)}
+/* text to paste */
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pick button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--stone);font-weight:600;font-size:15px;display:inline-flex;align-items:center}
+.pick button[aria-pressed="true"]{background:var(--night);color:var(--cream);box-shadow:none}
+.blocks{display:grid;gap:14px;margin-top:14px}
+.blk{background:var(--paper);border-radius:16px;box-shadow:inset 0 0 0 1px var(--sand);padding:14px 16px 16px;min-width:0}
+.blk-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.blk h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;background:var(--sig);color:#fff;font-weight:700;font-size:14.5px;flex:none}
+.copy.done{background:var(--ok)}
+.blk pre{font:400 14.5px/1.55 var(--m);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--night);background:var(--cream);border-radius:10px;padding:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+@media (max-width:720px){.two{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.list{background:var(--paper);border-radius:16px;box-shadow:inset 0 0 0 1px var(--sand);padding:14px 16px;min-width:0}
+.list h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.list.say h3{color:var(--ok)}.list.never h3{color:var(--no)}
+.list li{padding:7px 0;border-top:1px solid var(--sand);font-size:15.5px;line-height:1.4}
+.list li:first-child{border-top:0}
+.list li q{color:var(--drift)}
+.list li small{display:block;color:var(--drift);font-size:13.5px}
+.steps{margin-top:16px;display:grid;gap:10px;max-width:46em}
+.steps li{background:var(--paper);border-radius:14px;box-shadow:inset 0 0 0 1px var(--sand);padding:12px 14px;line-height:1.45}
+footer.w{padding-block:10px 60px;color:var(--drift);font-size:14px}
+</style>
+<div class="note">Reference for Higgsfield | magnesium bath soak | 250 g pouch assumed</div>
+<header class="w">
+  <h1>Bath soak reference.</h1>
+  <p>What Higgsfield needs to keep the pouch right in a drama ad: pictures to upload, and text to copy and paste.</p>
+</header>
+
+<section class="w">
+  <h2>Product sheets.</h2>
+  <p>One picture per scent with the pouch from the front, in use and close up. Upload the sheet of the scent you are filming as the product picture. Slide sideways for the others.</p>
+  <div class="car" tabindex="0" role="group" aria-label="Product sheets, slide sideways">
+    <figure><img src="{{web:sheet-unwind}}" alt="Sheet for Unwind: the terracotta pouch from the front, with sandalwood and a bowl of flakes, on a tub at night, held in one hand pouring into a bath, and the flakes close up" width="1200" height="675"><figcaption><b><i class="dot" style="background:var(--unwind)"></i>Unwind, Sandalwood</b><span>File: sheet-unwind.jpg</span></figcaption></figure>
+    <figure><img src="{{web:sheet-be-here}}" alt="Sheet for Be here: the green pouch from the front, with eucalyptus, on a tub ledge by day, pouring into a foot basin, and the flakes close up" width="1200" height="675"><figcaption><b><i class="dot" style="background:var(--behere)"></i>Be here, Eucalyptus</b><span>File: sheet-be-here.jpg</span></figcaption></figure>
+    <figure><img src="{{web:sheet-drift-off}}" alt="Sheet for Drift off: the purple pouch from the front, with lavender, pouring under a tap, beside a foot basin at night, and the flakes close up" width="1200" height="675"><figcaption><b><i class="dot" style="background:var(--driftoff)"></i>Drift off, Lavender</b><span>File: sheet-drift-off.jpg</span></figcaption></figure>
+    <figure><img src="{{web:sheet-range}}" alt="Sheet for the range: the three pouches side by side, and the three on a tub ledge with a hand on one for size" width="1200" height="675"><figcaption><b>The three together</b><span>File: sheet-range.jpg. Use it when the film shows all three, or a gift.</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Single pictures.</h2>
+  <p>The same pictures one by one, for a close-up or when a tool takes only one picture. The file name is over each.</p>
+  <div class="grid">
+    <!--GRID-->
+  </div>
+</section>
+
+<section class="w">
+  <h2>Product facts.</h2>
+  <dl class="facts">
+    <div><dt>Name</dt><dd>Maison Croyez Magnesium Bath Soak</dd></div>
+    <div><dt>Pack</dt><dd>Matte stand-up pouch with a zip top<small>About 14 cm wide and 21 cm tall, a little taller than a woman's hand. That size is my estimate for 250 g; your supplier's pouch decides.</small></dd></div>
+    <div><dt>Weight</dt><dd>250 g (8.8 oz), as you assumed<small>No weight is printed on the pouch in these pictures.</small></dd></div>
+    <div><dt>Inside</dt><dd>Dry white magnesium flakes, the size of coarse sea salt, scented</dd></div>
+    <div><dt>Scents</dt><dd class="sc">
+      <span><i class="dot" style="background:var(--unwind)"></i><b>01 Unwind.</b> Sandalwood <code>#A9512F</code></span>
+      <span><i class="dot" style="background:var(--behere)"></i><b>02 Be here.</b> Eucalyptus <code>#2F5D4B</code></span>
+      <span><i class="dot" style="background:var(--driftoff)"></i><b>03 Drift off.</b> Lavender <code>#5A4694</code></span></dd></div>
+    <div><dt>On the label</dt><dd>MAISON CROYEZ (two lines, top left), 01 / 03 (top right), the name with a period, the scent under it, MAGNESIUM BATH SOAK (bottom left), Exhale the day. (bottom right)<small>All printing is cream, <code style="font:500 13px var(--m)">#F9F6EE</code>. No photo, no drawing, no shine.</small></dd></div>
+    <div><dt>How it is used</dt><dd>Poured into a warm bath or a foot basin in the evening. About 15 minutes.</dd></div>
+    <div><dt>Who it is for</dt><dd>Women 45 to 65 who ache at the end of the day and can't switch off at night<small>Also: people on their feet all day who want a foot soak, and gifts for mom.</small></dd></div>
+  </dl>
+</section>
+
+<section class="w">
+  <h2>Text to paste.</h2>
+  <p>Pick the scent, then copy each block into Higgsfield with the pictures.</p>
+  <div class="pick" role="group" aria-label="Scent" id="pick">
+    <button type="button" data-s="unwind" aria-pressed="true"><i class="dot" style="background:var(--unwind)"></i>Unwind</button>
+    <button type="button" data-s="behere" aria-pressed="false"><i class="dot" style="background:var(--behere)"></i>Be here</button>
+    <button type="button" data-s="driftoff" aria-pressed="false"><i class="dot" style="background:var(--driftoff)"></i>Drift off</button>
+  </div>
+  <div class="blocks">
+    <div class="blk"><div class="blk-h"><h3>The product</h3><button type="button" class="copy" data-c="t-desc">Copy</button></div><pre id="t-desc"></pre></div>
+    <div class="blk"><div class="blk-h"><h3>Rules for the pouch</h3><button type="button" class="copy" data-c="t-rules">Copy</button></div><pre id="t-rules">Keep the pouch exactly as in the reference pictures: same colour, same label, same words in the same places. Do not add, remove or rewrite any text on it. Do not add a photo, a pattern or a shine: it is matte.
+Show the front of the pouch to the camera. If the back shows, it is the same plain colour with no text.
+Keep its size: it fits in one hand and stands a little taller than the hand.
+One scent per film.
+The flakes are white and pour like coarse salt. In warm water they dissolve and the water stays clear, with no foam and no colour. The pouch never goes in the water.</pre></div>
+    <div class="blk"><div class="blk-h"><h3>How she uses it</h3><button type="button" class="copy" data-c="t-use">Copy</button></div><pre id="t-use">In the evening she runs a warm bath, or fills a basin for her feet. She opens the zip, pours the flakes in with one hand and stirs the water with the other. She soaks for about 15 minutes in lamp light, no phone. Then she goes to bed.
+The room is a real home bathroom or bedroom, warm lamps, cream and sand tones, night outside the window.
+She is 45 to 65, natural grey or silver hair is welcome, a robe or soft knitwear, no heavy make-up.</pre></div>
+    <div class="blk"><div class="blk-h"><h3>What the ad can and cannot say</h3><button type="button" class="copy" data-c="t-claims">Copy</button></div><pre id="t-claims">Tone: a calm evening ritual. Words like wind down, unwind, exhale the day, calmer nights, a quiet 15 minutes.
+May say, and only this as fact: a warm bath 1 to 2 hours before bed is linked to falling asleep sooner. Lavender scent is linked to better sleep quality in limited studies.
+Never say or show: magnesium absorbs through the skin, raises magnesium levels, treats menopause, stops cramps, cures insomnia, detoxes, replaces a medicine or a supplement. No doctor, no lab coat, no before and after of a medical problem.
+The end line is "Exhale the day."</pre></div>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Where the drama starts.</h2>
+  <p>From your research of 18 November. The quotes are from other people's reviews and forum posts: use them to write, never show them as Maison reviews.</p>
+  <div class="two">
+    <div class="list"><h3>Her evenings</h3><ul>
+      <li><b>"My mind won't switch off when I get into bed."</b><small>She is tired but wired. Nights feel long, and the next day suffers.</small></li>
+      <li><b>"Everything aches after the day."</b><small>Gardening, long shifts, standing all day. Pain at night makes sleep worse.</small></li>
+      <li><b>"My legs and feet cramp at night."</b><small>She dreads going to bed. The film may show the soak as comfort, never as the cure.</small></li>
+      <li><b>"I carry the stress of the day into the night."</b><small>Work and family stress has nowhere to go. The soak is the one quiet moment.</small></li>
+      <li><b>"Is this even real? Does it do anything?"</b><small>She has been burned by hype. Big claims make her trust less.</small></li>
+    </ul></div>
+    <div class="list"><h3>What is at stake</h3><ul>
+      <li><q>Hello from my time zone, where it's 3:48am and I'm awake, again</q><small>Forum post, menopause</small></li>
+      <li><q>I just hate sleeping now</q><small>Forum post, perimenopause</small></li>
+      <li><q>I sleep like a baby.</q><small>Review of another brand's lavender bath salt</small></li>
+      <li><q>Feel great the next day.</q><small>Review of another brand's magnesium flakes</small></li>
+      <li><b>The turn of the story:</b> 3 a.m. and not feeling like herself, then one small evening she keeps for herself. Never "it fixed my menopause".</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="w">
+  <h2>Not decided yet.</h2>
+  <p>The films should not show or say these until you settle them.</p>
+  <div class="two">
+    <div class="list"><ul>
+      <li><b>How much goes in one bath,</b> and so how many baths are in 250 g. Until then, show a generous pour, not the whole pouch emptied and not a measured scoop.</li>
+      <li><b>The weight on the label.</b> The pictures show none. If the real pouch prints "250 g", the sheets need redoing.</li>
+      <li><b>The back of the pouch.</b> No design exists, so the films show the front.</li>
+    </ul></div>
+    <div class="list"><ul>
+      <li><b>Price and offer.</b> No price belongs in a film yet.</li>
+      <li><b>One big pouch or single-night sachets.</b> Your research leaned to sachets; this guide follows the 250 g pouch.</li>
+      <li><b>Scent names.</b> Unwind, Be here and Drift off are from the brand board, not final from a supplier.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="w">
+  <h2>On Higgsfield.</h2>
+  <ul class="steps">
+    <li>Choose one scent for the film and upload its sheet as the product picture.</li>
+    <li>Paste "The product" and "Rules for the pouch" where it asks you to describe the product or the brief.</li>
+    <li>Paste "How she uses it" with your story, so the bath scene matches the real product.</li>
+    <li>Paste "What the ad can and cannot say" with the script request, so the lines stay inside the claims.</li>
+    <li>For a close-up of the pouch, add its single front picture as well.</li>
+    <li>Before you approve the clips, check the label in each one: the name, the scent and "Exhale the day." must read correctly.</li>
+  </ul>
+</section>
+<footer class="w">Every picture here was made earlier from the brand board's pouch artwork. None is a photo of a real pouch.</footer>
+<script>
+(function(){
+var S={unwind:{mood:'Unwind.',scent:'Sandalwood',col:'terracotta',hex:'#A9512F',n:'01'},behere:{mood:'Be here.',scent:'Eucalyptus',col:'deep green',hex:'#2F5D4B',n:'02'},driftoff:{mood:'Drift off.',scent:'Lavender',col:'purple',hex:'#5A4694',n:'03'}};
+function desc(k){var s=S[k];return 'PRODUCT: Maison Croyez Magnesium Bath Soak, the "'+s.mood.replace('.','')+'" scent ('+s.scent+').\n'+
+'A matte, soft-touch stand-up pouch, about 14 cm wide and 21 cm tall, a little taller than a woman\'s hand. A zip strip runs across the top and it stands on a rounded base. It holds 250 g of bath flakes.\n'+
+'The whole pouch is one flat colour: '+s.col+' ('+s.hex+'). All printing is cream (#F9F6EE). No photo, no illustration, no gloss.\n'+
+'Label, top to bottom: the two-line wordmark MAISON CROYEZ at the top left. "'+s.n+' / 03" in small mono type at the top right. The name "'+s.mood+'" in large bold type on the left, a little below the middle, closed with a period. "'+s.scent+'" in small type under it. Near the bottom, a thin line with 01, 02 and 03 along it. At the bottom left, MAGNESIUM BATH SOAK in small mono capitals. At the bottom right, "Exhale the day."\n'+
+'Inside: dry, white, slightly see-through flakes, the size of coarse sea salt.'}
+function set(k){document.getElementById('t-desc').textContent=desc(k);[].forEach.call(document.querySelectorAll('#pick button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-s')===k)})}
+document.getElementById('pick').addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.getAttribute('data-s'))});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.copy');if(!b)return;var el=document.getElementById(b.getAttribute('data-c')),t=el.textContent;
+  function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1800)}
+  function pick(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy';setTimeout(function(){b.textContent='Copy'},2600)}
+  try{navigator.clipboard.writeText(t).then(ok,pick)}catch(x){pick()}
+});
+set('unwind');
+})();
+</script>

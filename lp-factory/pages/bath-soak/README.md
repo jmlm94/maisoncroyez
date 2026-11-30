@@ -253,3 +253,35 @@ main picture; a mix of photos and diagrams.
 - Later the same day: "Add a sticky ATC button thats starts showing up right away": the sticky bar (bags 1 / 3 / 6 and the
   button) is now on screen from the first moment instead of after the main button scrolls away. Checked on phone and
   desktop; it does not cover the footer at the end of the page.
+
+## Round 10 (2026-11-30, artifact version 12) — the kits page's later changes, carried over
+
+Owner: "Based on all the changes we made in /pages/diffuser-kits-2 what would you adjust here? Check all the changes I asked
+while we were building it and see which one fits", then "Apply". Twelve were proposed and applied; four were left as his call.
+
+Applied:
+1. Sticky: one floating rounded pill, "Build my bag", that scrolls to step 1 (no 1 / 3 / 6 switch, adds nothing).
+2. Gallery: two round arrows on the picture, no dots row.
+3. Headline at the kits size (23 px phone, 34.5 px desktop); the "New / Magnesium bath soak" label and the opening paragraph are gone.
+4. "Tired all day. Wide awake at bedtime." with four tabs became "From wired to ready for bed in fifteen warm minutes." with
+   four cards, two to a row on every screen: A quiet head / Loose shoulders, lighter feet / Legs that settle / The day stays
+   in the tub. Same realistic photo set, the bag in each (how-soak, tab-aches, tab-legs, tab-day).
+5. Step 2: the three scent rows are the same height and carry "250 g".
+6. The line "Don't love a scent? We swap it, free." under the scents is deleted (the swap stays in the guarantee and the FAQ).
+7. Step 3 title: "Select your frequency and get 15% OFF:"; the five lines under Subscribe end with a period.
+8. "Pick your evening.": no "Add this one" buttons.
+9. "Three steps. One hour before bed.": a small picture (30%) beside each step on every screen.
+10. Reviews: Amazon is not named ("Verified purchase"); they stay marked "About our diffuser".
+11. Layout: no small labels above the section titles, one title size, one section padding, one space under a title, bigger bold
+    "Step N of 3", the tile badges centred, and a copy of the store's footer.
+12. Pouring pictures: checked. The two on this page (how-pour, tab-aches) pour from the wordmark end, so nothing was swapped;
+    the faulty img/soak-pour is not used on the page.
+
+NOT changed, his call: the main button still asks for the scents first (kits fills empty slots with best sellers, but on
+this page he said "don't make auto pick"); a founder's note (needs Patricia's words about the soak); "from Miami, about 5
+business days, refund right away" (his diffuser facts, not confirmed for the soak); the button opening the cart drawer.
+Left out because they are about the diffuser or unconfirmed: the 4.7 rating, "Loved in 2,500+ homes", the creator photos,
+"100% organic / paraben-free / cruelty-free", the lifetime warranty. The "50% off" compare-at prices stay (his instruction).
+
+Checked on phone 390 px and desktop 1440 px: every item above, the pill scrolls to step 1, three picks enable the button at
+$39.00, subscribe shows its frequency buttons, no script errors, no sideways scroll, no broken pictures.

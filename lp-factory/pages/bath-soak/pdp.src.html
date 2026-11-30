@@ -355,6 +355,64 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
 .sc .ph .lab{left:12px;top:auto;bottom:12px;font:700 17px/1 var(--f);letter-spacing:-.01em;text-transform:none;padding:9px 12px;border-radius:8px}
 .sc .in{font-size:13px;font-weight:600;letter-spacing:.07em;margin-top:6px}
 .rv .who b{font:700 15px/1.3 var(--f);letter-spacing:-.01em;text-transform:none;color:var(--night);flex-basis:100%}
+/* ---------- round 10 (2026-11-30): the kits page's later changes, carried over ---------- */
+:root{--gh:clamp(24px,3.4vw,44px)}
+/* headline at the kits size */
+h1.hd{font-size:34.5px}
+@media (max-width:860px){h1.hd{font-size:23px}}
+/* gallery: two round arrows on the picture, no dots row */
+.gal .gbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(249,246,238,.92);box-shadow:0 2px 10px rgba(22,18,16,.18);z-index:2}
+.gal .gbtn.prev{left:12px}.gal .gbtn.next{right:12px}
+/* steps: bigger bold labels, badges centred on their card, scent rows the same height with the weight on each */
+.step-h .lab{font-size:14px;font-weight:700;color:var(--night)}
+.cardb .tag{left:50%;transform:translateX(-50%)}
+.rows{grid-auto-rows:1fr}
+.row .g{font:600 12px/1.3 var(--m);letter-spacing:.04em;margin:3px 0 4px}
+#step1{scroll-margin-top:16px}
+/* one space under every section title */
+.how,.scs,.cmp,.rvs,.faq,.feel{margin-top:var(--gh)!important}
+.sec-h + .lede{margin-top:14px}
+/* four cards, two to a row on every screen; pictures, titles and lines sit on the same rows */
+.feel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.feel>div{background:var(--paper);border:1px solid var(--stone);border-radius:14px;overflow:hidden;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-width:0}
+.feel .pic{border-radius:0;aspect-ratio:4/3}
+.feel b{display:block;font-size:clamp(17px,2.2vw,28px);letter-spacing:-.03em;line-height:1.12;padding:14px 14px 0;text-wrap:balance}
+.feel p{color:var(--drift);font-size:clamp(14.5px,1.3vw,16.5px);line-height:1.4;padding:6px 14px 16px}
+/* three steps: a small picture beside each step, on every screen */
+.how>div{display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:14px;align-content:start}
+.how>div .pic{grid-column:1;grid-row:1/span 3;align-self:start}
+.how>div .n,.how>div b,.how>div p{grid-column:2}
+.how>div .n{margin:0 0 6px}
+.how b{font-size:clamp(19px,1.8vw,22px)}
+.how p{font-size:15.5px;margin-top:4px}
+@media (max-width:760px){.how>div{grid-template-columns:30% minmax(0,1fr)}}
+/* the scents: no buttons, so the text block ends with the weight line */
+.sc .tx{gap:6px}
+/* sticky: one floating pill, clear of the phone's bottom edge (kits page, rounds 18 and 19) */
+.stick{left:0;right:0;bottom:0;border-top:0;background:linear-gradient(to top,rgba(249,246,238,.96) 0%,rgba(249,246,238,.85) 55%,rgba(249,246,238,0) 100%);padding:18px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));pointer-events:none;transform:none}
+.stick-in{max-width:560px;margin:0 auto;pointer-events:auto}
+.stick-go{flex:1;width:100%;min-height:56px;padding:0 16px;border-radius:999px;box-shadow:0 8px 24px rgba(75,85,214,.32),0 2px 6px rgba(22,18,16,.12);font:700 17px var(--f);letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px}
+.stick-go .ic{font-size:19px;flex:none}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+/* preview footer: a copy of the store's footer */
+footer{background:#282828;color:#fff;padding-block:clamp(44px,5vw,64px) 40px;font-size:15px}
+.ft-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.55fr) minmax(0,.9fr) minmax(0,1fr);gap:32px clamp(24px,5vw,72px);align-items:start}
+.ft-news{align-self:center}
+.ft-news h2{font-weight:500;font-size:28px;letter-spacing:-.01em;margin:0}
+footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
+.ft-form{display:flex;align-items:center;border:1px solid rgba(255,255,255,.28);margin-top:22px;max-width:400px;padding:0 14px 0 20px;height:60px}
+.ft-form input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:400 14.5px var(--f)}
+.ft-form input::placeholder{color:#BDBDBD}
+.ft-form button{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:#4A4A4A;color:#fff;display:grid;place-items:center;font-size:13px}
+.ft-col{display:grid;gap:15px;align-content:start}
+.ft-col b{display:block;font-size:14.5px;font-weight:700;letter-spacing:0;margin-bottom:12px}
+.ft-col a{color:#E1E1E1;font-size:14.5px;text-decoration:none}
+.ft-soc{display:flex;gap:28px;margin-top:44px}
+.ft-soc svg{width:26px;height:26px}
+.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-top:44px;color:#E1E1E1;font-size:13.5px}
+.ft-pay{display:flex;flex-wrap:wrap;gap:8px}
+.ft-pay i{font:700 9.5px/24px var(--f);font-style:normal;height:24px;min-width:38px;padding:0 6px;border-radius:4px;background:#fff;color:#1E1611;text-align:center;letter-spacing:.02em}
+@media (max-width:760px){.ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-news{grid-column:1 / -1}.ft-form{max-width:none}.ft-bot{flex-direction:column-reverse;align-items:flex-start}}
 </style>
 
 <!--SYMBOLS-->
@@ -380,20 +438,18 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
       <div class="slide"><img src="gallery/out/soak-gallery-06-vs-epsom.jpg" alt="Epsom salt next to Maison Croyez: magnesium chloride flakes, skin feels soft after, dissolves fully, one bag one bath, three scents made for the night." loading="lazy" width="2000" height="2000"></div>
       <div class="slide"><img src="gallery/out/soak-gallery-07-scents-promise.jpg" alt="Pick your evening: Unwind with sandalwood, Be here with eucalyptus, Drift off with lavender. Love your evenings in 30 days, or every dollar back." loading="lazy" width="2000" height="2000"></div>
     </div>
-    <div class="gnav"><button class="gbtn prev" type="button" id="g-prev" aria-label="Previous picture">{{i:arrow-right}}</button><div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="gbtn next" type="button" id="g-next" aria-label="Next picture">{{i:arrow-right}}</button></div>
+    <button class="gbtn prev" type="button" id="g-prev" aria-label="Previous picture">{{i:arrow-right}}</button><button class="gbtn next" type="button" id="g-next" aria-label="Next picture">{{i:arrow-right}}</button>
   </div>
 
   <div>
-    <p class="lab eyebrow"><span class="new">New</span>Magnesium bath soak</p>
     <h1 class="hd">Tired, but your mind won’t switch off? <span class="h1b">Give it 15 minutes in warm water.</span></h1>
-    <p class="lede">A scented magnesium soak for the hour before bed, made for the nights you’re tired but can’t switch off. In the tub or a foot basin.</p>
     <ul class="chk">
       <li><span class="cm">{{i:check}}</span><span><b>Made for the hour before bed.</b> A warm bath 1 to 2 hours before bed is linked to falling asleep sooner.</span></li>
       <li><span class="cm">{{i:check}}</span><span><b>Soothes tired muscles and feet.</b> 250 g of magnesium flakes in warm water.</span></li>
       <li><span class="cm">{{i:check}}</span><span><b>A scent that becomes your bedtime cue.</b> The same one, every night.</span></li>
     </ul>
 
-    <div class="step">
+    <div class="step" id="step1">
       <div class="step-h"><span class="lab">Step 1 of 3</span><h2 class="hd">How many bags?</h2><span class="pill">1 bag = 1 bath</span></div>
       <div class="cards" id="bags">
         <button class="cardb" type="button" data-n="1" aria-pressed="false"><b>1 bag</b><span class="p">$19<span class="was">$38</span></span><span class="each baths">1 evening</span><span class="each perbath">$19.00 a night</span><span class="sv">50% off</span></button>
@@ -405,18 +461,17 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
     <div class="step">
       <div class="step-h"><span class="lab">Step 2 of 3</span><h2 class="hd">Pick your scents.</h2><span class="count" id="count">Pick 3</span></div>
       <div class="rows" id="scents">
-        <div class="row" data-k="unwind"><div class="ph"><img src="img/row-unwind.webp" alt="The Unwind bag" width="400" height="400"></div><div><b>Unwind.</b><span>🪵 <strong>Sandalwood:</strong> for weekends, when the only plan is to relax.</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Unwind">{{i:minus}}</button><output>1</output><button type="button" class="inc" aria-label="One more Unwind">{{i:plus}}</button></div></div>
-        <div class="row" data-k="be-here"><div class="ph"><img src="img/row-be-here.webp" alt="The Be here bag" width="400" height="400"></div><div><b>Be here.</b><span>🌿 <strong>Eucalyptus:</strong> for your once-a-week ritual.</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Be here">{{i:minus}}</button><output>1</output><button type="button" class="inc" aria-label="One more Be here">{{i:plus}}</button></div></div>
-        <div class="row" data-k="drift-off"><div class="ph"><img src="img/row-drift-off.webp" alt="The Drift off bag" width="400" height="400"></div><div><b>Drift off.</b><span>🪻 <strong>Lavender:</strong> for the evening after a tough day.</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Drift off">{{i:minus}}</button><output>1</output><button type="button" class="inc" aria-label="One more Drift off">{{i:plus}}</button></div></div>
+        <div class="row" data-k="unwind"><div class="ph"><img src="img/row-unwind.webp" alt="The Unwind bag" width="400" height="400"></div><div><b>Unwind.</b><span class="g">250 g</span><span>🪵 <strong>Sandalwood:</strong> for weekends, when the only plan is to relax.</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Unwind">{{i:minus}}</button><output>1</output><button type="button" class="inc" aria-label="One more Unwind">{{i:plus}}</button></div></div>
+        <div class="row" data-k="be-here"><div class="ph"><img src="img/row-be-here.webp" alt="The Be here bag" width="400" height="400"></div><div><b>Be here.</b><span class="g">250 g</span><span>🌿 <strong>Eucalyptus:</strong> for your once-a-week ritual.</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Be here">{{i:minus}}</button><output>1</output><button type="button" class="inc" aria-label="One more Be here">{{i:plus}}</button></div></div>
+        <div class="row" data-k="drift-off"><div class="ph"><img src="img/row-drift-off.webp" alt="The Drift off bag" width="400" height="400"></div><div><b>Drift off.</b><span class="g">250 g</span><span>🪻 <strong>Lavender:</strong> for the evening after a tough day.</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Drift off">{{i:minus}}</button><output>1</output><button type="button" class="inc" aria-label="One more Drift off">{{i:plus}}</button></div></div>
       </div>
-      <p class="prom">{{i:rotate-ccw}}Don’t love a scent? We swap it, free.</p>
     </div>
 
     <div class="step">
-      <div class="step-h"><span class="lab">Step 3 of 3</span><h2 class="hd">How do you want it?</h2></div>
+      <div class="step-h"><span class="lab">Step 3 of 3</span><h2 class="hd">Select your frequency and get 15% OFF:</h2></div>
       <div class="plans" id="plans">
         <button class="plan" type="button" data-p="once" aria-pressed="true"><span class="radio"></span><span><b>One-time purchase</b><span>Pay once. No subscription.</span></span><span class="amt" id="amt-once">$39.00</span></button>
-        <button class="plan" type="button" data-p="sub" aria-pressed="false"><span class="tag">Best deal</span><span class="radio"></span><span><b>Subscribe and get 15% OFF</b><span id="sub-when">We email you before every charge. Cancel any time.</span><span class="incl"><span>{{i:check}}<span id="sub-each">$11.05 a bag instead of $13.00</span></span><span>{{i:check}}We email you before every charge</span><span>{{i:check}}Skip, swap scents or cancel any time</span><span>{{i:check}}15% off every delivery, not only the first</span><span>{{i:check}}Free shipping every time</span></span></span><span class="amt" id="amt-sub">$33.15</span></button>
+        <button class="plan" type="button" data-p="sub" aria-pressed="false"><span class="tag">Best deal</span><span class="radio"></span><span><b>Subscribe and get 15% OFF</b><span id="sub-when">We email you before every charge. Cancel any time.</span><span class="incl"><span>{{i:check}}<span id="sub-each">$11.05 a bag instead of $13.00.</span></span><span>{{i:check}}We email you before every charge.</span><span>{{i:check}}Skip, swap scents or cancel any time.</span><span>{{i:check}}15% off every delivery, not only the first.</span><span>{{i:check}}Free shipping every time.</span></span></span><span class="amt" id="amt-sub">$33.15</span></button>
       </div>
       <div class="freq" id="freq" hidden><span class="lab">Deliver every</span><div class="fq" role="group" aria-label="Deliver every">
         <button type="button" data-d="30" aria-pressed="true">{{i:calendar-check}}<b>30</b><span>days</span></button>
@@ -438,34 +493,16 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
 </div></div>
 
 <section class="s sand"><div class="w">
-  <span class="lab sec-e">Sound familiar?</span>
-  <h2 class="hd sec-h">Tired all day. Wide awake at bedtime.</h2>
-  <div class="tabs" role="tablist" aria-label="Four kinds of night">
-    <button class="tab" type="button" role="tab" id="rs-t1" aria-controls="rs-p1" aria-selected="true"><i>01</i><b>Mind won’t stop</b></button>
-    <button class="tab" type="button" role="tab" id="rs-t2" aria-controls="rs-p2" aria-selected="false" tabindex="-1"><i>02</i><b>Everything aches</b></button>
-    <button class="tab" type="button" role="tab" id="rs-t3" aria-controls="rs-p3" aria-selected="false" tabindex="-1"><i>03</i><b>Legs won’t settle</b></button>
-    <button class="tab" type="button" role="tab" id="rs-t4" aria-controls="rs-p4" aria-selected="false" tabindex="-1"><i>04</i><b>The day follows you</b></button>
-  </div>
-  <div class="rp" role="tabpanel" id="rs-p1" aria-labelledby="rs-t1">
-    <div><h3>My mind won’t switch off when I get into bed.</h3><p>You are tired, but wired. The night feels long, and tomorrow already feels hard.</p><p class="do"><b>What the soak does:</b> it gives the hour before bed a job. Fifteen warm minutes with the door closed, and a scent that tells your head the day is over.</p></div>
-    <div class="pic"><img src="img/awake-real.webp" alt="A woman lying awake in bed at night, the bath soak and a clock showing 3:07 on the nightstand" loading="lazy"></div>
-  </div>
-  <div class="rp" role="tabpanel" id="rs-p2" aria-labelledby="rs-t2" hidden>
-    <div><h3>Everything aches after the day.</h3><p>The garden, a long shift, a day on your feet. By evening it has settled in your shoulders, your back and your feet.</p><p class="do"><b>What the soak does:</b> warm water and 250 g of magnesium flakes soothe tired muscles and feet.</p></div>
-    <div class="pic"><img src="img/tab-aches.webp" alt="A woman on the edge of the bath with a hand on her neck, pouring in the soak" loading="lazy"></div>
-  </div>
-  <div class="rp" role="tabpanel" id="rs-p3" aria-labelledby="rs-t3" hidden>
-    <div><h3>My legs won’t settle at night.</h3><p>You lie down, and your legs are still going.</p><p class="do"><b>What the soak does:</b> a warm soak for legs that need to settle before bed. No tub needed: half a bag in a foot basin.</p></div>
-    <div class="pic"><img src="img/tab-legs.webp" alt="A woman sitting on the bath with her legs in the water, the soak beside her" loading="lazy"></div>
-  </div>
-  <div class="rp" role="tabpanel" id="rs-p4" aria-labelledby="rs-t4" hidden>
-    <div><h3>I carry the stress of the day into the night.</h3><p>Work and family have nowhere to go, so they come to bed with you.</p><p class="do"><b>What the soak does:</b> it is the one quiet moment of the day. Leave the day in the tub.</p></div>
-    <div class="pic"><img src="img/tab-day.webp" alt="A tired woman in a robe on the edge of the bath, the soak in her hands" loading="lazy"></div>
+  <h2 class="hd sec-h">From wired to ready for bed in fifteen warm minutes.</h2>
+  <div class="feel">
+    <div><div class="pic"><img src="img/how-soak.webp" alt="A woman resting in a warm bath with her eyes closed, the Unwind bag on the ledge" loading="lazy" style="object-position:center 60%"></div><b>A quiet head.</b><p>Fifteen warm minutes with the door closed, and a scent that tells your head the day is over.</p></div>
+    <div><div class="pic"><img src="img/tab-aches.webp" alt="A woman on the edge of the bath, a hand on her neck, pouring in the Drift off soak" loading="lazy" style="object-position:center 22%"></div><b>Loose shoulders, lighter feet.</b><p>Warm water and 250 g of magnesium flakes soothe tired muscles and feet.</p></div>
+    <div><div class="pic"><img src="img/tab-legs.webp" alt="A woman sitting on the bath with her legs in the warm water, the Drift off bag beside her" loading="lazy" style="object-position:center 45%"></div><b>Legs that settle.</b><p>A warm soak before bed. No tub needed: half a bag in a foot basin.</p></div>
+    <div><div class="pic"><img src="img/tab-day.webp" alt="A woman in a robe sitting on the edge of the bath, the Be here bag in her hands" loading="lazy" style="object-position:center 30%"></div><b>The day stays in the tub.</b><p>The one quiet moment of your day. Work and family do not come to bed with you.</p></div>
   </div>
 </div></section>
 
 <section class="s" id="why"><div class="w">
-  <span class="lab sec-e">How it works</span>
   <h2 class="hd sec-h">Three steps. One hour before bed.</h2>
   <p class="lede sub">An example evening. Move the times to fit yours.</p>
   <div class="how clock">
@@ -477,17 +514,15 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
 </div></section>
 
 <section class="s sand"><div class="w">
-  <span class="lab sec-e">Three scents</span>
   <h2 class="hd sec-h">Pick your evening.</h2>
   <div class="scs">
-    <div class="sc" style="background:var(--clay)"><div class="ph"><img src="img/ing-unwind.webp" alt="The Unwind bag standing in sandalwood, with magnesium flakes in front" loading="lazy"><span class="lab">Sandalwood</span></div><div class="tx"><h3>Unwind.</h3><p>🪵 <b>Sandalwood:</b> for weekends, when the only plan is to relax.</p><span class="in">250 g magnesium flakes + sandalwood</span><button type="button" data-add="unwind">Add this one {{i:arrow-right}}</button></div></div>
-    <div class="sc" style="background:var(--euca)"><div class="ph"><img src="img/ing-be-here.webp" alt="The Be here bag standing in eucalyptus, with magnesium flakes in front" loading="lazy"><span class="lab">Eucalyptus</span></div><div class="tx"><h3>Be here.</h3><p>🌿 <b>Eucalyptus:</b> for your once-a-week ritual.</p><span class="in">250 g magnesium flakes + eucalyptus</span><button type="button" data-add="be-here">Add this one {{i:arrow-right}}</button></div></div>
-    <div class="sc" style="background:var(--lav)"><div class="ph"><img src="img/ing-drift-off.webp" alt="The Drift off bag standing in lavender, with magnesium flakes in front" loading="lazy"><span class="lab">Lavender</span></div><div class="tx"><h3>Drift off.</h3><p>🪻 <b>Lavender:</b> for the evening after a tough day.</p><span class="in">250 g magnesium flakes + lavender</span><button type="button" data-add="drift-off">Add this one {{i:arrow-right}}</button></div></div>
+    <div class="sc" style="background:var(--clay)"><div class="ph"><img src="img/ing-unwind.webp" alt="The Unwind bag standing in sandalwood, with magnesium flakes in front" loading="lazy"><span class="lab">Sandalwood</span></div><div class="tx"><h3>Unwind.</h3><p>🪵 <b>Sandalwood:</b> for weekends, when the only plan is to relax.</p><span class="in">250 g magnesium flakes + sandalwood</span></div></div>
+    <div class="sc" style="background:var(--euca)"><div class="ph"><img src="img/ing-be-here.webp" alt="The Be here bag standing in eucalyptus, with magnesium flakes in front" loading="lazy"><span class="lab">Eucalyptus</span></div><div class="tx"><h3>Be here.</h3><p>🌿 <b>Eucalyptus:</b> for your once-a-week ritual.</p><span class="in">250 g magnesium flakes + eucalyptus</span></div></div>
+    <div class="sc" style="background:var(--lav)"><div class="ph"><img src="img/ing-drift-off.webp" alt="The Drift off bag standing in lavender, with magnesium flakes in front" loading="lazy"><span class="lab">Lavender</span></div><div class="tx"><h3>Drift off.</h3><p>🪻 <b>Lavender:</b> for the evening after a tough day.</p><span class="in">250 g magnesium flakes + lavender</span></div></div>
   </div>
 </div></section>
 
 <section class="s"><div class="w">
-  <span class="lab sec-e">Why this one</span>
   <h2 class="hd sec-h">Why this one, and not Epsom salt.</h2>
   <div class="cmp">
     <div class="vs">
@@ -510,7 +545,6 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
 <section class="s night"><div class="w"><div class="g-wrap ctr">
   <div class="seal"><b>30</b><span>Day<br>money-back</span></div>
   <div>
-    <span class="lab sec-e">The promise</span>
     <h2 class="hd sec-h">Love your evenings in 30 days, or every dollar back.</h2>
     <ul class="ticks"><li>{{i:check}}Take the baths. See how your evenings feel.</li><li>{{i:check}}Not for you? Tell us within 30 days and we refund everything.</li><li>{{i:check}}Don’t love a scent? We swap it, free.</li></ul>
     <button class="btn2" type="button" data-top>Start tonight {{i:arrow-right}}</button>
@@ -518,21 +552,19 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
 </div></div></section>
 
 <section class="s"><div class="w">
-  <span class="lab sec-e">Reviews</span>
   <h2 class="hd sec-h">What Maison Croyez customers say.</h2>
-  <p class="lede" style="color:var(--drift)">Real reviews of our diffuser, from our Amazon listing and our customer survey. Bath soak reviews open at launch.</p>
+  <p class="lede" style="color:var(--drift)">Real reviews of our diffuser, from verified buyers and our customer survey. Bath soak reviews open at launch.</p>
   <div class="rvs">
     <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“I can go to sleep with it on in our bedroom and feel safe. Also love how quickly the scent fills the room.”</blockquote><div class="who"><b>Verified buyer</b><span>Customer survey</span><span>About our diffuser</span></div></div>
-    <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“Just bought my 2nd one for the other side of my house. So easy to use as it doesn’t require water. Visitors always comment on how wonderful my house smells.”</blockquote><div class="who"><b>Michael C.</b><span>Amazon | verified purchase</span><span>About our diffuser</span></div></div>
+    <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“Just bought my 2nd one for the other side of my house. So easy to use as it doesn’t require water. Visitors always comment on how wonderful my house smells.”</blockquote><div class="who"><b>Michael C.</b><span>Verified purchase</span><span>About our diffuser</span></div></div>
     <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“The scent stays long after the diffuser turns off. I walked to my bedroom and could smell Euphoric Bloom. It was relaxing.”</blockquote><div class="who"><b>Verified buyer</b><span>Customer survey</span><span>About our diffuser</span></div></div>
-    <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“Absolutely amazing. Just purchase and let this fill your home with comforting smells! Trust me, I bought it for my mom, and she simply loves it!”</blockquote><div class="who"><b>Simon F.</b><span>Amazon | verified purchase</span><span>About our diffuser</span></div></div>
+    <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“Absolutely amazing. Just purchase and let this fill your home with comforting smells! Trust me, I bought it for my mom, and she simply loves it!”</blockquote><div class="who"><b>Simon F.</b><span>Verified purchase</span><span>About our diffuser</span></div></div>
     <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“Truly a game changer. I removed all the other things I paid for that only worked for an hour, if that.”</blockquote><div class="who"><b>Verified buyer</b><span>Customer survey</span><span>About our diffuser</span></div></div>
     <div class="rv"><span class="stars" aria-hidden="true">{{i:star}}{{i:star}}{{i:star}}{{i:star}}{{i:star}}</span><blockquote>“Just plug it in and go. I love it. Going to purchase 5 additional ones for Xmas gifts.”</blockquote><div class="who"><b>Verified buyer</b><span>Customer survey</span><span>About our diffuser</span></div></div>
   </div>
 </div></section>
 
 <section class="s"><div class="w">
-  <span class="lab sec-e">FAQ</span>
   <h2 class="hd sec-h">Questions? Answered.</h2>
   <div class="faq">
     <details open><summary>How do they smell? What if I don’t like one?{{i:plus}}</summary><p>Unwind is sandalwood: warm and woody. Be here is eucalyptus: fresh and clear. Drift off is lavender: soft and floral. The sampler has one of each. If you don’t love a scent, we swap it, free.</p></details>
@@ -548,16 +580,23 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
 </div></section>
 </main>
 
-<footer><div class="w"><div class="f-in">
-  <div>{{logo:two}}<b>Exhale the day.</b></div>
-  <div><p class="bn">Bonne nuit.</p><p style="margin-top:8px">Preview page. Prices, scents, policies and copy are working choices, and nothing here is on the store.</p></div>
-</div></div></footer>
+<footer><div class="w">
+  <div class="ft-top">
+    <div class="ft-news"><h2>Let's stay in touch:</h2><p>New collections, offers, launches and more, right on your inbox.</p>
+      <form class="ft-form" onsubmit="return false"><input type="email" placeholder="E-mail" aria-label="E-mail"><button type="submit" aria-label="Subscribe">{{i:arrow-right}}</button></form></div>
+    <div class="ft-col"><b>Terms &amp; Policies</b><a href="https://maisoncroyez.com/policies/refund-policy">Refund Policy</a><a href="https://maisoncroyez.com/policies/shipping-policy">Shipping Policy</a><a href="https://maisoncroyez.com/policies/privacy-policy">Privacy Policy</a><a href="https://maisoncroyez.com/policies/terms-of-service">Terms of Service</a></div>
+    <div class="ft-col"><b>Can we help?</b><a href="https://maisoncroyez.com/">Manage Subscription</a><a href="https://maisoncroyez.com/">About us</a><a href="https://maisoncroyez.com/">Claim a Free Diffuser</a><a href="https://maisoncroyez.com/">Fragrance Subscription</a></div>
+  </div>
+  <div class="ft-soc" aria-label="Social">
+    <svg viewBox="0 0 24 24" aria-label="Facebook"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.4v3.3h2.8V22z"/></svg>
+    <svg viewBox="0 0 24 24" aria-label="Instagram" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+    <svg viewBox="0 0 24 24" aria-label="TikTok"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.6-.3-3.9-1.100v6.300c0 6.900-8.100 9-11.200 4.100-2-3.200-.8-8.800 5.700-9v3.200c-.5.1-1 .2-1.500.4-1.400.5-2.200 1.400-2 3 .4 3 6 3.900 5.600-2V3z"/></svg>
+  </div>
+  <div class="ft-bot"><span>&copy; 2026, Maison Croyez. All rights reserved.</span>
+    <span class="ft-pay" aria-label="Payment methods"><i>AMEX</i><i>Apple Pay</i><i>Diners</i><i>Discover</i><i>G Pay</i><i>Mastercard</i><i>Shop</i><i>VISA</i></span></div>
+</div></footer>
 
-<div class="stick on" id="stick"><div class="stick-in">
-  <div class="stick-n"><b>Magnesium bath soak</b><span id="stick-sum">3 bags | $13.00 a night</span></div>
-  <div class="stick-sw" id="stick-sw" role="group" aria-label="How many bags"><span class="lab">Bags</span><button type="button" data-n="1" aria-pressed="false" aria-label="1 bag">1</button><button type="button" data-n="3" aria-pressed="true" aria-label="3 bags">3</button><button type="button" data-n="6" aria-pressed="false" aria-label="6 bags">6</button></div>
-  <button type="button" class="stick-go" id="stick-go">Add to bag | $39.00</button>
-</div></div>
+<div class="stick on" id="stick"><div class="stick-in"><button type="button" class="stick-go" id="stick-go">Build my bag {{i:arrow-right}}</button></div></div>
 <div class="toast" id="toast" role="status">Preview only. Nothing was added.</div>
 
 <script>
@@ -573,17 +612,14 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
   function render(){
     var once=PRICE[st.bags],sub=Math.round(once*85)/100,due=st.plan==='sub'?sub:once,n=sum(),left=st.bags-n;
     $$('#bags .cardb').forEach(function(b){var k=+b.dataset.n;b.setAttribute('aria-pressed',String(k===st.bags));b.querySelector('.baths').textContent=k+(k>1?' evenings':' evening');b.querySelector('.perbath').textContent=money(PRICE[k]/k)+' a night'});
-    $$('#stick-sw button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===st.bags))});
     $$('#freq .fq button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.d===st.freq))});$('#sub-when').textContent=st.plan==='sub'?('Delivered every '+st.freq+' days.'):'We email you before every charge. Cancel any time.';
     $$('#scents .row').forEach(function(r){var k=r.dataset.k;r.querySelector('output').textContent=st.picks[k];r.querySelector('.dec').disabled=st.picks[k]===0;r.querySelector('.inc').disabled=left<=0});
     var c=$('#count');c.textContent=left>0?(n===0?'Pick '+st.bags:'Pick '+left+' more'):(n+' of '+st.bags+' picked');c.className='count'+(left>0?'':' ok');
     $$('#plans .plan').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===st.plan))});
-    $('#amt-sub').textContent=money(sub);$('#sub-each').textContent=money(sub/st.bags)+' a bag instead of '+money(once/st.bags);
+    $('#amt-sub').textContent=money(sub);$('#sub-each').textContent=money(sub/st.bags)+' a bag instead of '+money(once/st.bags)+'.';
     $('#amt-once').textContent=money(once);$('#freq').hidden=st.plan!=='sub';
     var cta=$('#cta');cta.disabled=left>0;$('#cta-amt').textContent=money(due);
     $('#cta-txt').textContent=left>0?('Pick '+(n===0?'your '+st.bags:left+' more')+' scent'+(left>1?'s':'')+' | '):'Add to bag | ';
-    $('#stick-sum').textContent=st.bags+(st.bags>1?' bags':' bag')+' | '+money(due/st.bags)+' a night';
-    $('#stick-go').textContent=left>0?('Pick '+(n===0?'your '+st.bags:left+' more')+' scent'+(left>1?'s':'')):('Add to bag | '+money(due));
   }
   $$('#bags .cardb').forEach(function(b){b.addEventListener('click',function(){st.bags=+b.dataset.n;fit();render()})});
   $$('#scents .row').forEach(function(r){var k=r.dataset.k;
@@ -591,9 +627,9 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
     r.querySelector('.dec').addEventListener('click',function(){if(st.picks[k]>0){st.picks[k]--;render()}});
   });
   $$('#plans .plan').forEach(function(b){b.addEventListener('click',function(){st.plan=b.dataset.p;render()})});
-  $$('#stick-sw button').forEach(function(b){b.addEventListener('click',function(){st.bags=+b.dataset.n;fit();render()})});
   $$('#freq .fq button').forEach(function(b){b.addEventListener('click',function(){st.freq=+b.dataset.d;render()})});
-  $('#stick-go').addEventListener('click',function(){if(sum()<st.bags){$('#scents').scrollIntoView({behavior:'smooth',block:'center'})}else{say('Preview only. Nothing was added.')}});
+  /* the sticky pill only takes her to step 1 (kits page, round 19); it adds nothing */
+  $('#stick-go').addEventListener('click',function(){$('#step1').scrollIntoView({behavior:'smooth',block:'start'})});
   /* tabs: the reasons, and how it works / what to expect */
   $$('[role="tablist"]').forEach(function(list){var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
     function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
@@ -612,11 +648,10 @@ footer .bn{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;
     if(sum()>=st.bags){var other=ORDER.slice().reverse().filter(function(x){return x!==k&&st.picks[x]>0})[0];if(other)st.picks[other]--;else{var nx=SIZES[SIZES.indexOf(st.bags)+1];if(nx)st.bags=nx}}
     st.picks[k]++;st.last=k;fit();render();toTop();say(NAME[k]+' added to your bags.')})});
   /* gallery */
-  var track=$('#track'),dots=$$('#dots i');
+  var track=$('#track'),slides=$$('#track .slide');
   function idx(){return Math.round(track.scrollLeft/track.clientWidth)}
-  function go(i){var n=dots.length;i=(i+n)%n;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
+  function go(i){var n=slides.length;i=(i+n)%n;track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
   $('#g-prev').addEventListener('click',function(){go(idx()-1)});$('#g-next').addEventListener('click',function(){go(idx()+1)});
-  track.addEventListener('scroll',function(){var i=idx();dots.forEach(function(d,j){d.className=j===i?'on':''})},{passive:true});
   /* sticky bar shows once the main button is out of view */
   /* the sticky add-to-bag bar is there from the first moment (the owner asked for it to show right away) */
   $('#stick').classList.add('on');

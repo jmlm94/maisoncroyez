@@ -86,3 +86,20 @@ refills without a kit and get the first bottle free.
 Checks (scratchpad cart/t3.js + test.js): refills example has no stepper on scent lines and no "Add a scent"; third
 diffuser + its scent -> $239.00 today, "Then $89.85 every 30 days for your 3 refills"; minus -> back to $159.00 and
 $59.90; removing a refill scent opens the slot; the no-refills cart still has the stepper and "Add a scent".
+
+## Round 4 (2026-11-30, artifact version 4): "Add 1 2 3"
+The three things I said would raise my conversion rating (7.5 -> about 8.5, my judgment, untested):
+1. The kits page opens this drawer in place of going straight to checkout. In the proposal this is a line under "How it
+   connects"; the kits page itself is not changed yet.
+2. A round discount on the extra diffuser: "Add one more for 25% off: $66 instead of $89", button "Add one more
+   diffuser | $66". This needs NEW KIT PRICES, used in the proposal and NOT on the store: 2 diffusers $155 (store: $159),
+   3 diffusers $221 (store: $239). Each extra diffuser is then $66, 25.8% off $89, said as "25% off". Exactly 25% would be
+   $155.75 / $222.50. His yes to the two numbers is needed; the deploy then changes the kit variants, the kits page and
+   the home page's "How many rooms?" prices together.
+3. Fast-pay buttons under the main button: "Shop Pay" and "Apple Pay" as plain stand-ins; on the store they are Shopify's
+   own accelerated checkout buttons, which show only what the buyer's device supports.
+The phone panel is 700 px high now (was 640) so the lines keep room above the taller pay bar (224 px).
+Checks: totals $89.00 / $155.00 / $194.95 with a third scent / $221.00; refills example $155.00 then $59.90 every 30 days;
+both fast-pay buttons 44 px high; all earlier checks still pass.
+Left under "Yours to decide": the two kit prices, the refill plan on the scent pages (Subi), /cart to the drawer, short
+scent names.

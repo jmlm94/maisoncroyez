@@ -29,7 +29,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .sw button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--stone);font-weight:600;font-size:15px}
 .sw button[aria-pressed="true"]{background:var(--night);color:var(--cream);box-shadow:none}
 .stage{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;padding-block:10px 64px}
-@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.stage>.cd{justify-self:center;width:100%;max-width:430px;position:static;max-height:640px;max-height:min(640px,calc(100svh - 12px))}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.stage>.cd{justify-self:center;width:100%;max-width:430px;position:static;max-height:700px;max-height:min(700px,calc(100svh - 12px))}
 .top{padding-block:16px 10px}.top h1{font-size:30px}.top p{font-size:15px;margin-top:6px}.sw{flex-wrap:nowrap;overflow-x:auto;margin-top:12px;padding-bottom:4px}.sw button{flex:none}}
 
 /* ---------- the drawer ---------- */
@@ -114,9 +114,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .cd-rows div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
 .cd-rows s{color:var(--drift);margin-right:6px;font-size:14px}
 .cd-rows .then{font-size:13px;color:var(--drift);display:block}
-.cd-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:999px;background:var(--sig);color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.cd-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:999px;background:var(--sig);color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .cd-go .ic{font-size:18px}
 .cd-go i{font-style:normal;opacity:.55;font-weight:400}
+.cd-fast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cd-fast button{min-height:44px;border-radius:999px;font-weight:700;font-size:15px;text-align:center;color:#fff}
+.cd-fast .shop{background:#5A31F4}.cd-fast .apple{background:#000}
 .cd-fine{text-align:center;font-size:13px;color:var(--drift);line-height:1.35}
 .cd-fine b{color:var(--night)}
 /* empty */
@@ -165,7 +168,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     <section>
       <h2>What is in it.</h2>
       <ul>
-        <li><b>One offer at the top: one more diffuser.</b> "Living room or bedroom?" The second diffuser is $70 instead of $89, the third $80, and each brings its own free scent. One tap adds it; the plus and minus on the kit line change it back.</li>
+        <li><b>One offer at the top: one more diffuser for 25% off.</b> "Living room or bedroom?" Each extra diffuser is $66 instead of $89 and brings its own free scent. One tap adds it; the plus and minus on the kit line change it back.</li>
         <li><b>The free scent is a slot to fill.</b> Add a diffuser and the cart asks which scent comes with it. A free thing left unclaimed is the strongest pull in a cart.</li>
         <li><b>FREE and the struck price on every line.</b> The buyer sees $39.95 crossed out next to each scent, and one green line with the total saved.</li>
         <li><b>The cart does not offer refills.</b> You removed that box. Refills picked on the kits page still show on each scent line and under the total, so the buyer sees what she agreed to.</li>
@@ -173,6 +176,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
         <li><b>Add a scent, picked from real orders.</b> Euphoric Bloom and Midnight Sensation were bought together in 62 orders this year, Golden Blossom and Midnight in 51. The cart suggests the partner of what is in it, then your best sellers.</li>
         <li><b>One real customer line and your rating,</b> right above the button: 4.7 from 124 reviews.</li>
         <li><b>Three promises by the button:</b> free shipping from Miami, 30 days or every dollar back, lifetime warranty.</li>
+        <li><b>Fast-pay buttons under the main button.</b> Shop Pay and Apple Pay for returning buyers. On the store Shopify draws them itself and shows only the ones the buyer's phone supports.</li>
         <li><b>The pay bar is fixed:</b> the lines scroll under it and it never moves. It shows what you save, free shipping, and the total inside the button, with Shopify's own Shop Pay installments line under it.</li>
         <li><b>The empty cart still sells:</b> the two doors from the home page and your three best sellers.</li>
       </ul>
@@ -199,7 +203,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
       <ul>
         <li><b>Products and prices</b> come live from Shopify's cart, so the kit, the free-scent discounts and the refill plans show exactly what checkout will charge. Nothing is typed in by hand.</li>
         <li><b>Add, change and remove</b> use Shopify's own cart, the same one your kits page uses today.</li>
-        <li><b>It opens from</b> the cart icon in the header and from every add to cart button on the theme.</li>
+        <li><b>The kits page opens this drawer.</b> Its button adds the kit and the chosen scents, then the drawer slides in with the offer and the pay bar, in place of going straight to checkout.</li>
+        <li><b>It also opens from</b> the cart icon in the header and from every add to cart button on the theme.</li>
         <li><b>Pixels keep working as they do now.</b> Shopify sends the add to cart and checkout events itself, so Meta, Triple Whale, Klaviyo and Postscript receive them. Adds made inside the drawer count too.</li>
         <li><b>The button goes to Shopify checkout,</b> with the discounts already applied.</li>
         <li><b>Not touched:</b> Subi, Postscript, One Click Upsell and Gorgias settings.</li>
@@ -218,10 +223,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
     <section>
       <h2>Yours to decide.</h2>
       <ul>
-        <li><b>"25% off" on the extra diffuser.</b> With today's prices the second diffuser is $70 instead of $89, which is 21% off, and the third is $80, 10% off. So the drawer says "$70 instead of $89". To say 25%, the two-diffuser kit would have to cost $155.75 instead of $159.</li>
+        <li><b>The new kit prices.</b> "25% off" is true only if the kits cost $155 for two diffusers and $221 for three. Today they are $159 and $239. I change them on the store, the kits page and the home page in the same deploy, once you say yes to those two numbers.</li>
         <li><b>Your refill plans make the first bottle free for anyone.</b> They take $39.95 off the first payment, kit or no kit. The cart is closed to it now, but your scent pages still let a buyer pick refills without a kit. That needs a change to the plan in Subi.</li>
-        <li><b>The kits page.</b> Its button goes straight to checkout today. It can open this drawer first, which gives the add-a-scent and refill offers one more chance, at the cost of one more tap.</li>
-        <li><b>Fast-pay buttons</b> (Shop Pay, Apple Pay) under the main button. Faster for returning buyers, but they skip past the offers in the cart.</li>
         <li><b>The full cart page</b> at /cart. I would send it to this drawer so there is one cart to keep right.</li>
         <li><b>Scent names.</b> The store still calls them "Golden Blossom Harmony – Love (100ml)". The drawer can show the short names from the new pages.</li>
       </ul>
@@ -243,7 +246,7 @@ var S={golden:{n:'Golden Blossom Harmony',s:'Golden Blossom',k:'Honey floral',l:
   honey:{n:'Honey Nectar',s:'Honey Nectar',k:'Milk and honey',l:'Warm milk and honey.'}};
 var ORDER=['golden','midnight','euphoric','chilled','crisp','wildwood','honey']; /* by bottles sold this year */
 var PAIR={euphoric:['midnight'],midnight:['euphoric','golden'],golden:['midnight']}; /* most common pairs in this year's orders */
-var KIT={1:{p:8900,was:8900},2:{p:15900,was:17800},3:{p:23900,was:26700}},PRICE=3995,REFILL=2995;
+var KIT={1:{p:8900,was:8900},2:{p:15500,was:17800},3:{p:22100,was:26700}} /* PROPOSED prices: today the store has $159 and $239 */,PRICE=3995,REFILL=2995;
 var PRESETS={kit1:{kit:1,scents:[['golden',1]],plan:0},kit2:{kit:2,scents:[['euphoric',1],['midnight',1]],plan:30},scents:{kit:0,scents:[['midnight',1],['chilled',1]],plan:0},empty:{kit:0,scents:[],plan:0}};
 var st=JSON.parse(JSON.stringify(PRESETS.kit1)),root=document.getElementById('cart'),toastEl=document.getElementById('toast'),tt;
 function $(c){return '$'+(c/100).toFixed(2)}
@@ -266,9 +269,9 @@ function suggest(){
 }
 function head(n){return '<div class="cd-head"><h2>Your cart'+(n?'<span>'+pl(n,'item')+'</span>':'')+'</h2><button type="button" class="cd-x" data-a="close" aria-label="Close the cart">'+I.x+'</button></div>'}
 function offer(){
-  if(st.kit>=3)return '<div class="cd-band"><span><b>Three rooms covered.</b> You save $28 on the diffusers and get 3 free scents.</span></div>';
+  if(st.kit>=3)return '<div class="cd-band"><span><b>Three rooms covered.</b> You save '+d(KIT[3].was-KIT[3].p)+' on the diffusers and get 3 free scents.</span></div>';
   var n=st.kit+1,add=KIT[n].p-KIT[st.kit].p;
-  return '<div class="cd-offer"><img src="'+IMG.kit+'" alt="" width="64" height="64"><div><h3>'+(st.kit===1?'Living room or bedroom?':'One more room?')+'</h3><p>One diffuser covers up to 600 sq ft. <b>Add '+(st.kit===1?'one more':'a third')+' for '+d(add)+' instead of $89.</b> It comes with its own free scent.</p></div>'+
+  return '<div class="cd-offer"><img src="'+IMG.kit+'" alt="" width="64" height="64"><div><h3>'+(st.kit===1?'Living room or bedroom?':'One more room?')+'</h3><p>One diffuser covers up to 600 sq ft. <b>Add '+(st.kit===1?'one more':'a third')+' for '+Math.floor((8900-add)/89)+'% off:</b> '+d(add)+' instead of $89. It comes with its own free scent.</p></div>'+
     '<button type="button" class="cd-btn" data-a="more:'+n+'">'+I.plus+'Add one more diffuser <i>|</i> '+d(add)+'</button></div>';
 }
 function band(){return '<div class="cd-band"><span><b>Add a diffuser kit and one of these scents is free.</b> Shipping is already free on this order.</span><button type="button" class="cd-add" data-a="kit:1">'+I.plus+'Add a kit, $89</button></div>'}
@@ -308,6 +311,7 @@ function foot(c){
     '<div class="cd-row2">'+(c.save>0?'<span class="cd-save">'+I.check+'You save '+$(c.save)+'</span>':'<span>Taxes at checkout</span>')+'<span>Free shipping</span></div>';
   if(c.refill)h+='<div><span class="then">Then '+$(c.refill)+' every '+st.plan+' days for your '+pl(c.freeU,'refill')+'. Cancel any time.</span></div>';
   h+='</div><button type="button" class="cd-go" data-a="checkout">'+I.lock+'Checkout <i>|</i> '+$(c.today)+'</button>';
+  h+='<div class="cd-fast"><button type="button" class="shop" data-a="fast">Shop Pay</button><button type="button" class="apple" data-a="fast">Apple Pay</button></div>';
   if(!c.refill&&c.today>=5000)h+='<p class="cd-fine">or 4 interest-free payments of <b>'+$(Math.ceil(c.today/4))+'</b> with Shop Pay</p>';
   return h+'</div>';
 }
@@ -339,6 +343,7 @@ document.addEventListener('click',function(ev){
   else if(k==='rm'){st.scents.splice(find(v),1);say(S[v].n+' removed.')}
   else if(k==='checkout'){say('On the store this goes to Shopify checkout.');return}
   else if(k==='close'){say('On the store this closes the cart.');return}
+  else if(k==='fast'){say('On the store this is Shopify\u2019s own fast-pay button.');return}
   render();
 });
 render();

@@ -69,3 +69,20 @@ Checks (scratchpad cart/test.js): the offer adds the second diffuser and opens t
 $159.00 / $198.95 with a third scent / $239.00 with three; minus goes back; the pay bar's position is identical before
 and after the lines are scrolled; no sideways scroll; every button at least 40 px; no script errors.
 My rating for conversion, given to him the same day: 7.5 of 10 (see chat); what would raise it is in the chat too.
+
+## Round 3 (2026-11-30, artifact version 3): refill carts ("Yes apply those three rules.")
+He asked what happens when the scents come with a subscription. Finding: the refill plan itself takes $39.95 off the
+first payment of every bottle on it, and the kit's automatic free-scent discount only covers one-time bottles. So in a
+cart with refill scents, a plus on a scent line is another free bottle today, and a one-time scent added in the cart
+gets the kit's unused free-scent discount (two free bottles for one diffuser). Read from the discount and plan
+settings; NOT yet confirmed on a real cart, to do before any deploy.
+Rules now in the proposal, when the cart has refill scents (a plan on the lines and a kit in the cart):
+1. the scent quantity is locked ("Qty 1", no plus / minus); Remove stays and opens the free-scent slot again;
+2. "Add a scent" is hidden;
+3. "Add one more diffuser" stays; the slot says the free scent "comes on your refill plan, every N days" and the new
+   line carries the plan. One diffuser less takes its refill scent with it, so scents always match diffusers.
+Carts without refills are unchanged. Still open and his to change in Subi: the scent product pages let anyone pick
+refills without a kit and get the first bottle free.
+Checks (scratchpad cart/t3.js + test.js): refills example has no stepper on scent lines and no "Add a scent"; third
+diffuser + its scent -> $239.00 today, "Then $89.85 every 30 days for your 3 refills"; minus -> back to $159.00 and
+$59.90; removing a refill scent opens the slot; the no-refills cart still has the stepper and "Add a scent".

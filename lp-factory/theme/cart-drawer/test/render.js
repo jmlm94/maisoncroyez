@@ -41,7 +41,7 @@ function cartOf(lines) {
     const product = ki >= 0 ? KIT : sc.product; const variant = ki >= 0 ? KIT.variants[ki] : sc.product.variants[0];
     const it = { key: l.id + ':' + (l.plan || 'once'), id: l.id, variant_id: l.id, product_id: product.id, product, variant, title: product.title, quantity: l.q, image: product.featured_image, properties: {}, original_price: variant.price };
     if (ki >= 0) it.final_line_price = variant.price * l.q;
-    else if (l.plan) { it.final_line_price = 0; it.selling_plan_allocation = { selling_plan: { id: l.plan, name: PLANS[l.plan] }, price_adjustments: [{ price: 0 }, { price: 2995 }] }; }
+    else if (l.plan) { it.final_line_price = 0; it.original_price = 0; /* as on the store: the plan's first payment is $0 */ it.selling_plan_allocation = { selling_plan: { id: l.plan, name: PLANS[l.plan] }, price_adjustments: [{ price: 0 }, { price: 2995 }] }; }
     else { const f = Math.min(free, l.q); free -= f; it.final_line_price = (l.q - f) * 3995; }
     items.push(it);
   }

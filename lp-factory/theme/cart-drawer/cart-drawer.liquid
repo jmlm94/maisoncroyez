@@ -31,6 +31,9 @@
   for line_item in cart.items
     assign pid = ',' | append: line_item.product_id | append: ','
     assign unit_ref = line_item.original_price
+    if line_item.variant.price > unit_ref
+      assign unit_ref = line_item.variant.price
+    endif
     unless scent_ids contains pid
       if line_item.variant.compare_at_price > unit_ref
         assign unit_ref = line_item.variant.compare_at_price
@@ -220,6 +223,9 @@
                 continue
               endif
               assign unit_ref = line_item.original_price
+              if line_item.variant.price > unit_ref
+                assign unit_ref = line_item.variant.price
+              endif
               if is_scent == false and line_item.variant.compare_at_price > unit_ref
                 assign unit_ref = line_item.variant.compare_at_price
               endif

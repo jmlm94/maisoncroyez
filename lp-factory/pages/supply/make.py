@@ -167,7 +167,8 @@ async function addToCart(setBusy, setToast) {
     const items = [{ id: vid, quantity: 1, properties: { "Scents": selStore.label(), "Free diffusers": T.n ? String(T.n) : "none" } }];
     await cartPost("/cart/add.js", { items });
     await cartPost("/cart/update.js", { attributes: attrs }); /* the supply rides on the order as an attribute */
-    setTimeout(() => { window.location.href = (SUPPLY_CART.checkoutUrl || "/checkout"); }, 800);
+    /* sp10 (owner 2026-11-30): every page opens the cart drawer; straight to checkout only if the drawer is not on the page */
+    setTimeout(() => { if (window.MCCart && window.MCCart.open()) { setBusy(false); return; } window.location.href = (SUPPLY_CART.checkoutUrl || "/checkout"); }, 800);
   } catch (e) {
     setBusy(false);
     setToast("Something hiccuped adding to your cart. Please try again.");

@@ -29,10 +29,13 @@
   assign last_scent_qty = 0
   assign pending_free = 0
   for line_item in cart.items
+    assign pid = ',' | append: line_item.product_id | append: ','
     assign unit_ref = line_item.original_price
-    if kit != blank and line_item.product_id == kit.id and line_item.variant.compare_at_price > unit_ref
-      assign unit_ref = line_item.variant.compare_at_price
-    endif
+    unless scent_ids contains pid
+      if line_item.variant.compare_at_price > unit_ref
+        assign unit_ref = line_item.variant.compare_at_price
+      endif
+    endunless
     assign line_ref = unit_ref | times: line_item.quantity
     assign reference_total = reference_total | plus: line_ref
     if kit != blank and line_item.product_id == kit.id
@@ -217,7 +220,7 @@
                 continue
               endif
               assign unit_ref = line_item.original_price
-              if is_kit and line_item.variant.compare_at_price > unit_ref
+              if is_scent == false and line_item.variant.compare_at_price > unit_ref
                 assign unit_ref = line_item.variant.compare_at_price
               endif
               assign line_ref = unit_ref | times: line_item.quantity

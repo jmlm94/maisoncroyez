@@ -14,7 +14,7 @@ File: `out/diffuser-ad-01-after-work.jpg`
 
 **Primary text:** You walk in with the whole day still on you. Press one button and the room changes in about ten minutes. No water, no flame, nothing to light. One diffuser covers up to 600 sq ft, and your first 100 ml scent comes free with it.
 
-**Headline:** Waterless scent diffuser for the whole room
+**Headline:** Maison Croyez home diffuser & organic scents
 
 **Description:** 30-day money-back guarantee
 
@@ -28,9 +28,9 @@ File: `out/diffuser-ad-02-candle.jpg`
 
 **On the image:** Did I blow out the candle? / You'll never ask again.
 
-**Primary text:** No flame. No water. No heat. And a timer that turns it off on its own after 1, 3, 6 or 12 hours. It is a scent diffuser made to be left on, so you can leave the room, or fall asleep, without going back to check.
+**Primary text:** No flame. No water. No heat. And a timer that turns it off on its own after 1, 3, 6 or 12 hours. It is a home diffuser made to be left on, so you can leave the room, or fall asleep, without going back to check.
 
-**Headline:** The scent diffuser made to be left on
+**Headline:** The home diffuser made to be left on
 
 **Description:** Your first scent is free
 
@@ -46,7 +46,7 @@ File: `out/diffuser-ad-03-sleep-review.jpg`
 
 **Primary text:** “I can go to sleep with it on in our bedroom and feel safe. Also love how quickly the scent fills the room.” That is a verified buyer. No flame, no water, no heat, and a timer for 1, 3, 6 or 12 hours that stops on its own.
 
-**Headline:** A scent diffuser you can fall asleep with
+**Headline:** A home diffuser you can fall asleep with
 
 **Description:** 30-day money-back guarantee
 
@@ -82,7 +82,7 @@ File: `out/diffuser-ad-05-pour-press.jpg`
 
 **Headline:** Pour. Press. Exhale.
 
-**Description:** Waterless scent diffuser
+**Description:** Maison Croyez home diffuser & organic scents
 
 ## 06. Hosts
 
@@ -92,11 +92,11 @@ File: `out/diffuser-ad-06-speaker.jpg`
 
 **Layout:** Headline on the wall, a callout pointing at the diffuser. **Button:** Shop the kit
 
-**On the image:** Guests ask what it is. Most think it's a speaker. / It's a scent diffuser. No water, no flame.
+**On the image:** Guests ask what it is. Most think it's a speaker. / It's a home diffuser. No water, no flame.
 
-**Primary text:** It sits on the coffee table and people ask what it is. Most guess a speaker. It is the reason the whole room smells this good: a waterless scent diffuser that covers up to 600 sq ft, with a first scent that comes free.
+**Primary text:** It sits on the coffee table and people ask what it is. Most guess a speaker. It is the reason the whole room smells this good: the Maison Croyez home diffuser. It covers up to 600 sq ft, and your first organic scent comes free.
 
-**Headline:** The scent diffuser guests ask about
+**Headline:** The home diffuser guests ask about
 
 **Description:** Loved in 2,500+ homes
 
@@ -112,7 +112,7 @@ File: `out/diffuser-ad-07-visitors-review.jpg`
 
 **Primary text:** “Just bought my 2nd one for the other side of my house. So easy to use as it doesn’t require water. Visitors always comment on how wonderful my house smells.” Michael C., verified purchase. Rated 4.7 from 124 reviews.
 
-**Headline:** The scent diffuser people buy twice
+**Headline:** The home diffuser people buy twice
 
 **Description:** 4.7 | 124 reviews
 
@@ -128,7 +128,7 @@ File: `out/diffuser-ad-08-whole-home.jpg`
 
 **Primary text:** One diffuser covers a room. Three cover the home: the living room, the bedroom, the kitchen, each with its own scent if you like. The whole-home kit comes with three diffusers and three free 100 ml scents of your choice.
 
-**Headline:** The whole-home scent diffuser kit
+**Headline:** The whole-home diffuser kit
 
 **Description:** 3 diffusers + 3 free scents
 
@@ -164,7 +164,7 @@ File: `out/diffuser-ad-10-scents.jpg`
 
 **Headline:** Seven scents. Your first one is free.
 
-**Description:** Waterless scent diffuser
+**Description:** Maison Croyez home diffuser & organic scents
 
 ## 11. Gift
 
@@ -176,7 +176,7 @@ File: `out/diffuser-ad-11-gift-mom.jpg`
 
 **On the image:** The gift she'll use every evening. / “I bought it for my mom, and she simply loves it!” Simon F., verified purchase
 
-**Primary text:** “Trust me, I bought it for my mom, and she simply loves it!” Simon F., verified purchase. A waterless scent diffuser she presses once and the whole room smells wonderful. Her first scent comes with it, and she has 30 days to change her mind.
+**Primary text:** “Trust me, I bought it for my mom, and she simply loves it!” Simon F., verified purchase. The Maison Croyez home diffuser: she presses once and the whole room smells wonderful. Her first scent comes with it, and she has 30 days to change her mind.
 
 **Headline:** The gift she'll use every evening
 

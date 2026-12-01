@@ -44,3 +44,14 @@ models from the shoot, not customers, while the quotes are customers'.
 Files: `ads.json` (copy and captions); `make-ads.js` -> `out/diffuser-ad-<id>.jpg` (1792 x 2240; it checks that no
 text leaves the frame, the product is named, there is a button, no price, no em dash); `build-gallery.py` ->
 `gallery.html` and `captions.md`. Fonts are the bath soak folder's.
+
+## Version 1.1, 2026-12-01
+
+Owner: "change everything that sayw waterless scent diffuser for maison croyez home diffuser & organic scents. also make
+the button colors go different, like green. something that stands out!"
+- The product line on every ad is "Maison Croyez home diffuser & organic scents" (the pill beside the logo; on 03 and 07
+  the line beside the button reads "Maison Croyez / home diffuser & organic scents"). 06's callout says "It's a home
+  diffuser." The captions say "home diffuser" wherever they said "scent diffuser". The rules above that say "waterless
+  scent diffuser" describe version 1.
+- Every button is the same green (#2FD673) with dark text, in place of indigo, cream and black.
+- "Organic scents" is his wording; the kits page already says "100% organic ingredients in every bottle".

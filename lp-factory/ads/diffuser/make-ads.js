@@ -1,6 +1,6 @@
 // Static ads for the diffuser kit, 4:5 (laid out at 1080 x 1350, saved at 1792 x 2240).
 // Twelve layouts, one per ad. Every ad: a real photo from the shoot with the diffuser in it, the product named
-// ("waterless scent diffuser"), a button. No price, no date (owner, 2026-12-01).
+// ("Maison Croyez home diffuser & organic scents"), a green button. No price, no date (owner, 2026-12-01).
 // Copy and captions in ads.json (h, sub, cta); everything else about a layout lives in its function here.
 // usage: node make-ads.js [id prefix]      (needs playwright)
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
@@ -16,7 +16,7 @@ const br = (s) => esc(s).replace(/\n/g, '<br>');
 const cta = (t, cls) => `<span class="cta ${cls || 'ind'}">${esc(t)}${icon('arrow-right')}</span>`;
 const stars = () => `<span class="stars">${icon('star', 1).repeat(5)}</span>`;
 const chk = (t) => `<li><span class="ic">${icon('check')}</span><span>${esc(t)}</span></li>`;
-const NAME = 'Waterless scent diffuser';
+const NAME = 'Maison Croyez home diffuser &amp; organic scents';   // owner's wording, 2026-12-01
 const CSS = `
 ${font('DM Sans', 400, 'dm-sans-latin-400-normal.woff2')}${font('DM Sans', 500, 'dm-sans-latin-500-normal.woff2')}${font('DM Sans', 600, 'dm-sans-latin-600-normal.woff2')}${font('DM Sans', 700, 'dm-sans-latin-700-normal.woff2')}
 ${font('Roboto Mono', 500, 'roboto-mono-latin-500-normal.woff2')}${font('Roboto Mono', 600, 'roboto-mono-latin-600-normal.woff2')}
@@ -29,14 +29,14 @@ body{background:#888}
 .in{position:absolute;inset:0;padding:54px 56px 0;display:flex;flex-direction:column;align-items:flex-start}
 .bar{display:flex;justify-content:space-between;align-items:center;align-self:stretch}
 .logo{width:150px;height:auto;display:block}
-.pill{font:600 20px/1 "Roboto Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px 13px;border-radius:999px;background:#161210;color:#F9F6EE;white-space:nowrap}
+.pill{font:600 18px/1 "Roboto Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:14px 20px 13px;border-radius:999px;background:#161210;color:#F9F6EE;white-space:nowrap}
 .pill.cream{background:#FFFDF9;color:#161210}.pill.ind{background:#6169DF;color:#fff}
 h1{font-weight:700;letter-spacing:-.04em;line-height:1.0;text-wrap:balance}
 .sub{font-weight:500;font-size:36px;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
 .mono{font:600 20px/1.3 "Roboto Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;height:92px;padding:0 42px;border-radius:999px;font-weight:700;font-size:34px;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 10px 30px rgba(22,18,16,.22)}
 .cta svg{width:34px;height:34px;stroke-width:2.4}
-.cta.ind{background:#6169DF;color:#fff}.cta.cream{background:#FFFDF9;color:#161210}.cta.night{background:#161210;color:#F9F6EE}
+.cta,.cta.ind,.cta.cream,.cta.night{background:#2FD673;color:#161210;box-shadow:0 10px 30px rgba(22,18,16,.3),inset 0 -4px 0 rgba(22,18,16,.14)}
 .cta.full{display:flex;width:100%}
 .abs{position:absolute}
 .stars{display:inline-flex;gap:5px}.stars svg{width:34px;height:34px;stroke-width:0}
@@ -79,6 +79,7 @@ h1{font-weight:700;letter-spacing:-.04em;line-height:1.0;text-wrap:balance}
 .sc b{font-weight:700;font-size:32px;letter-spacing:-.025em;line-height:1.05}
 .sc span{margin-top:6px;font-weight:500;font-size:26px;line-height:1.15;color:#5A5249;letter-spacing:-.01em}
 .sc .go{border-top:0;padding:0;justify-content:center}
+.sc .go .cta{margin-top:0;font-weight:700;font-size:31px;color:#161210;letter-spacing:-.02em;padding:0 20px}
 .circ{position:absolute;border-radius:50%;overflow:hidden;border:7px solid #F9F6EE;box-shadow:0 12px 36px rgba(0,0,0,.35);background-size:cover;background-repeat:no-repeat}
 /* 12 sticker */
 .stk{position:absolute;border-radius:50%;background:#FFFDF9;color:#161210;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:0 34px;box-shadow:0 14px 40px rgba(22,18,16,.3);border:4px solid #6169DF}
@@ -110,7 +111,7 @@ const L = {
       <h1 style="font-size:74px;margin-top:22px;line-height:1.03">${br(a.h)}</h1>
       <p class="sub" style="margin-top:18px;font-size:34px;color:#3A332D">“Also love how quickly the scent fills the room.”</p>
       <div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap">${['No flame', 'No heat', 'Timer: 1, 3, 6 or 12 hours'].map((t) => `<span class="pill" style="background:#E7E8FB;color:#161210;font-size:19px">${t}</span>`).join('')}</div>
-      <div style="position:absolute;left:56px;right:56px;bottom:48px;display:flex;justify-content:space-between;align-items:center;gap:20px"><span style="font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05">Maison Croyez<br>${NAME.toLowerCase()}</span>${cta(a.cta, 'ind')}</div></div></div>`,
+      <div style="position:absolute;left:56px;right:56px;bottom:48px;display:flex;justify-content:space-between;align-items:center;gap:20px"><span style="font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05">Maison Croyez<br>home diffuser &amp; organic scents</span>${cta(a.cta, 'ind')}</div></div></div>`,
   // 04 two columns
   '04-versus': (a) => `<div class="ad"><div class="in"><div class="bar">${LOGO}<span class="pill">${NAME}</span></div>
       <h1 style="font-size:80px;margin-top:38px;max-width:960px">${br(a.h)}</h1>
@@ -129,7 +130,7 @@ const L = {
     <div class="scrim" style="background:linear-gradient(180deg,rgba(249,246,238,.96) 0%,rgba(249,246,238,.9) 27%,rgba(249,246,238,0) 43%)"></div>
     <div class="in"><div class="bar">${LOGO}<span class="pill">${NAME}</span></div>
       <h1 style="font-size:88px;margin-top:38px;max-width:960px">${br(a.h)}</h1></div>
-    <div class="say" style="left:48px;top:880px;width:470px">It's a scent diffuser.<small>No water. No flame.</small></div>
+    <div class="say" style="left:48px;top:880px;width:470px">It's a home diffuser.<small>No water. No flame.</small></div>
     <div class="abs" style="left:48px;bottom:48px">${cta(a.cta, 'ind')}</div></div>`,
   // 07 photo on top, a real review on a dark block
   '07-visitors-review': (a) => `<div class="ad dark"><div class="ph" style="left:0;top:0;width:1080px;height:770px"><img src="${P(16)}" style="object-position:50% 100%"></div>
@@ -139,7 +140,7 @@ const L = {
       <h1 style="font-size:70px;margin-top:20px;line-height:1.03">${br(a.h)}</h1>
       <p class="sub" style="margin-top:16px;font-size:32px;color:#DCD3C2">“Just bought my 2nd one for the other side of my house.”</p>
       <p class="mono" style="margin-top:16px;color:#DCD3C2">${esc(a.sub)}</p></div>
-    <div class="abs" style="left:56px;right:56px;bottom:48px;display:flex;justify-content:space-between;align-items:center;gap:20px"><span style="font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05">Maison Croyez<br>${NAME.toLowerCase()}</span>${cta(a.cta, 'cream')}</div></div>`,
+    <div class="abs" style="left:56px;right:56px;bottom:48px;display:flex;justify-content:space-between;align-items:center;gap:20px"><span style="font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05">Maison Croyez<br>home diffuser &amp; organic scents</span>${cta(a.cta, 'cream')}</div></div>`,
   // 08 three tall photos in a row
   '08-whole-home': (a) => `<div class="ad"><div class="in"><div class="bar">${LOGO}<span class="pill">${NAME}</span></div>
       <h1 style="font-size:70px;margin-top:34px;line-height:1.04;text-wrap:initial">${br(a.h)}</h1></div>
@@ -185,7 +186,7 @@ const L = {
     const r = await pg.evaluate(() => { const out = [], ad = document.querySelector('.ad'); const tw = document.createTreeWalker(ad, NodeFilter.SHOW_TEXT); const txt = [];
       for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.textContent.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.left < 30 || q.right > 1050 || q.top < 30 || q.bottom > 1320) out.push(n.textContent.trim().slice(0, 30) + ' @' + [q.left, q.top, q.right, q.bottom].map(Math.round).join(',')); } txt.push(n.textContent.trim()); }
       for (const e of ad.querySelectorAll('.cta, .pill, .card, .stk, h1, .sub, li, .step span, .sc div')) { if (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline') out.push('overflows: ' + (e.className || e.tagName) + ' ' + e.textContent.trim().slice(0, 24)); }
-      const all = txt.join(' '); return { out, hasName: /scent diffuser/i.test(all), hasBtn: !!ad.querySelector('.cta'), price: /\$\s?\d/.test(all), dash: /—/.test(all), broken: [...document.images].filter((i) => !i.naturalWidth).length }; });
+      const all = txt.join(' '); return { out, hasName: /home diffuser & organic scents/i.test(all), hasBtn: !!ad.querySelector('.cta'), price: /\$\s?\d/.test(all), dash: /—/.test(all), broken: [...document.images].filter((i) => !i.naturalWidth).length }; });
     const problems = [...r.out, !r.hasName && 'product not named', !r.hasBtn && 'no button', r.price && 'a price is shown', r.dash && 'em dash', r.broken && 'broken image'].filter(Boolean); if (problems.length) bad++;
     await pg.locator('.ad').screenshot({ path: path.join(D, 'out', 'diffuser-ad-' + a.id + '.jpg'), type: 'jpeg', quality: 90 }); console.log(a.id, problems.length ? 'CHECK: ' + problems.join(' | ') : 'ok'); }
   try { fs.unlinkSync(path.join(D, '_ad.html')); } catch (e) {} await b.close(); console.log(bad ? bad + ' ads need a look' : 'all ads pass the checks'); })();

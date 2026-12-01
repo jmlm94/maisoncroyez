@@ -69,7 +69,7 @@ dd{margin:0;font-size:15.5px}
 </style>
 <div class="w">
   <h1>Twelve diffuser ads, twelve layouts.</h1>
-  <p class="intro">Real photos from your shoot, 4:5, <b>no price and no date on any of them.</b> Every ad has its own layout, names the product as a waterless scent diffuser and carries a button. The reviews are your real ones, word for word. To save an ad, press and hold the picture. The files are also in the chat.</p>
+  <p class="intro">Real photos from your shoot, 4:5, <b>no price and no date on any of them.</b> Every ad has its own layout, names the product as “Maison Croyez home diffuser &amp; organic scents” and carries a green button. The reviews are your real ones, word for word. To save an ad, press and hold the picture. The files are also in the chat.</p>
   <div class="grid">
 ''' + '\n'.join(cards) + '''
   </div>

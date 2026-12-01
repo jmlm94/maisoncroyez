@@ -327,3 +327,9 @@ Owner: "leave it at 30 days ... leave it like the image shows but delete the del
 purchase (preselected) and "Subscribe and get 15% OFF"; the three frequency buttons are removed; the plan is every 30
 days. Prices on the plan are exactly 15% off the one-time price ($16.15 / $33.15 / $58.65). The store side (his Subi plan,
 the four discounts) is in store/STATUS.md.
+
+## Round 15 (2026-12-01, artifact version 17) — the subscribe option reads on one line
+
+Owner: "Fix it it visually looks wrong". "Subscribe and get 15% OFF" was broken onto three lines with the 15% in grey, and
+the "15% off every delivery" line had a gap. Three CSS rules; details in store/STATUS.md. Rule for this page from now on:
+a change to how something looks is checked with a screenshot at phone width, not by reading the text.

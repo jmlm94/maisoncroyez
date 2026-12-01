@@ -2,6 +2,18 @@
 
 Store confirmed by name before every write: Maison Croyez (maisoncroyez.com).
 
+## 2026-12-01, fifth pass: the subscribe option's layout (owner, with a phone screenshot: "Fix it it visually looks wrong")
+
+- What was wrong: the label read "Subscribe and get" / a grey "15%" / "OFF" on three lines, and "15%  off every delivery" had
+  a gap. Cause: the percentage became a span (so it follows the store's plan) and the option's own rules for spans
+  (.plan span: grey, 14.5 px, block; .plan .incl span: flex with a gap) applied to it. The fourth pass was checked by
+  reading the text, not by looking at a picture, so it went live broken for about 25 minutes.
+- Fix: three CSS rules (.plan [data-pct] is inline text in the label's colour and size; the list line's text is one block).
+  No change to the script or the markup. Key bs6-5ddefc0 (css from raw @ 5ddefc0, pageUpdate 18:29Z).
+- Checked on the live page at 390 px with the subscribe option selected: the label is one line (27 px high, line height
+  27 px), the percentage is inline, same colour and size as the label; the list line reads "15% off every delivery, not only
+  the first."; no sideways overflow. Picture: store/shots/step3-live-bs6.png.
+
 ## 2026-12-01, fourth pass: the subscription (his Subi plan "Plan 8": every 30 days, 15% off, on this product)
 
 Owner, on the subscribe option at $58.65 / "$9.78 a bag instead of $11.50": "it's better if we just leave it at 30 days.

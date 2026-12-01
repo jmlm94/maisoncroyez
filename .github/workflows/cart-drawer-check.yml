@@ -3,7 +3,7 @@ name: cart-drawer-check
 # offer, free-scent slot, refill rules, Shop Pay banner, fast-pay buttons, the tracking requests after each add, and the
 # hand-off to checkout. Nothing is bought and the cart is cleared at the end. PREVIEW holds an unpublished theme id, or is
 # empty to check the published theme. Results land in lp-factory/theme/cart-drawer/checks/.
-# [run 1 preview 189770465389]
+# [run 2 soak-sub]
 on:
   push:
     branches: [claude/maison-diffuser-perf-fixes-f45ggl]
@@ -15,7 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      PREVIEW: "189770465389"
+      PREVIEW: ""
+      RUN: soak-sub
       OUT: lp-factory/theme/cart-drawer/checks
     steps:
       - uses: actions/checkout@v4
@@ -26,10 +27,17 @@ jobs:
           node-version: 20
       - run: npm i --no-audit --no-fund playwright@1.47.2 && npx playwright install --with-deps chromium
       - name: Real cart run
+        if: env.RUN == 'drawer'
         continue-on-error: true
         run: |
           mkdir -p "$OUT"
           node lp-factory/theme/cart-drawer/test/live.js 2>&1 | tee "$OUT/console.txt"
+      - name: Bath soak subscription totals (real carts, cleared)
+        if: env.RUN == 'soak-sub'
+        continue-on-error: true
+        run: |
+          mkdir -p "$OUT"
+          node lp-factory/pages/bath-soak/store/sub-check.js 2>&1 | tee "$OUT/soak-sub.txt"
       - name: Commit
         if: always()
         run: |

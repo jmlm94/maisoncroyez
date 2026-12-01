@@ -425,6 +425,35 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
 .ft-pay{display:flex;flex-wrap:wrap;gap:8px}
 .ft-pay i{font:700 9.5px/24px var(--f);font-style:normal;height:24px;min-width:38px;padding:0 6px;border-radius:4px;background:#fff;color:#1E1611;text-align:center;letter-spacing:.02em}
 @media (max-width:760px){.ft-top{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-news{grid-column:1 / -1}.ft-form{max-width:none}.ft-bot{flex-direction:column-reverse;align-items:flex-start}}
+/* owner 2026-12-01: "reduce the size of all text above the atc button by 8%". Each size is the earlier one x 0.92
+   (headline 34.5/23, bullets 16.5, step label 14, step title 24, pill 11, count 12, tags 10, tile 18/22/13.5/12/12.5/10.5,
+   scent row 19/14.5/12, stepper number 18, plan 17.5/14.5/18/15, its check marks 17). */
+h1.hd{font-size:31.7px}
+@media (max-width:860px){h1.hd{font-size:21.2px}}
+.chk{font-size:15.2px}
+.step-h .lab{font-size:12.9px}
+.step-h h2{font-size:22.1px}
+.pill{font-size:10.1px}
+.count{font-size:11px}
+.cardb .tag,.plan .tag{font-size:9.2px}
+.cardb b{font-size:16.6px}
+.cardb .p{font-size:20.2px}
+.cardb .was{font-size:12.4px}
+.cardb .each{font-size:11px}
+@media (min-width:420px){.cardb .each{font-size:11.5px}}
+.cardb .sv{font-size:9.7px}
+.row b{font-size:17.5px}
+.row span{font-size:13.3px}
+.row .g{font-size:11px}
+.stepper output{font-size:16.6px}
+.plan b{font-size:16.1px}
+.plan span{font-size:13.3px}
+.plan .amt{font-size:16.6px}
+.plan .incl span{font-size:13.8px}
+.plan .incl .ic{font-size:15.6px}
+/* owner 2026-12-01: the product's name above the headline, bold and smaller than it */
+.bname{font-weight:700;font-size:15px;line-height:1.3;letter-spacing:-.01em;color:var(--night);margin:0 0 7px}
+@media (max-width:860px){.bname{font-size:14px;margin-bottom:6px}}
 </style>
 
 <!--SYMBOLS-->
@@ -454,6 +483,7 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
   </div>
 
   <div>
+    <p class="bname">Maison Croyez — Magnesium Bath Soak</p>
     <h1 class="hd">Tired, but your mind won’t switch off? <span class="h1b">Give it 15 minutes in warm water.</span></h1>
     <ul class="chk">
       <li><span class="cm">{{i:check}}</span><span><b>Made for the hour before bed.</b> A warm bath 1 to 2 hours before bed is linked to falling asleep sooner.</span></li>

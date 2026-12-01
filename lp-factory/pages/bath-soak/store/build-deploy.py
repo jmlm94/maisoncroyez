@@ -95,6 +95,9 @@ try:
     v = [x for x in json.loads(r.stdout.decode('utf-8'))['variants'] if x['id'] == IDS['scent']['unwind']][0]
     num = lambda c: ('%.2f' % (c / 100)).rstrip('0').rstrip('.')
     line = "  var UNIT=%s,WASU=%s," % (num(v['price']), num(v['compare_at_price'] or 0)); js = js.replace(a.group(0), line); print('prices from the store:', line.strip())
+    al = [x for x in v.get('selling_plan_allocations', []) if IDS.get('plans') and x['selling_plan_id'] == IDS['plans']['30']]
+    if al:
+        f = "  var SUBF=%s;" % repr(round(al[0]['price'] / v['price'], 4)); assert js.count('  var SUBF=0.85;') == 1; js = js.replace('  var SUBF=0.85;', f); print('plan from the store:', f.strip())
 except Exception as e:
     print('WARNING: the store prices could not be read (%s); the build keeps the values in pdp.src.html and the page still reads the store at every view' % e)
 
@@ -136,7 +139,9 @@ CART = r"""
     if(!onStore||!CFG.handle)return;
     fetch('/products/'+CFG.handle+'.js',{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
       var v=(j.variants||[]).filter(function(x){return x.id===CFG.scent.unwind})[0];if(!v)return;
-      var u=v.price/100,w=(v.compare_at_price||0)/100;if(u!==UNIT||w!==WASU){UNIT=u;WASU=w;prices();render()}
+      var u=v.price/100,w=(v.compare_at_price||0)/100,f=SUBF;
+      var al=(v.selling_plan_allocations||[]).filter(function(x){return CFG.plans&&x.selling_plan_id===CFG.plans[30]})[0];if(al&&v.price)f=al.price/v.price;
+      if(u!==UNIT||w!==WASU||f!==SUBF){UNIT=u;WASU=w;SUBF=f;prices();render()}
     }).catch(function(){});
   }
   sync();

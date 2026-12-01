@@ -476,16 +476,11 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
     </div>
 
     <div class="step" id="step3">
-      <div class="step-h"><span class="lab">Step 3 of 3</span><h2 class="hd">Select your frequency and get 15% OFF:</h2></div>
+      <div class="step-h"><span class="lab">Step 3 of 3</span><h2 class="hd">Select your frequency and get <span data-pct>15%</span> OFF:</h2></div>
       <div class="plans" id="plans">
         <button class="plan" type="button" data-p="once" aria-pressed="true"><span class="radio"></span><span><b>One-time purchase</b><span>Pay once. No subscription.</span></span><span class="amt" id="amt-once">$39.00</span></button>
-        <button class="plan" type="button" data-p="sub" aria-pressed="false"><span class="tag">Best deal</span><span class="radio"></span><span><b>Subscribe and get 15% OFF</b><span id="sub-when">We email you before every charge. Cancel any time.</span><span class="incl"><span>{{i:check}}<span id="sub-each">$11.05 a bag instead of $13.00.</span></span><span>{{i:check}}We email you before every charge.</span><span>{{i:check}}Skip, swap scents or cancel any time.</span><span>{{i:check}}15% off every delivery, not only the first.</span><span>{{i:check}}Free shipping every time.</span></span></span><span class="amt" id="amt-sub">$33.15</span></button>
+        <button class="plan" type="button" data-p="sub" aria-pressed="false"><span class="tag">Best deal</span><span class="radio"></span><span><b>Subscribe and get <span data-pct>15%</span> OFF</b><span id="sub-when">We email you before every charge. Cancel any time.</span><span class="incl"><span>{{i:check}}<span id="sub-each">$11.05 a bag instead of $13.00.</span></span><span>{{i:check}}We email you before every charge.</span><span>{{i:check}}Skip, swap scents or cancel any time.</span><span>{{i:check}}<span><span data-pct>15%</span> off every delivery, not only the first.</span></span><span>{{i:check}}Free shipping every time.</span></span></span><span class="amt" id="amt-sub">$33.15</span></button>
       </div>
-      <div class="freq" id="freq" hidden><span class="lab">Deliver every</span><div class="fq" role="group" aria-label="Deliver every">
-        <button type="button" data-d="30" aria-pressed="true">{{i:calendar-check}}<b>30</b><span>days</span></button>
-        <button type="button" data-d="45" aria-pressed="false">{{i:calendar-check}}<b>45</b><span>days</span></button>
-        <button type="button" data-d="60" aria-pressed="false">{{i:calendar-check}}<b>60</b><span>days</span></button>
-      </div></div>
     </div>
 
     <button class="cta" type="button" id="cta"><span class="cta-l"><span><span id="cta-txt">Add to bag | </span><span id="cta-amt">$39.00</span></span>{{i:arrow-right}}</span><span class="cta-g">30-day money-back guarantee</span></button>
@@ -592,7 +587,7 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
     <details><summary>Does the magnesium go through my skin?{{i:plus}}</summary><p>We don’t claim that. Research doesn’t support the idea that a bath raises your magnesium levels. What is supported: a warm bath 1 to 2 hours before bed is linked to falling asleep sooner. The flakes and the scent make it a ritual you keep.</p></details>
     <details><summary>Is it OK for sensitive skin, or if I’m pregnant?{{i:plus}}</summary><p>It is made with magnesium chloride flakes, essential oil and a little jojoba oil. If you have sensitive skin, are pregnant or have a health condition, check with your doctor first.</p></details>
     <details><summary>How many baths are in a bag?{{i:plus}}</summary><p>One. A bag holds 250 g: one full bath, or two foot soaks.</p></details>
-    <details><summary>How does the subscription work?{{i:plus}}</summary><p>You get 15% off every delivery, every 30, 45 or 60 days. We email you before every charge. Skip, swap scents or cancel any time. You can also just buy once.</p></details>
+    <details><summary>How does the subscription work?{{i:plus}}</summary><p>You get <span data-pct>15%</span> off every delivery, every 30 days. We email you before every charge. Skip, swap scents or cancel any time. You can also just buy once.</p></details>
     <details><summary>What if it is not for me?{{i:plus}}</summary><p>Take the baths for 30 days. If your evenings don’t feel different, tell us. We send a prepaid label and refund you right away, even if you’ve tried them.</p></details>
     <details><summary>How long does delivery take?{{i:plus}}</summary><p>About 5 business days. Every order ships free from Miami.</p></details>
   </div>
@@ -622,6 +617,7 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
 <script>
 (function(){
   var UNIT=19,WASU=38,OFF={1:0,3:6,6:7.5},PRICE={},SIZES=[1,3,6]; /* a bag's price and compare-at price are Shopify's; OFF is what the two automatic discounts take off each bag (from 3 bags, from 6 bags) */
+  var SUBF=0.85; /* what a bag costs on the plan, as a share of its price: Shopify's (Plan 8 = 15% off) */
   function prices(){SIZES.forEach(function(n){PRICE[n]=Math.round(n*(UNIT-OFF[n])*100)/100})}prices();
   function short(v){return '$'+(v%1?v.toFixed(2):v)}
   var ORDER=['unwind','be-here','drift-off'],NAME={'unwind':'Unwind','be-here':'Be here','drift-off':'Drift off'};
@@ -633,16 +629,17 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
     while(sum()>st.bags){var k=ORDER.slice().reverse().reduce(function(b,c){return st.picks[c]>st.picks[b]?c:b});st.picks[k]--}
   }
   function render(){
-    var once=PRICE[st.bags],sub=Math.round(once*85)/100,due=st.plan==='sub'?sub:once,n=sum(),left=st.bags-n;
+    var once=PRICE[st.bags],sub=Math.round(once*SUBF*100)/100,due=st.plan==='sub'?sub:once,n=sum(),left=st.bags-n;
     $$('#bags .cardb').forEach(function(b){var k=+b.dataset.n;b.setAttribute('aria-pressed',String(k===st.bags));b.querySelector('.baths').textContent=k+(k>1?' evenings':' evening');b.querySelector('.perbath').textContent=money(PRICE[k]/k)+' a night';
       var was=k*WASU,pe=b.querySelector('.p'),sv=b.querySelector('.sv');pe.innerHTML=short(PRICE[k])+(was>PRICE[k]?'<span class="was">'+short(was)+'</span>':'');
       if(sv){sv.hidden=!(was>PRICE[k]);sv.textContent=Math.floor((1-PRICE[k]/was)*100)+'% off'}});
-    $$('#freq .fq button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.d===st.freq))});$('#sub-when').textContent=st.plan==='sub'?('Delivered every '+st.freq+' days.'):'We email you before every charge. Cancel any time.';
+    $('#sub-when').textContent=st.plan==='sub'?('Delivered every '+st.freq+' days.'):'We email you before every charge. Cancel any time.';
     $$('#scents .row').forEach(function(r){var k=r.dataset.k;r.querySelector('output').textContent=st.picks[k];r.querySelector('.dec').disabled=st.picks[k]===0;r.querySelector('.inc').disabled=left<=0});
     var c=$('#count');c.textContent=left>0?(n===0?'Pick '+st.bags:'Pick '+left+' more'):(n+' of '+st.bags+' picked');c.className='count'+(left>0?'':' ok');
     $$('#plans .plan').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===st.plan))});
+    $$('[data-pct]').forEach(function(e){e.textContent=Math.round((1-SUBF)*100)+'%'});
     $('#amt-sub').textContent=money(sub);$('#sub-each').textContent=money(sub/st.bags)+' a bag instead of '+money(once/st.bags)+'.';
-    $('#amt-once').textContent=money(once);$('#freq').hidden=st.plan!=='sub';
+    $('#amt-once').textContent=money(once);
     var cta=$('#cta');cta.disabled=left>0;$('#cta-amt').textContent=money(due);
     $('#cta-txt').textContent=left>0?('Pick '+(n===0?'your '+st.bags:left+' more')+' scent'+(left>1?'s':'')+' | '):'Add to bag | ';
   }
@@ -652,7 +649,6 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
     r.querySelector('.dec').addEventListener('click',function(){if(st.picks[k]>0){st.picks[k]--;render()}});
   });
   $$('#plans .plan').forEach(function(b){b.addEventListener('click',function(){st.plan=b.dataset.p;render()})});
-  $$('#freq .fq button').forEach(function(b){b.addEventListener('click',function(){st.freq=+b.dataset.d;render()})});
   /* the sticky pill only takes her to step 1 (kits page, round 19); it adds nothing */
   $('#stick-go').addEventListener('click',function(){$('#step1').scrollIntoView({behavior:'smooth',block:'start'})});
   /* tabs: the reasons, and how it works / what to expect */

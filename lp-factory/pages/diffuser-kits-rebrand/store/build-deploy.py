@@ -82,6 +82,24 @@ LAZY = '#mcr main>section{content-visibility:auto;contain-intrinsic-size:auto 90
 css = FONTS + RESET + LAZY + '\n'.join(out) + '\n#mcr .stick{z-index:60}\n#mcr #step1{scroll-margin-top:96px}\n#mcr .stick .stick-go{display:flex;align-items:center;justify-content:center;text-align:center}\n#mcr .bar{width:100%}\n#mcr #cta[aria-busy="true"],#mcr #stick-go[aria-busy="true"]{opacity:.7;pointer-events:none}\n'
 open(os.path.join(D, 'mc-dkr.css'), 'w', encoding='utf-8').write(css)
 
+# ---- prices: Shopify's, never typed in (owner 2026-12-01). At build time the four values in the script are written from
+# the store's own product data, matched by variant id; at every page view the script reads them again (sync(), below).
+import subprocess
+def store_json(handle):
+    r = subprocess.run(['curl', '-s', '-m', '30', 'https://maisoncroyez.com/products/%s.js' % handle], capture_output=True)
+    return json.loads(r.stdout.decode('utf-8'))
+a = re.search(r"  var DIFF=\{[^}]*\},WAS=\{[^}]*\},LIST=[0-9.]+,REFILL=[0-9.]+;", js); assert a, 'the price line moved'
+try:
+    kit, scent = store_json(IDS['handles']['kit']), store_json(IDS['handles']['scent'])
+    num = lambda c: ('%.2f' % (c / 100)).rstrip('0').rstrip('.')
+    byid = {v['id']: v for v in kit['variants']}; vs = [byid[IDS['kit'][str(n)]] for n in (1, 2, 3)]
+    sv = scent['variants'][0]; al = [x for x in sv.get('selling_plan_allocations', []) if IDS.get('plans') and x['selling_plan_id'] == IDS['plans']['30']]
+    refill = al[0]['price_adjustments'][-1]['price'] if al else None
+    line = "  var DIFF={%s},WAS={%s},LIST=%s,REFILL=%s;" % (','.join('%d:%s' % (i + 1, num(v['price'])) for i, v in enumerate(vs)), ','.join('%d:%s' % (i + 1, num(v['compare_at_price'] or 0)) for i, v in enumerate(vs)), num(sv['price']), num(refill) if refill is not None else re.search(r'REFILL=([0-9.]+)', a.group(0)).group(1))
+    js = js.replace(a.group(0), line); print('prices from the store:', line.strip())
+except Exception as e:
+    print('WARNING: the store prices could not be read (%s); the build keeps the values in pdp.src.html and the page still reads the store at every view' % e)
+
 # ---- the script: the page's own, with the real cart ----
 a = "  $('#cta').addEventListener('click',function(){topUp();say('Preview only. Nothing was added.')});\n"; assert js.count(a) == 1
 js = js.replace(a, "  $('#cta').addEventListener('click',function(){checkout()});\n")
@@ -117,9 +135,25 @@ CART = r'''
     $$('.step-h .lab').forEach(function(l){l.textContent=l.textContent.replace('of 3','of 2')});
     $$('.faq summary').forEach(function(q){if(/subscription/i.test(q.textContent))q.parentNode.hidden=true})}
   window.addEventListener('pageshow',function(e){if(e.persisted)setBusy(false)});
+  /* prices are Shopify's (owner 2026-12-01): at every page view the kit's three variants and one scent are read from the
+     store, matched by variant id, and every price on the page is painted again if anything differs. */
+  function sync(){
+    if(!onStore||!CFG.handles)return;
+    var get=function(h){return fetch('/products/'+h+'.js',{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})};
+    Promise.all([get(CFG.handles.kit),get(CFG.handles.scent)]).then(function(a){
+      var ch=false,vs=a[0].variants||[];
+      [1,2,3].forEach(function(n){var v=vs.filter(function(x){return x.id===CFG.kit[n]})[0];if(!v)return;var p=v.price/100,w=(v.compare_at_price||0)/100;if(DIFF[n]!==p||WAS[n]!==w){DIFF[n]=p;WAS[n]=w;ch=true}});
+      var sv=(a[1].variants||[])[0];
+      if(sv){var l=sv.price/100;if(l!==LIST){LIST=l;ch=true}
+        var al=(sv.selling_plan_allocations||[]).filter(function(x){return CFG.plans&&x.selling_plan_id===CFG.plans[30]})[0];
+        if(al&&al.price_adjustments&&al.price_adjustments.length){var rf=al.price_adjustments[al.price_adjustments.length-1].price/100;if(rf!==REFILL){REFILL=rf;ch=true}}}
+      if(ch)render();
+    }).catch(function(){});
+  }
+  sync();
   render();
 })();'''
-js = js.replace(a, CART.replace('__CFG__', json.dumps({'kit': IDS['kit'], 'scent': IDS['scent'], 'plans': IDS.get('plans')}, separators=(',', ':'))))
+js = js.replace(a, CART.replace('__CFG__', json.dumps({'kit': IDS['kit'], 'scent': IDS['scent'], 'plans': IDS.get('plans'), 'handles': IDS.get('handles')}, separators=(',', ':'))))
 S = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('</script>', '<\\/script>') + '"'
 # The page body carries the top bar and the main picture as plain HTML (so the largest picture does not wait for this
 # file); this file brings the rest of the page and moves that same <img> into its place in the gallery.

@@ -55,3 +55,15 @@ the button colors go different, like green. something that stands out!"
   scent diffuser" describe version 1.
 - Every button is the same green (#2FD673) with dark text, in place of indigo, cream and black.
 - "Organic scents" is his wording; the kits page already says "100% organic ingredients in every bottle".
+
+## Version 1.2, 2026-12-01
+
+Owner, on the black pill beside the logo: "I need this to be in another format, maybe part of the title or something,
+don't like it this way, if not just add the word diffuser somewhere in the headlines or subscriptions, even if you need
+to change anything. Green more greener and white font please".
+- The pill is gone from every ad. The product is named inside each ad's own copy instead: the sub line under the
+  headline (01, 02, 04, 08, 09, 10, 11, 12), the line under "Press." (05), the callout (06), the name line beside the
+  button (03, 07). Every ad says "Maison Croyez home diffuser"; "organic scent(s)" is on 01, 03, 04, 05, 06, 07, 08, 09,
+  10 and 11. `make-ads.js` fails an ad that does not say "Maison Croyez home diffuser".
+- Buttons: a deeper green (#0E9F45) with white text.
+- Do not bring back a mono uppercase pill for the product name.

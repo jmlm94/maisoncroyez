@@ -8,9 +8,9 @@ File: `out/diffuser-ad-01-after-work.jpg`
 
 **Photo:** Entry table: keys dropped in the bowl, the diffuser beside it
 
-**Layout:** Headline over the wall, product named in a pill, button across the bottom. **Button:** Shop the diffuser kit
+**Layout:** Headline over the wall, the product named in the sub line, button across the bottom. **Button:** Shop the diffuser kit
 
-**On the image:** The first 10 minutes after work decide your evening. / Press once. The whole room smells like home in about ten minutes.
+**On the image:** The first 10 minutes after work decide your evening. / The Maison Croyez home diffuser fills the whole room with organic scent in about ten minutes.
 
 **Primary text:** You walk in with the whole day still on you. Press one button and the room changes in about ten minutes. No water, no flame, nothing to light. One diffuser covers up to 600 sq ft, and your first 100 ml scent comes free with it.
 
@@ -26,7 +26,7 @@ File: `out/diffuser-ad-02-candle.jpg`
 
 **Layout:** Question on the dark photo, four checks in a card. **Button:** Try it tonight
 
-**On the image:** Did I blow out the candle? / You'll never ask again.
+**On the image:** Did I blow out the candle? / With the Maison Croyez home diffuser, you'll never ask again.
 
 **Primary text:** No flame. No water. No heat. And a timer that turns it off on its own after 1, 3, 6 or 12 hours. It is a home diffuser made to be left on, so you can leave the room, or fall asleep, without going back to check.
 
@@ -58,7 +58,7 @@ File: `out/diffuser-ad-04-versus.jpg`
 
 **Layout:** Two columns: candles and plug-ins next to the diffuser. **Button:** Make the switch
 
-**On the image:** A candle scents the corner it sits in. / This scents the whole room in about ten minutes.
+**On the image:** A candle scents the corner it sits in. / The Maison Croyez home diffuser scents the whole room in about ten minutes.
 
 **Primary text:** Candles and plug-ins scent the spot they sit in. This fills the whole room, up to 600 sq ft, in about ten minutes. No flame, it turns itself off, and one 100 ml bottle gives 15+ days of scent. Pour once, nothing to clean.
 
@@ -76,7 +76,7 @@ File: `out/diffuser-ad-05-pour-press.jpg`
 
 **Layout:** Three rows, one word each. **Button:** Start tonight
 
-**On the image:** Pour. Press. Exhale.
+**On the image:** Pour. Press. Exhale. / One bottle of organic scent. One button on your Maison Croyez home diffuser.
 
 **Primary text:** Pour in one 100 ml bottle. Press the button once. That's it. No water to fill, nothing to light, and three strengths to choose from. The room is scented in about ten minutes.
 
@@ -92,7 +92,7 @@ File: `out/diffuser-ad-06-speaker.jpg`
 
 **Layout:** Headline on the wall, a callout pointing at the diffuser. **Button:** Shop the kit
 
-**On the image:** Guests ask what it is. Most think it's a speaker. / It's a home diffuser. No water, no flame.
+**On the image:** Guests ask what it is. Most think it's a speaker. / It's the Maison Croyez home diffuser. No water. No flame. Organic scents.
 
 **Primary text:** It sits on the coffee table and people ask what it is. Most guess a speaker. It is the reason the whole room smells this good: the Maison Croyez home diffuser. It covers up to 600 sq ft, and your first organic scent comes free.
 
@@ -124,7 +124,7 @@ File: `out/diffuser-ad-08-whole-home.jpg`
 
 **Layout:** Three tall photos in a row under the headline. **Button:** Shop the whole-home kit
 
-**On the image:** One for the living room. One for the bedroom. One for the kitchen. / Three diffusers. Three free scents. Up to 1,800 sq ft.
+**On the image:** One for the living room. One for the bedroom. One for the kitchen. / Three Maison Croyez home diffusers. Three free organic scents. Up to 1,800 sq ft.
 
 **Primary text:** One diffuser covers a room. Three cover the home: the living room, the bedroom, the kitchen, each with its own scent if you like. The whole-home kit comes with three diffusers and three free 100 ml scents of your choice.
 
@@ -140,9 +140,9 @@ File: `out/diffuser-ad-09-first-scent.jpg`
 
 **Photo:** The diffuser and a scent bottle on a wall shelf
 
-**Layout:** Headline, product photo, what comes with it as four checks. **Button:** Get the kit
+**Layout:** Headline and sub line, product photo, what comes with it as four checks. **Button:** Get the kit
 
-**On the image:** Your first scent is on us.
+**On the image:** Your first scent is on us. / With every Maison Croyez home diffuser. Seven organic scents to pick from.
 
 **Primary text:** Not sure how it smells? Your first scent is on us: a free 100 ml bottle with every diffuser, and seven to choose from. Free shipping, a 30-day money-back guarantee, and a lifetime warranty on the diffuser.
 
@@ -158,7 +158,7 @@ File: `out/diffuser-ad-10-scents.jpg`
 
 **Layout:** Photo on top, the seven scents by what they smell like. **Button:** Pick your free scent
 
-**On the image:** Which one smells like your home? / Your first 100 ml scent is free with every diffuser.
+**On the image:** Which one smells like your home? / Seven organic scents. Your first one is free with every Maison Croyez home diffuser.
 
 **Primary text:** Seven scents, each described by what it smells like, not by a name you have to guess. Fresh flowers and a little honey. Pine and juniper. Lavender and eucalyptus. Pick one and it comes free with your diffuser.
 
@@ -174,7 +174,7 @@ File: `out/diffuser-ad-11-gift-mom.jpg`
 
 **Layout:** Headline in an indigo block, a real review on the photo. **Button:** Gift the kit
 
-**On the image:** The gift she'll use every evening. / “I bought it for my mom, and she simply loves it!” Simon F., verified purchase
+**On the image:** The gift she'll use every evening. / The Maison Croyez home diffuser, with her first organic scent free. / “I bought it for my mom, and she simply loves it!” Simon F., verified purchase
 
 **Primary text:** “Trust me, I bought it for my mom, and she simply loves it!” Simon F., verified purchase. The Maison Croyez home diffuser: she presses once and the whole room smells wonderful. Her first scent comes with it, and she has 30 days to change her mind.
 
@@ -190,7 +190,7 @@ File: `out/diffuser-ad-12-gift-candles.jpg`
 
 **Layout:** Headline on the photo, a real review in a round sticker. **Button:** Gift the kit
 
-**On the image:** She has enough candles. / “Going to purchase 5 additional ones for Xmas gifts.” Verified buyer
+**On the image:** She has enough candles. / Give her the Maison Croyez home diffuser. / “Going to purchase 5 additional ones for Xmas gifts.” Verified buyer
 
 **Primary text:** She has enough candles. Give her the thing that scents the whole room without one: no flame, no water, and it turns itself off. One buyer told us, “Going to purchase 5 additional ones for Xmas gifts.” Her first scent comes free with it.
 

@@ -53,3 +53,16 @@ everything. Make all the pages go to drawer instead from now on. Make it full si
   app embeds (Klaviyo, Subi, Postscript, One Click Upsell, Gorgias, Triple Whale) are identical on the copy. The Meta,
   Triple Whale and Klaviyo requests themselves could not be watched: this session's network blocks those hosts, and the
   store's bot check answered the GitHub runner's cart request with 429 (not worked around).
+
+## 2026-12-01: no offer at the top, no subscription notice (owner)
+"Delete the xtra diffuser option on the drawer. The drawer should be the exact same for everything on the site. You can
+also remove the one or more of the items.... message on the drawer since it's on the checkout as well."
+- cart-drawer.liquid at commit 31c0dbb (md5 2a6d0938…): the "one more diffuser" offer, the "Three rooms covered" band and
+  the "Add a kit" band are removed with their settings and styles; Shopify's #shopify-buyer-consent notice is hidden.
+- State of the themes: the drawer of 2026-11-30 IS live (the owner published "MaisonCroyez — Home + new cart drawer
+  (Claude)", 189770465389; the "Where it is" section above describes the day before). This change is on the unpublished
+  copy "MaisonCroyez — Drawer without offer (Claude)" (189820076141), a duplicate of the live theme made 19:07Z plus this
+  one file. The live theme cannot be written from here (the theme tool's working copy of it is an older draft of the
+  drawer, and the API refuses writes to the live theme); the owner publishes the copy.
+- test/run.js and test/live.js still expect the offer and fail on those lines; the checks for this change and the QA of
+  the two pages are in lp-factory/qa/2026-12-01/REPORT.md.

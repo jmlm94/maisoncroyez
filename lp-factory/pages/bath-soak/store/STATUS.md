@@ -2,6 +2,24 @@
 
 Store confirmed by name before every write: Maison Croyez (maisoncroyez.com).
 
+## 2026-12-01, sixth pass: smaller text above the button, the product's name above the headline
+
+Owner: "reduce the size of all text above the atc button by 8% ... above the main headline (tired but your mind) add in
+bold and smaller Maison Croyez -- Magnesium Bath Soak".
+- One CSS block at the end of the stylesheet: every font size from the headline down to the plans is the earlier one x 0.92
+  (headline 34.5 -> 31.7 px on desktop and 23 -> 21.2 px on phones, bullets 16.5 -> 15.2, step titles 24 -> 22.1, tiles,
+  scent rows, plans, tags, and the check marks in the subscribe list). NOT changed: the dark strip at the very top of the
+  page, the button itself and everything under it, the text inside the gallery pictures (it is part of the pictures).
+- New line above the headline: "Maison Croyez — Magnesium Bath Soak", bold, 14 px on phones and 15 px on desktop (.bname).
+  The headline stays the page's h1.
+- Key bs7-981053b (css and js from raw @ 4ae209c, pageUpdate 18:40Z).
+- Checked before the deploy, earlier build against new build, at 390 px and 1280 px with the subscribe option open: all 71
+  pieces of text above the button are at 0.92 of their earlier size, the three tiles stay the same height as each other
+  (163 -> 153 px), nothing is clipped, no sideways overflow. Checked on the live page at 390 px: the sizes above, the
+  product line sits above the headline, prices $19 / $39 / $69. Picture: store/shots/buybox-live-bs7.png.
+  The one browser error on the live page ("Failed to fetch") is Shopify's own script calling shop.app, which this
+  session's network cannot reach; it is not the page's code.
+
 ## 2026-12-01, fifth pass: the subscribe option's layout (owner, with a phone screenshot: "Fix it it visually looks wrong")
 
 - What was wrong: the label read "Subscribe and get" / a grey "15%" / "OFF" on three lines, and "15%  off every delivery" had

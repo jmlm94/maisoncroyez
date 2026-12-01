@@ -333,3 +333,9 @@ the four discounts) is in store/STATUS.md.
 Owner: "Fix it it visually looks wrong". "Subscribe and get 15% OFF" was broken onto three lines with the 15% in grey, and
 the "15% off every delivery" line had a gap. Three CSS rules; details in store/STATUS.md. Rule for this page from now on:
 a change to how something looks is checked with a screenshot at phone width, not by reading the text.
+
+## Round 16 (2026-12-01, artifact version 18) — smaller buy box text, product name above the headline
+
+Owner: all text above the add-to-bag button 8% smaller; "Maison Croyez — Magnesium Bath Soak" in bold, smaller, above the
+headline. The sizes are one block at the end of the stylesheet (each is the earlier size x 0.92), so a later change of
+size is made there. Details in store/STATUS.md.

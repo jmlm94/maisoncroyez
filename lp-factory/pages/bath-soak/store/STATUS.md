@@ -1,6 +1,22 @@
-# Deploy log: the bath soak page -> /pages/bath-soak (hidden from search, linked from nowhere)
+# Deploy log: the bath soak page -> /pages/bath-soak (public since 2026-12-01: in the menus, indexable, product listed)
 
 Store confirmed by name before every write: Maison Croyez (maisoncroyez.com).
+
+## 2026-12-01, seventh pass: public (owner: "put it live visible 100%")
+
+Until now the page was hidden on purpose (no-index, linked from nowhere, product UNLISTED). All three are undone:
+- Page 165018435693: the seo.hidden metafield is deleted (no "noindex" in the page any more); title tag "Magnesium Bath
+  Soak for the Hour Before Bed | Maison Croyez" and a meta description set (global.title_tag / description_tag).
+- Menus: "Bath soak" added to the header menu the live theme uses (mc-mobile-main, after Scents) and "Magnesium Bath Soak"
+  to the footer menu (footer). The old main-menu is not used by the live header and was left alone.
+- Product 15535518187629: status ACTIVE (was UNLISTED), SEO title and description set, and a line at the end of its
+  description linking to /pages/bath-soak ("Want 3 or 6 bags? Build your bag and save more."). Its plain product page
+  (/products/maison-croyez-magnesium-bath-soak) sells single bags at the Shopify price; the quantity discounts apply in
+  the cart there too.
+- Checked: no noindex on the live page; the header and footer links are on the home page; the product page answers 200
+  and renders on the live theme; the store's search finds the page. NOT YET at the time of checking: the product in the
+  store's search and both URLs in sitemap.xml (Shopify refreshes those on its own).
+- To hide it again: set seo.hidden = 1 on the page, product status UNLISTED, remove the two menu items.
 
 ## 2026-12-01, sixth pass: smaller text above the button, the product's name above the headline
 

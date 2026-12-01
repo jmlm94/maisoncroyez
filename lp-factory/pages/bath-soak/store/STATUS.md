@@ -2,6 +2,29 @@
 
 Store confirmed by name before every write: Maison Croyez (maisoncroyez.com).
 
+## 2026-12-01, third pass: "Variants should be the scents, not the amount of bags ... you just add the exact number"
+
+THIS REPLACES THE ORDER SHAPE OF THE SECOND PASS BELOW (variants by bag count, scents as a line property): that was wrong.
+- productSet on Product 15535518187629: option "Scent", three variants at $19.00, compare-at $38.00, 250 g, not tracked,
+  each with its own picture: Unwind (Sandalwood) 68324589535341, Be here (Eucalyptus) 68324589568109, Drift off (Lavender)
+  68324589600877. The three bag-count variants (68324129800301 / ...833069 / ...865837) are gone.
+- The page adds exactly the bags picked, one cart line per scent with its quantity. Nothing else.
+- The 3-bag and 6-bag prices come from two automatic discounts on the product (the page says $39 and $69, and three bags
+  at $19 are $57): "BATH SOAK — 3 bags for $39" = DiscountAutomaticNode 1550557151341 ($6.00 off each bag from 3 bags) and
+  "BATH SOAK — 6 bags for $69" = 1550557184109 ($7.50 off each bag from 6 bags). Both ACTIVE, combine with product, order
+  and shipping discounts, one-time purchases. Other quantities follow the same rule (4 bags $52, 5 bags $65, 7 bags $80.50).
+- Prices are Shopify's: the build writes the bag's price and compare-at price from the store, and the page reads them
+  again at every view (matched by variant id) and repaints the tiles. The tiles show price, n x compare-at, and the
+  percentage worked out from the two: $19 was $38 (50% off), $39 was $114 (65% off), $69 was $228 (69% off). The cart
+  drawer shows the same numbers. What the page cannot read from the store is the two discounts: if they change, OFF in
+  pdp.src.html has to change with them.
+- Deploys: js from raw @ d56e575 + pageUpdate 17:47Z (key bs3-d56e575, the scents as variants); js from raw @ 899101f +
+  pageUpdate 17:52Z (key bs4-899101f, prices from the store).
+- Checked live with real carts, each cleared after (drawer-check.js): 3 bags, one of each = three lines at $13.00, total
+  $39.00; 6 bags (3 + 2 + 1) = $34.50 + $23.00 + $11.50, total $69.00 (the two discounts do not stack); 1 bag = $19.00.
+  The cart drawer opened each time with the lines, their pictures, "You save", the Shop Pay banner and the fast-pay
+  button, and Shopify's product_added_to_cart event went out.
+
 ## 2026-12-01, second pass: "Create the product and drop the formula issues, the info is correct. Deploy"
 
 - productSet: "Maison Croyez Magnesium Bath Soak" = Product 15535518187629, handle maison-croyez-magnesium-bath-soak, status

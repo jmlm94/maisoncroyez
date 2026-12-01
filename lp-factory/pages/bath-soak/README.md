@@ -313,3 +313,10 @@ Owner: "Create the product and drop the formula issues, the info is correct. Dep
   subscription needs a plan made in Subi, so step 3 is hidden on the store (steps read "of 2") until its ids exist.
 - Still as before: the reviews are of the diffuser and say so; the pictures are generated; the compare-at prices are his
   instruction; the founder's note past its first clause was written for Patricia and she has not read it.
+
+## Round 13 (2026-12-01) — the scents are the variants; prices come from Shopify
+
+Owner: "You created the products the wrong way. Variants should be the scents, not the amount of bags. Please change it and
+as for the PDP, you just add the exact number they're asking for, that simple." Done: see store/STATUS.md (third pass).
+The tiles are painted from the bag's price and compare-at price in Shopify, so the compare-at prices on the 3-bag and
+6-bag tiles changed from $78 / $138 ("50% off") to $114 / $228 (65% / 69% off), the same numbers the cart shows.

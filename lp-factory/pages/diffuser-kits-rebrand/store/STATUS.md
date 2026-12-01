@@ -165,3 +165,19 @@ Owner: "Make all the pages go to drawer instead from now on." After its add to c
 the Euphoric Bloom best-seller switch from 2026-11-27. Deployed 22:46Z: fileUpdate js 47043376775277 from raw @ 3ea74d28
 (css unchanged), pageUpdate 163782164589, key dkr21-drawer; the live body matches page-body.html. Until the theme with the
 new drawer is published the page behaves as before (checkout).
+
+## 2026-12-01: dkr22, prices from Shopify
+Owner: "I changed prices on the diffusers, please update them and if possible, match everything to the product ID. I
+shouldn't be telling you to fix this. It should happen automatically. Index the price, compare at prices, everything to
+whatever appears on Shopify."
+- His new prices in Shopify: 1 Diffuser $89 (no compare-at), 2 Diffusers $139 (compare $178), 3 Diffusers $189 (compare $267).
+- No price is typed on the page any more. Four values (DIFF, WAS, LIST, REFILL) paint every price: the three cards (price,
+  compare-at, "each"), the refill tiles, the two refill sentences, the button, the "When am I charged?" answer.
+  build-deploy.py writes them from the store at build time (/products/<handle>.js, matched by variant id; the refill
+  price is the plan's price after the first delivery), and the page reads the store again at every view (sync()) and
+  repaints if anything differs. A price change in Shopify shows on the next page view, without a deploy.
+- Deployed 17:51Z: fileUpdate js 47043376775277 from raw @ 64389ee (css unchanged), pageUpdate 163782164589, key
+  dkr22-64389ee. Live check (price-check.js with LIVE=1): $89 / $139 was $178 / $189 was $267, $69.50 and $63.00 each,
+  button "Checkout — $139". With the store's answer swapped for other prices (FAKE=1) the page repainted to them.
+- Not covered: the printed text inside the gallery pictures ("under $2 an evening") and the cart drawer's offer, which
+  already reads the store (it now says "Add one more for $50 instead of $89").

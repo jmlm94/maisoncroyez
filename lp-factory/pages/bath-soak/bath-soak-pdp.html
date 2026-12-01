@@ -394,6 +394,10 @@ h1.hd{font-size:34.5px}
 .stick-go{flex:1;width:100%;min-height:56px;padding:0 16px;border-radius:999px;box-shadow:0 8px 24px rgba(75,85,214,.32),0 2px 6px rgba(22,18,16,.12);font:700 17px var(--f);letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px}
 .stick-go .ic{font-size:19px;flex:none}
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+/* the percentage inside the subscribe option is plain inline text (the plan's own span rules would make it a grey block) */
+.plan [data-pct]{display:inline;color:inherit;font:inherit;letter-spacing:inherit}
+.plan .incl span span{display:block}
+.plan .incl span [data-pct]{display:inline}
 /* the founder's note (the kits page's block) */
 .fnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:var(--gh)}
 .fnd .pic{aspect-ratio:1/1;border-radius:6px}

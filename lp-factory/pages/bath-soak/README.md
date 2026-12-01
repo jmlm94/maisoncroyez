@@ -320,3 +320,10 @@ Owner: "You created the products the wrong way. Variants should be the scents, n
 as for the PDP, you just add the exact number they're asking for, that simple." Done: see store/STATUS.md (third pass).
 The tiles are painted from the bag's price and compare-at price in Shopify, so the compare-at prices on the 3-bag and
 6-bag tiles changed from $78 / $138 ("50% off") to $114 / $228 (65% / 69% off), the same numbers the cart shows.
+
+## Round 14 (2026-12-01, artifact version 16) — the subscription is on, every 30 days
+
+Owner: "leave it at 30 days ... leave it like the image shows but delete the deliver every option". Step 3 keeps One-time
+purchase (preselected) and "Subscribe and get 15% OFF"; the three frequency buttons are removed; the plan is every 30
+days. Prices on the plan are exactly 15% off the one-time price ($16.15 / $33.15 / $58.65). The store side (his Subi plan,
+the four discounts) is in store/STATUS.md.

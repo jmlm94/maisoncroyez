@@ -2,6 +2,32 @@
 
 Store confirmed by name before every write: Maison Croyez (maisoncroyez.com).
 
+## 2026-12-01, fourth pass: the subscription (his Subi plan "Plan 8": every 30 days, 15% off, on this product)
+
+Owner, on the subscribe option at $58.65 / "$9.78 a bag instead of $11.50": "it's better if we just leave it at 30 days.
+Like leave it like the image shows but delete the deliver every option".
+- Plan: SellingPlanGroup "Plan 8", selling plan 8146026605 "Every 30 days", $16.15 a bag ($19.00 less 15%) on every
+  delivery. ids.json "plans": {"30": 8146026605}.
+- Page: step 3 is back (One-time purchase, preselected / Subscribe and get 15% OFF, "Delivered every 30 days."), the three
+  "Deliver every" buttons are gone, the FAQ says every 30 days. The 15% is read from the store with the prices (SUBF).
+  Subscription lines go to the cart with the selling plan. Key bs5-11476a7 (js from raw @ 11476a7, pageUpdate 18:06Z).
+- THE QUANTITY PRICES ON THE PLAN. The plan alone would charge 3 x $16.15 = $48.45 and 6 x $16.15 = $96.90 (seen on a real
+  cart before the change), more than one-time buyers pay. Target, from his image: exactly 15% off the one-time price,
+  $16.15 / $33.15 / $58.65. Four automatic discounts on the product now, all ACTIVE, all combine with product, order and
+  shipping discounts:
+    one-time only:      "BATH SOAK — 3 bags for $39" 1550557151341, $6.00 off each bag from 3 bags
+                        "BATH SOAK — 6 bags for $69" 1550557184109, $7.50 off each bag from 6 bags
+    subscription only,  "BATH SOAK — 3 bags on subscription for $33.15" 1550562099309, $5.10 off each bag from 3 bags
+    every payment:      "BATH SOAK — 6 bags on subscription for $58.65" 1550562132077, $38.25 off the bags together from 6
+  TRIED AND UNDONE the same hour: the two one-time discounts as percentages that also covered subscriptions (31.58% /
+  39.47%). Shopify keeps four decimals and rounds per bag, so 6 bags came to $69.06 (its own draft-order calculation).
+  It was live for about 15 minutes; no order was placed in that time as far as this session can tell (not checked).
+- Checked: Shopify's draft-order calculation gives $19.00 / $39.00 / $69.00 for one-time carts after the change. The page
+  offline shows $16.15, $33.15 ("$11.05 a bag instead of $13.00.") and $58.65 ("$9.78 a bag instead of $11.50."), no
+  frequency buttons, no errors. The subscription totals in a real cart: see the end of this file.
+- NOT CHECKED, his to test with one real order: that Subi keeps the quantity discount on the second delivery. The
+  discounts are set to apply to every payment; whether the renewal Subi bills carries them is Subi's side.
+
 ## 2026-12-01, third pass: "Variants should be the scents, not the amount of bags ... you just add the exact number"
 
 THIS REPLACES THE ORDER SHAPE OF THE SECOND PASS BELOW (variants by bag count, scents as a line property): that was wrong.
@@ -66,3 +92,9 @@ page (Page 165018435693).
   GenericFile 47241000779885, mc-bs-app.js = GenericFile 47241000812653. Fonts are the kits page's files (mc-dkr-f-*).
 - pageCreate: Page 165018435693, handle bath-soak, title "Magnesium Bath Soak", published, seo.hidden = 1 (the page carries
   noindex). At that point there was no product, so the button only said "Not on sale yet" and a strip named the stand-ins.
+
+## Subscription totals in a real cart (fourth pass): NOT confirmed by this session
+After the four discounts were in place, every cart request from this session and from the GitHub runner
+(cart-drawer-check run 2, lp-factory/theme/cart-drawer/checks/soak-sub.txt) was answered 429 by the store's bot check, which
+was not worked around. Expected by the settings: 1 bag $16.15, 3 bags $33.15, 6 bags $58.65 on the plan. The owner's check
+on his phone: pick 3 bags, Subscribe, and read the cart drawer.

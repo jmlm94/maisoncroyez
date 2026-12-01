@@ -301,3 +301,15 @@ Owner: "Add founder's note, add shipping and returns same as diffusers and deplo
   for me?" say prepaid label and refund right away ("even if you've tried them. No forms, no arguing."); new question
   "How long does delivery take?". The lifetime warranty was not copied (it is the diffuser's).
 - Deployed as a hidden test page: see store/STATUS.md.
+
+## Round 12 (2026-12-01, artifact version 14) — the product, and the page sells
+
+Owner: "Create the product and drop the formula issues, the info is correct. Deploy"
+
+- HE CONFIRMED THE INFO: the formula (250 g of magnesium chloride flakes, essential oil, a little jojoba oil), one bag = one
+  bath, the lines against Epsom salt and the prices are no longer treated as stand-ins. The "stand-ins" strip is off the
+  store page and the preview note now reads "Preview of the store page | the reviews are real, about our diffuser".
+- Product created and the page's button wired to it: see store/STATUS.md. One-time purchase only for now: the 15%
+  subscription needs a plan made in Subi, so step 3 is hidden on the store (steps read "of 2") until its ids exist.
+- Still as before: the reviews are of the diffuser and say so; the pictures are generated; the compare-at prices are his
+  instruction; the founder's note past its first clause was written for Patricia and she has not read it.

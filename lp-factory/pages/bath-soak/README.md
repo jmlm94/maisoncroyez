@@ -285,3 +285,19 @@ Left out because they are about the diffuser or unconfirmed: the 4.7 rating, "Lo
 
 Checked on phone 390 px and desktop 1440 px: every item above, the pill scrolls to step 1, three picks enable the button at
 $39.00, subscribe shows its frequency buttons, no script errors, no sideways scroll, no broken pictures.
+
+## Round 11 (2026-12-01, artifact version 13) — founder's note, shipping and returns, and the hidden test page
+
+Owner: "Add founder's note, add shipping and returns same as diffusers and deploy!"
+
+- Founder's note: the first section under the buy box, the kits page's block and Patricia's photo (img/patricia.webp, from
+  the kits page). THE WORDS: the first clause ("I loved coming home to a house that smelled beautiful") is hers, from the
+  kits page; the rest was written for her here and she has not read it: "…so I built Maison Croyez around that feeling. The
+  bath soak is the same idea for the end of the day: fifteen warm minutes, the door closed, and a scent chosen for the
+  night. I made it for the evenings you're tired and your head is still going. I hope it becomes your hour." No personal
+  history and no test claim was invented. TOLD TO HIM.
+- Shipping and returns in the kits page's words: trust row "Free shipping from Miami / Arrives in about 5 business days /
+  No subscription needed"; the card under the button, the "Shipping + returns" fold-out, the promise and "What if it is not
+  for me?" say prepaid label and refund right away ("even if you've tried them. No forms, no arguing."); new question
+  "How long does delivery take?". The lifetime warranty was not copied (it is the diffuser's).
+- Deployed as a hidden test page: see store/STATUS.md.

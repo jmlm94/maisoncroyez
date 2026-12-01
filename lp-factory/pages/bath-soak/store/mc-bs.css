@@ -493,6 +493,7 @@ color-scheme:light;
 }
 #mcr .stick{z-index:60}
 #mcr #step1{scroll-margin-top:96px}
-#mcr .bar,#mcr .note{width:100%}
+#mcr .bar{width:100%}
+#mcr #cta[aria-busy="true"]{opacity:.7;pointer-events:none}
 #mcr .cta,#mcr .btn2,#mcr .stick-go{width:auto}#mcr .cta,#mcr .stick-go{width:100%}
 #mcr .gseal b,#mcr .seal b,#mcr .cardb b,#mcr .row b,#mcr .plan b,#mcr .feel b,#mcr .how b,#mcr .fnd .sig b{font-weight:700}

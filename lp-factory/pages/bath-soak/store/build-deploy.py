@@ -5,12 +5,15 @@ lp-factory/pages/diffuser-kits-rebrand/store/build-deploy.py). Reads ../bath-soa
   mc-bs-app.js      puts the page into #mcr and runs the page script
   page-body.html    what goes into the Shopify page body: theme overrides, the stylesheet, #mcr, the script
   files.json        the pictures and the names they carry in the store's Files
-The theme's own header and footer stay; the preview's are dropped. NOTHING SELLS: there is no bath soak product on the
-store, so the main button only says so. usage: python3 build-deploy.py <key>      (key = cache-bust tag, e.g. bs1-<commit>)"""
+  ids.json          (read) the product and its three variants (1 / 3 / 6 bags); "plans" stays null until a subscription plan exists
+The theme's own header and footer stay; the preview's are dropped. The main button adds the picked size to the cart (the
+scents ride on the line as a property) and opens the cart drawer, or goes to checkout on a theme without it.
+usage: python3 build-deploy.py <key>      (key = cache-bust tag, e.g. bs2-<commit>)"""
 import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 KEY = sys.argv[1] if len(sys.argv) > 1 else 'dev'
 B = 'https://maisoncroyez.com/cdn/shop/files/'
+IDS = json.load(open(os.path.join(D, 'ids.json'), encoding='utf-8'))
 html = open(os.path.join(D, '..', 'bath-soak-pdp.html'), encoding='utf-8').read()
 m = re.search(r'<style>\n(.*?)</style>\n(.*)<script>\n(.*?)</script>\s*$', html, re.S); assert m, 'page structure changed'
 css, body, js = m.group(1), m.group(2), m.group(3)
@@ -22,9 +25,7 @@ def cut(pattern, n=1):
 cut(r'<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">.*?</svg>\s*')   # logo symbol: only the preview header used it
 cut(r'<div class="w"><header class="hdr">.*?</header></div>\s*')
 cut(r'<footer>.*?</footer>\s*')
-# the strip at the very top stays while the page holds stand-ins, with the store's wording
-a = re.search(r'<div class="note">.*?</div>', body, re.S).group(0)
-body = body.replace(a, '<div class="note">Test page | not on sale yet. Prices, formula and test results are stand-ins.</div>')
+cut(r'<div class="note">.*?</div>\s*')   # owner 2026-12-01: "drop the formula issues, the info is correct": no strip on the store
 pics = sorted(set(re.findall(r'src="((?:img|gallery/out)/[^"]+)"', body)))
 name = lambda p: 'mc-bs-' + os.path.basename(p).replace('soak-gallery-', 'g-')
 def sized(p):
@@ -79,15 +80,47 @@ FONTS = ''.join('@font-face{font-family:"%s";font-style:normal;font-weight:%s;fo
     ('Roboto Mono', '400 500', B, 'mono-500'), ('Roboto Mono', '600 700', B, 'mono-600')])
 LAZY = '#mcr main>section{content-visibility:auto;contain-intrinsic-size:auto 900px}\n'
 # rules the reset must not flatten (radius on pictures inside rounded boxes comes from the boxes' overflow) and store-only fixes
-TAIL = ('\n#mcr .stick{z-index:60}\n#mcr #step1{scroll-margin-top:96px}\n#mcr .bar,#mcr .note{width:100%}\n'
+TAIL = ('\n#mcr .stick{z-index:60}\n#mcr #step1{scroll-margin-top:96px}\n#mcr .bar{width:100%}\n#mcr #cta[aria-busy="true"]{opacity:.7;pointer-events:none}\n'
         '#mcr .cta,#mcr .btn2,#mcr .stick-go{width:auto}#mcr .cta,#mcr .stick-go{width:100%}\n'
         '#mcr .gseal b,#mcr .seal b,#mcr .cardb b,#mcr .row b,#mcr .plan b,#mcr .feel b,#mcr .how b,#mcr .fnd .sig b{font-weight:700}\n')
 css = FONTS + RESET + LAZY + '\n'.join(out) + TAIL
 open(os.path.join(D, 'mc-bs.css'), 'w', encoding='utf-8').write(css)
 
-# ---- the script: the page's own; the button says the soak is not on sale ----
-a = "Preview only. Nothing was added."; assert js.count(a) >= 1
-js = js.replace(a, 'Not on sale yet. Nothing was added.'); body = body.replace(a, 'Not on sale yet. Nothing was added.')
+# ---- the script: the page's own, with the real cart ----
+a = "  $('#cta').addEventListener('click',function(){say('Preview only. Nothing was added.')});\n"; assert js.count(a) == 1
+js = js.replace(a, "  $('#cta').addEventListener('click',function(){checkout()});\n")
+a = "  render();\n})();"; assert js.count(a) == 1
+CART = r"""
+  /* ---- the store: ONE line, the variant for the picked size (1 / 3 / 6 bags, its price is the bundle price), with the
+     picked scents as a line property, the way the supply page sends its scents. Lines this page owns are taken out first,
+     so the cart holds exactly what the page shows. No subscription plan yet (CFG.plans = null): step 3 is hidden and the
+     order is one-time. Then the theme's cart drawer opens; on a theme without it the page goes to checkout. ---- */
+  var CFG=__CFG__;
+  var onStore=/(^|\.)maisoncroyez\.com$/.test(location.hostname),busy=false;
+  function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
+  function setBusy(v){busy=v;var e=$('#cta');if(e)e.setAttribute('aria-busy',String(v))}
+  function checkout(){
+    if(busy||sum()<st.bags)return;
+    var label=ORDER.filter(function(k){return st.picks[k]>0}).map(function(k){return NAME[k]+' ×'+st.picks[k]}).join(' + ');
+    var line={id:CFG.bags[st.bags],quantity:1,properties:{'Scents':label}};
+    var plan=(CFG.plans&&st.plan==='sub')?CFG.plans[st.freq]:null;if(plan)line.selling_plan=plan;
+    if(!onStore){say('Preview only. Nothing was added.');return}
+    setBusy(true);
+    var mine=[CFG.bags[1],CFG.bags[3],CFG.bags[6]];
+    fetch('/cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(c){
+      var u={},n=0;(c.items||[]).forEach(function(l){if(mine.indexOf(l.variant_id)>-1){u[l.key]=0;n++}});
+      return n?post('/cart/update.js',{updates:u}):0;
+    }).then(function(){return post('/cart/add.js',{items:[line]})}).then(function(){
+      setTimeout(function(){if(window.MCCart&&window.MCCart.open()){setBusy(false);return}location.href='/checkout'},800);
+    }).catch(function(){setBusy(false);say('Something went wrong adding to your cart. Please try again.')});
+  }
+  if(!CFG.plans){st.plan='once';var s3=$('#step3');if(s3)s3.hidden=true;
+    $$('.step-h .lab').forEach(function(l){l.textContent=l.textContent.replace('of 3','of 2')});
+    $$('.faq summary').forEach(function(q){if(/subscription/i.test(q.textContent))q.parentNode.hidden=true})}
+  window.addEventListener('pageshow',function(e){if(e.persisted)setBusy(false)});
+  render();
+})();"""
+js = js.replace(a, CART.replace('__CFG__', json.dumps({'bags': IDS['bags'], 'plans': IDS.get('plans')}, separators=(',', ':'))))
 S = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('</script>', '<\\/script>') + '"'
 app = ('/* built by store/build-deploy.py; do not edit by hand */\n(function(){\nvar root=document.getElementById("mcr");if(!root||root.getAttribute("data-up"))return;root.setAttribute("data-up","1");\n'
        'var pre=document.getElementById("mcr-hero"),t=document.createElement("div");t.innerHTML=' + S(body.strip()) + ';\n'
@@ -97,7 +130,6 @@ open(os.path.join(D, 'mc-bs-app.js'), 'w', encoding='utf-8').write(app)
 
 # ---- the page body ----
 HOLD = open(os.path.join(D, '..', '..', 'diffuser-kits-rebrand', 'store', 'third-party-hold.html'), encoding='utf-8').read()
-note = re.search(r'<div class="note">.*?</div>', body, re.S).group(0)
 bar = re.search(r'<div class="bar">.*?</div>', body, re.S).group(0)
 hero = re.search(r'<img [^>]*mc-bs-g-00-main\.jpg[^>]*>', body).group(0).replace('<img ', '<img id="mcr-hero" ', 1)
 page = ('<style>.shopify-section--main-page .page > h1.h1.text-center{display:none}.shopify-section--main-page,.shopify-section--main-page .container,.shopify-section--main-page .page-spacer,.shopify-section--main-page .page,.shopify-section--main-page .prose{margin-top:0 !important;padding-top:0 !important;border-top:0 !important;margin-bottom:0 !important;padding-bottom:0 !important}'
@@ -106,7 +138,7 @@ page = ('<style>.shopify-section--main-page .page > h1.h1.text-center{display:no
         '<link rel="stylesheet" href="@B@mc-bs.css?v=@K@">\n'
         '<link rel="preload" as="font" type="font/woff2" crossorigin href="@B@mc-dkr-f-dm-700.woff2">\n'
         + HOLD +
-        '<div id="mcr" style="min-height:100vh">' + note + bar + '<main><div class="w"><div class="bb" id="buybox"><div class="gal"><div class="track" id="track"><div class="slide">' + hero + '</div></div></div><div></div></div></div></main></div>\n'
+        '<div id="mcr" style="min-height:100vh">' + bar + '<main><div class="w"><div class="bb" id="buybox"><div class="gal"><div class="track" id="track"><div class="slide">' + hero + '</div></div></div><div></div></div></div></main></div>\n'
         '<script src="@B@mc-bs-app.js?v=@K@"></script>\n').replace('@G@', G0).replace('@B@', B).replace('@K@', KEY)
 open(os.path.join(D, 'page-body.html'), 'w', encoding='utf-8').write(page)
 for f in ('mc-bs.css', 'mc-bs-app.js', 'page-body.html'): print(f, os.path.getsize(os.path.join(D, f)), 'B')

@@ -394,6 +394,14 @@ h1.hd{font-size:34.5px}
 .stick-go{flex:1;width:100%;min-height:56px;padding:0 16px;border-radius:999px;box-shadow:0 8px 24px rgba(75,85,214,.32),0 2px 6px rgba(22,18,16,.12);font:700 17px var(--f);letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px}
 .stick-go .ic{font-size:19px;flex:none}
 body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+/* the founder's note (the kits page's block) */
+.fnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:var(--gh)}
+.fnd .pic{aspect-ratio:1/1;border-radius:6px}
+.fnd blockquote{margin:0;font-weight:600;font-size:clamp(19px,2.2vw,26.6px);line-height:1.32;letter-spacing:-.02em;text-wrap:pretty}
+.fnd .sig{margin-top:18px;font-size:15px;color:var(--drift)}
+.fnd .sig b{display:block;font-size:18px;color:var(--night);letter-spacing:-.01em}
+.fnd .sig span{display:block}
+@media (max-width:760px){.fnd{grid-template-columns:minmax(0,1fr)}}
 /* preview footer: a copy of the store's footer */
 footer{background:#282828;color:#fff;padding-block:clamp(44px,5vw,64px) 40px;font-size:15px}
 .ft-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.55fr) minmax(0,.9fr) minmax(0,1fr);gap:32px clamp(24px,5vw,72px);align-items:start}
@@ -481,16 +489,27 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
     </div>
 
     <button class="cta" type="button" id="cta"><span class="cta-l"><span><span id="cta-txt">Add to bag | </span><span id="cta-amt">$39.00</span></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></span><span class="cta-g">30-day money-back guarantee</span></button>
-    <div class="gcard"><div class="gseal" aria-hidden="true"><b>30</b><span>days</span></div><div><span class="t">Love your evenings in 30 days, or every dollar back.</span><p>Not for you? Tell us and we refund everything. Don’t love a scent? We swap it.</p></div></div>
-    <div class="trust"><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/> <path d="M15 18H9"/> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/> <circle cx="17" cy="18" r="2"/> <circle cx="7" cy="18" r="2"/></svg>Free shipping</div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No subscription needed</div></div>
+    <div class="gcard"><div class="gseal" aria-hidden="true"><b>30</b><span>days</span></div><div><span class="t">Love your evenings in 30 days, or every dollar back.</span><p>Send it back with our prepaid label and we refund everything. Don’t love a scent? We swap it, free.</p></div></div>
+    <div class="trust"><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/> <path d="M15 18H9"/> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/> <circle cx="17" cy="18" r="2"/> <circle cx="7" cy="18" r="2"/></svg>Free shipping from Miami</div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/> <path d="M16 2v4"/> <rect width="18" height="18" x="3" y="4" rx="2"/> <path d="M3 10h18"/> <path d="m9 16 2 2 4-4"/></svg>Arrives in about 5 business days</div><div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No subscription needed</div></div>
     <div class="faq acc">
       <details><summary>What’s inside (the honest label)<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>250 g of magnesium chloride flakes, essential oil for the scent and a little jojoba oil. Nothing else. Unwind is sandalwood, Be here is eucalyptus and Drift off is lavender. It is a bath soak, not a supplement.</p></details>
       <details><summary>How to use it<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>Run the water comfortably warm, about 104 to 108°F. Pour in the whole bag and swirl once. Soak for 15 minutes, 1 to 2 hours before you want to be asleep. For a foot soak, use half a bag in a basin of warm water.</p></details>
-      <details><summary>Shipping + returns<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>Free shipping on every order. Not for you? Tell us within 30 days and we refund everything. Don’t love a scent? We swap it.</p></details>
+      <details><summary>Shipping + returns<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>Free shipping from Miami. Your order arrives in about 5 business days. Returns are stress-free: within 30 days, tell us and we send a prepaid label and refund you right away. Don’t love one scent? We swap it free.</p></details>
       <details><summary>Good to know before you order<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>For the bath or a foot basin only. It is not a supplement and not a medical treatment. If you are pregnant, have sensitive skin or a health condition, check with your doctor first. Keep it away from children.</p></details>
     </div>
   </div>
 </div></div>
+
+<section class="s"><div class="w">
+  <h2 class="hd sec-h">A note from our founder.</h2>
+  <div class="fnd">
+  <div class="pic"><img src="img/patricia.webp" alt="Patricia, founder of Maison Croyez, at home with her dog" loading="lazy"></div>
+  <div>
+    <blockquote>“I loved coming home to a house that smelled beautiful, so I built Maison Croyez around that feeling. The bath soak is the same idea for the end of the day: fifteen warm minutes, the door closed, and a scent chosen for the night. I made it for the evenings you’re tired and your head is still going. I hope it becomes your hour.”</blockquote>
+    <p class="sig"><b>Patricia T.</b><span>Founder &amp; Creative Director, Maison Croyez</span></p>
+  </div>
+  </div>
+</div></section>
 
 <section class="s sand"><div class="w">
   <h2 class="hd sec-h">From wired to ready for bed in fifteen warm minutes.</h2>
@@ -546,7 +565,7 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
   <div class="seal"><b>30</b><span>Day<br>money-back</span></div>
   <div>
     <h2 class="hd sec-h">Love your evenings in 30 days, or every dollar back.</h2>
-    <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Take the baths. See how your evenings feel.</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Not for you? Tell us within 30 days and we refund everything.</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Don’t love a scent? We swap it, free.</li></ul>
+    <ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Take the baths. See how your evenings feel.</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Not for you? Tell us within 30 days. We send a prepaid label and refund everything, even if you’ve tried them. No forms, no arguing.</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Don’t love one scent? We swap it free.</li></ul>
     <button class="btn2" type="button" data-top>Start tonight <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></button>
   </div>
 </div></div></section>
@@ -574,7 +593,8 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
     <details><summary>Is it OK for sensitive skin, or if I’m pregnant?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>It is made with magnesium chloride flakes, essential oil and a little jojoba oil. If you have sensitive skin, are pregnant or have a health condition, check with your doctor first.</p></details>
     <details><summary>How many baths are in a bag?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>One. A bag holds 250 g: one full bath, or two foot soaks.</p></details>
     <details><summary>How does the subscription work?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>You get 15% off every delivery, every 30, 45 or 60 days. We email you before every charge. Skip, swap scents or cancel any time. You can also just buy once.</p></details>
-    <details><summary>What if it is not for me?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>Tell us within 30 days and we refund everything.</p></details>
+    <details><summary>What if it is not for me?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>Take the baths for 30 days. If your evenings don’t feel different, tell us. We send a prepaid label and refund you right away, even if you’ve tried them.</p></details>
+    <details><summary>How long does delivery take?<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="M12 5v14"/></svg></summary><p>About 5 business days. Every order ships free from Miami.</p></details>
   </div>
   <button class="btn2 end" type="button" data-top>Choose your bags <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/></svg></button>
 </div></section>

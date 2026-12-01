@@ -2,6 +2,8 @@
   Maison Croyez cart drawer in the new brand (2026-11-30). It replaces the Impact drawer's markup. Kept on purpose: the
   <cart-drawer id="cart-drawer"> element and the two parts the theme script re-renders after every cart change
   (.cart-drawer__inner and [slot="footer"]), so every add to cart on the theme still opens and refreshes it.
+  2026-12-01: no promotion of another product at the top (the "one more diffuser" offer and the "add a kit" band are gone);
+  the drawer is the same for every cart.
   Every price, discount and refill plan is read from the cart; nothing is typed in. Copy, products and pictures are
   settings. The small script at the end handles the drawer's own buttons and lets a page open it: window.MCCart.open().
 {%- endcomment -%}
@@ -172,32 +174,6 @@
                 </button>
               {%- endfor -%}
             </div>
-          </div>
-        {%- comment -%} Else one offer: one more diffuser. Shown when the kit is in the cart once and a bigger kit exists. {%- endcomment -%}
-        {%- elsif has_kit and kit_line.quantity == 1 -%}
-          {%- assign single_price = kit.variants.first.price | money_without_trailing_zeros -%}
-          {%- if diffusers < kit.variants.size -%}
-            {%- assign next_variant = kit.variants[diffusers] -%}
-            {%- assign add_price = next_variant.price | minus: kit_line.variant.price | money_without_trailing_zeros -%}
-            <div class="mcc-offer">
-              {%- if s.kit_image != blank -%}{{ s.kit_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 }}{%- endif -%}
-              <div>
-                <p class="mcc-offer-t">{% if diffusers == 1 %}{{ s.offer_title_first | escape }}{% else %}{{ s.offer_title_more | escape }}{% endif %}</p>
-                <p class="mcc-offer-p">{{ s.offer_text | escape | replace: '[add]', add_price | replace: '[single]', single_price }}</p>
-              </div>
-              <button type="button" class="mcc-btn" data-mcc="swap" data-up data-key="{{ kit_line.key }}" data-to="{{ next_variant.id }}">
-                {%- render 'mc-cart-icon', icon: 'plus' -%}<span>{{ s.offer_button | escape }}</span><i>/</i><span>{{ add_price }}</span>{%- render 'mc-cart-icon', icon: 'arrow-right' -%}
-              </button>
-            </div>
-          {%- elsif s.offer_full != blank -%}
-            {%- assign kit_saved = kit_line.variant.compare_at_price | minus: kit_line.variant.price | money_without_trailing_zeros -%}
-            <div class="mcc-band"><span>{{ s.offer_full | escape | replace: '[saved]', kit_saved | replace: '[n]', diffusers }}</span></div>
-          {%- endif -%}
-        {%- elsif has_kit == false and has_scent_lines and kit != blank and kit.available -%}
-          {%- assign kit_price = kit.price | money_without_trailing_zeros -%}
-          <div class="mcc-band">
-            <span>{{ s.band_text | escape }}</span>
-            <button type="button" class="mcc-add" data-mcc="add" data-id="{{ kit.variants.first.id }}">{% render 'mc-cart-icon', icon: 'plus' %}{{ s.band_button | escape }}, {{ kit_price }}</button>
           </div>
         {%- endif -%}
 
@@ -383,14 +359,9 @@
   #cart-drawer .mcc-h{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
   #cart-drawer .mcc-h .mcc-ic{font-size:20px;color:var(--mc-ink)}
   /* one more diffuser */
-  #cart-drawer .mcc-offer{background:var(--mc-wash);border-radius:16px;padding:14px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
-  #cart-drawer .mcc-offer img{width:64px;height:64px;border-radius:12px;object-fit:cover}
-  #cart-drawer .mcc-offer-t{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-  #cart-drawer .mcc-offer-p{font-size:14.5px;line-height:1.4;margin-top:3px}
   #cart-drawer .mcc-btn{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;background:var(--mc-night);color:var(--mc-cream);font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
   #cart-drawer .mcc-btn .mcc-ic{font-size:16px}
   #cart-drawer .mcc-btn i{font-style:normal;opacity:.5;font-weight:400}
-  #cart-drawer .mcc-band{background:var(--mc-wash);border-radius:16px;padding:14px;display:grid;gap:10px;justify-items:start;font-size:15px;line-height:1.4}
   /* lines */
   #cart-drawer .mcc-line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--mc-sand)}
   #cart-drawer .mcc-line:first-child{padding-top:0}
@@ -453,6 +424,9 @@
   #cart-drawer .mcc-fast{min-height:44px}
   #cart-drawer .mcc-terms{background-color:var(--mc-paper);font-size:12px;color:var(--mc-drift);text-align:center}
   #cart-drawer .mcc-terms:empty{display:none}
+  /* owner 2026-12-01: the notice Shopify adds under the fast-pay buttons for a cart with a subscription ("One or more of the
+     items in your cart is a deferred, subscription, or recurring purchase...") is not shown here; the checkout shows it */
+  #cart-drawer #shopify-buyer-consent{display:none !important}
   /* empty cart */
   #cart-drawer .mcc-empty{display:grid;gap:16px;padding:22px 20px 24px;align-content:start;text-align:left;justify-items:stretch;max-width:none;margin:0}
   #cart-drawer .mcc-empty-t{font-size:22px;font-weight:700;letter-spacing:-.03em}
@@ -530,14 +504,6 @@
     { "type": "text", "id": "title", "label": "Title", "default": "Your cart" },
     { "type": "text", "id": "count_one", "label": "Count, one", "default": "item" },
     { "type": "text", "id": "count_many", "label": "Count, several", "default": "items" },
-    { "type": "header", "content": "One more diffuser", "info": "[add] is the price of the extra diffuser, [single] the price of one, [saved] the saving on the kit, [n] the number of diffusers." },
-    { "type": "text", "id": "offer_title_first", "label": "Title with one diffuser", "default": "Living room or bedroom?" },
-    { "type": "text", "id": "offer_title_more", "label": "Title with two", "default": "One more room?" },
-    { "type": "textarea", "id": "offer_text", "label": "Text", "default": "One diffuser covers up to 600 sq ft. Add one more for [add] instead of [single]. It comes with its own free scent." },
-    { "type": "text", "id": "offer_button", "label": "Button", "default": "Add Diffuser" },
-    { "type": "textarea", "id": "offer_full", "label": "Text with the largest kit", "default": "Three rooms covered. You save [saved] on the diffusers and get [n] free scents." },
-    { "type": "textarea", "id": "band_text", "label": "Scents without a kit: text", "default": "Add a diffuser kit and one of these scents is free. Shipping is already free on this order." },
-    { "type": "text", "id": "band_button", "label": "Scents without a kit: button", "default": "Add a kit" },
     { "type": "header", "content": "Lines", "info": "[n] is the number of diffusers." },
     { "type": "text", "id": "kit_note_one", "label": "Kit note, one diffuser", "default": "Includes 1 Free Scent on your order." },
     { "type": "text", "id": "kit_note_many", "label": "Kit note, several", "default": "Includes [n] Free Scents on your order." },

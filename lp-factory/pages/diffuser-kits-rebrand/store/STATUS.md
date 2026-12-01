@@ -181,3 +181,23 @@ whatever appears on Shopify."
   button "Checkout — $139". With the store's answer swapped for other prices (FAKE=1) the page repainted to them.
 - Not covered: the printed text inside the gallery pictures ("under $2 an evening") and the cart drawer's offer, which
   already reads the store (it now says "Add one more for $50 instead of $89").
+
+## 2026-12-01: text above the button 8% smaller, the product's name above the headline (store build dkr23-3fe8dce)
+
+Owner, after the same two changes on the bath soak page: "Could you do the same with: /pages/diffuser-kits-2".
+- The text above the button (rating, headline, "Loved in 2,500+ homes", the three bullets, steps 1 to 3) sits in
+  <div class="pre"> (display:contents, so the layout is the one it was). shrink-above-cta.py reads every rule of the
+  stylesheet that sets a font size and repeats it for elements inside .pre at 0.92 of the size, in the same order and the
+  same media queries (the block between the PRE markers at the end of the stylesheet, 251 rules). Icons sized by their
+  text (stars, check marks, the plus and minus) follow. Run the script again after changing a font size above the button.
+- NOT changed: the dark strip at the very top, the button and everything under it, the text inside the gallery pictures
+  (part of the pictures), every other section of the page.
+- New line between the rating and the headline: "Maison Croyez — Diffuser Kit", bold, 14 px on phones, 15 px on desktop.
+- css and js from raw @ 397490f, pageUpdate 18:50Z; the page body differs from dkr22 by the key only.
+- Checked before the deploy (earlier build against new build at 390, 760 and 1280 px): all 125 pieces of text above the
+  button at 0.92, every icon above it at 0.92, text below the button and in the rest of the page unchanged, tiles the
+  same height as each other, nothing clipped, no sideways overflow.
+- Checked on the live page at 390 px, measured before and after the deploy: all 125 pieces of text above the button at
+  0.92 of the earlier size (headline 23 -> 21.16 px), the rest of the page unchanged, prices $89 / $139 $178 / $189 $267,
+  no sideways overflow. With smaller text some lines no longer wrap, so the blocks are shorter: the three tiles 210 ->
+  179 px, the scent tiles 263 -> 249 px, the frequency tiles 137 -> 113 px. Picture: store/shots/buybox-live-dkr23.png.

@@ -5,9 +5,9 @@ lp-factory/pages/diffuser-kits-rebrand/store/build-deploy.py). Reads ../bath-soa
   mc-bs-app.js      puts the page into #mcr and runs the page script
   page-body.html    what goes into the Shopify page body: theme overrides, the stylesheet, #mcr, the script
   files.json        the pictures and the names they carry in the store's Files
-  ids.json          (read) the product and its three variants (1 / 3 / 6 bags); "plans" stays null until a subscription plan exists
-The theme's own header and footer stay; the preview's are dropped. The main button adds the picked size to the cart (the
-scents ride on the line as a property) and opens the cart drawer, or goes to checkout on a theme without it.
+  ids.json          (read) the product and its three variants, one per scent; "plans" stays null until a subscription plan exists
+The theme's own header and footer stay; the preview's are dropped. The main button adds exactly the bags picked, one cart
+line per scent, and opens the cart drawer, or goes to checkout on a theme without it.
 usage: python3 build-deploy.py <key>      (key = cache-bust tag, e.g. bs2-<commit>)"""
 import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
@@ -91,26 +91,26 @@ a = "  $('#cta').addEventListener('click',function(){say('Preview only. Nothing 
 js = js.replace(a, "  $('#cta').addEventListener('click',function(){checkout()});\n")
 a = "  render();\n})();"; assert js.count(a) == 1
 CART = r"""
-  /* ---- the store: ONE line, the variant for the picked size (1 / 3 / 6 bags, its price is the bundle price), with the
-     picked scents as a line property, the way the supply page sends its scents. Lines this page owns are taken out first,
-     so the cart holds exactly what the page shows. No subscription plan yet (CFG.plans = null): step 3 is hidden and the
-     order is one-time. Then the theme's cart drawer opens; on a theme without it the page goes to checkout. ---- */
+  /* ---- the store (owner 2026-12-01): the variants are the three scents at $19 a bag, and the page adds exactly the bags
+     picked, one line per scent. The 3-bag and 6-bag prices come from two automatic discounts on the product ($6 off each
+     from 3 bags, $7.50 off each from 6). Lines this page owns are taken out first, so the cart holds exactly what the page
+     shows. No subscription plan yet (CFG.plans = null): step 3 is hidden and the order is one-time. Then the theme's cart
+     drawer opens; on a theme without it the page goes to checkout. ---- */
   var CFG=__CFG__;
   var onStore=/(^|\.)maisoncroyez\.com$/.test(location.hostname),busy=false;
   function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
   function setBusy(v){busy=v;var e=$('#cta');if(e)e.setAttribute('aria-busy',String(v))}
   function checkout(){
     if(busy||sum()<st.bags)return;
-    var label=ORDER.filter(function(k){return st.picks[k]>0}).map(function(k){return NAME[k]+' ×'+st.picks[k]}).join(' + ');
-    var line={id:CFG.bags[st.bags],quantity:1,properties:{'Scents':label}};
-    var plan=(CFG.plans&&st.plan==='sub')?CFG.plans[st.freq]:null;if(plan)line.selling_plan=plan;
+    var plan=(CFG.plans&&st.plan==='sub')?CFG.plans[st.freq]:null,items=[];
+    ORDER.forEach(function(k){if(st.picks[k]>0){var l={id:CFG.scent[k],quantity:st.picks[k]};if(plan)l.selling_plan=plan;items.push(l)}});
     if(!onStore){say('Preview only. Nothing was added.');return}
     setBusy(true);
-    var mine=[CFG.bags[1],CFG.bags[3],CFG.bags[6]];
+    var mine=ORDER.map(function(k){return CFG.scent[k]});
     fetch('/cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(c){
       var u={},n=0;(c.items||[]).forEach(function(l){if(mine.indexOf(l.variant_id)>-1){u[l.key]=0;n++}});
       return n?post('/cart/update.js',{updates:u}):0;
-    }).then(function(){return post('/cart/add.js',{items:[line]})}).then(function(){
+    }).then(function(){return post('/cart/add.js',{items:items})}).then(function(){
       setTimeout(function(){if(window.MCCart&&window.MCCart.open()){setBusy(false);return}location.href='/checkout'},800);
     }).catch(function(){setBusy(false);say('Something went wrong adding to your cart. Please try again.')});
   }
@@ -120,7 +120,7 @@ CART = r"""
   window.addEventListener('pageshow',function(e){if(e.persisted)setBusy(false)});
   render();
 })();"""
-js = js.replace(a, CART.replace('__CFG__', json.dumps({'bags': IDS['bags'], 'plans': IDS.get('plans')}, separators=(',', ':'))))
+js = js.replace(a, CART.replace('__CFG__', json.dumps({'scent': IDS['scent'], 'plans': IDS.get('plans')}, separators=(',', ':'))))
 S = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('</script>', '<\\/script>') + '"'
 app = ('/* built by store/build-deploy.py; do not edit by hand */\n(function(){\nvar root=document.getElementById("mcr");if(!root||root.getAttribute("data-up"))return;root.setAttribute("data-up","1");\n'
        'var pre=document.getElementById("mcr-hero"),t=document.createElement("div");t.innerHTML=' + S(body.strip()) + ';\n'

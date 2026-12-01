@@ -461,8 +461,8 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
       <div class="step-h"><span class="lab">Step 1 of 3</span><h2 class="hd">How many bags?</h2><span class="pill">1 bag = 1 bath</span></div>
       <div class="cards" id="bags">
         <button class="cardb" type="button" data-n="1" aria-pressed="false"><b>1 bag</b><span class="p">$19<span class="was">$38</span></span><span class="each baths">1 evening</span><span class="each perbath">$19.00 a night</span><span class="sv">50% off</span></button>
-        <button class="cardb" type="button" data-n="3" aria-pressed="true"><span class="tag">The sampler</span><b>3 bags</b><span class="p">$39<span class="was">$78</span></span><span class="each baths">3 evenings</span><span class="each perbath">$13.00 a night</span><span class="sv">50% off</span></button>
-        <button class="cardb" type="button" data-n="6" aria-pressed="false"><span class="tag">Best value</span><b>6 bags</b><span class="p">$69<span class="was">$138</span></span><span class="each baths">6 evenings</span><span class="each perbath">$11.50 a night</span><span class="sv">50% off</span></button>
+        <button class="cardb" type="button" data-n="3" aria-pressed="true"><span class="tag">The sampler</span><b>3 bags</b><span class="p">$39<span class="was">$114</span></span><span class="each baths">3 evenings</span><span class="each perbath">$13.00 a night</span><span class="sv">65% off</span></button>
+        <button class="cardb" type="button" data-n="6" aria-pressed="false"><span class="tag">Best value</span><b>6 bags</b><span class="p">$69<span class="was">$228</span></span><span class="each baths">6 evenings</span><span class="each perbath">$11.50 a night</span><span class="sv">69% off</span></button>
       </div>
     </div>
 
@@ -621,7 +621,10 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
 
 <script>
 (function(){
-  var PRICE={1:19,3:39,6:69},SIZES=[1,3,6],ORDER=['unwind','be-here','drift-off'],NAME={'unwind':'Unwind','be-here':'Be here','drift-off':'Drift off'};
+  var UNIT=19,WASU=38,OFF={1:0,3:6,6:7.5},PRICE={},SIZES=[1,3,6]; /* a bag's price and compare-at price are Shopify's; OFF is what the two automatic discounts take off each bag (from 3 bags, from 6 bags) */
+  function prices(){SIZES.forEach(function(n){PRICE[n]=Math.round(n*(UNIT-OFF[n])*100)/100})}prices();
+  function short(v){return '$'+(v%1?v.toFixed(2):v)}
+  var ORDER=['unwind','be-here','drift-off'],NAME={'unwind':'Unwind','be-here':'Be here','drift-off':'Drift off'};
   var st={bags:3,picks:{'unwind':0,'be-here':0,'drift-off':0},plan:'once',last:'unwind',freq:30}; /* nothing is picked for her */
   var $=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
   function sum(){return ORDER.reduce(function(a,k){return a+st.picks[k]},0)}
@@ -631,7 +634,9 @@ footer p{color:#E1E1E1;font-size:14.5px;margin-top:18px;max-width:30em}
   }
   function render(){
     var once=PRICE[st.bags],sub=Math.round(once*85)/100,due=st.plan==='sub'?sub:once,n=sum(),left=st.bags-n;
-    $$('#bags .cardb').forEach(function(b){var k=+b.dataset.n;b.setAttribute('aria-pressed',String(k===st.bags));b.querySelector('.baths').textContent=k+(k>1?' evenings':' evening');b.querySelector('.perbath').textContent=money(PRICE[k]/k)+' a night'});
+    $$('#bags .cardb').forEach(function(b){var k=+b.dataset.n;b.setAttribute('aria-pressed',String(k===st.bags));b.querySelector('.baths').textContent=k+(k>1?' evenings':' evening');b.querySelector('.perbath').textContent=money(PRICE[k]/k)+' a night';
+      var was=k*WASU,pe=b.querySelector('.p'),sv=b.querySelector('.sv');pe.innerHTML=short(PRICE[k])+(was>PRICE[k]?'<span class="was">'+short(was)+'</span>':'');
+      if(sv){sv.hidden=!(was>PRICE[k]);sv.textContent=Math.floor((1-PRICE[k]/was)*100)+'% off'}});
     $$('#freq .fq button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.d===st.freq))});$('#sub-when').textContent=st.plan==='sub'?('Delivered every '+st.freq+' days.'):'We email you before every charge. Cancel any time.';
     $$('#scents .row').forEach(function(r){var k=r.dataset.k;r.querySelector('output').textContent=st.picks[k];r.querySelector('.dec').disabled=st.picks[k]===0;r.querySelector('.inc').disabled=left<=0});
     var c=$('#count');c.textContent=left>0?(n===0?'Pick '+st.bags:'Pick '+left+' more'):(n+' of '+st.bags+' picked');c.className='count'+(left>0?'':' ok');

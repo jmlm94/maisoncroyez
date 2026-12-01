@@ -86,6 +86,18 @@ TAIL = ('\n#mcr .stick{z-index:60}\n#mcr #step1{scroll-margin-top:96px}\n#mcr .b
 css = FONTS + RESET + LAZY + '\n'.join(out) + TAIL
 open(os.path.join(D, 'mc-bs.css'), 'w', encoding='utf-8').write(css)
 
+# ---- prices: Shopify's, never typed in (owner 2026-12-01). At build time the bag's price and compare-at price in the
+# script are written from the store's own product data, matched by variant id; at every view the script reads them again.
+import subprocess
+a = re.search(r"  var UNIT=[0-9.]+,WASU=[0-9.]+,", js); assert a, 'the price line moved'
+try:
+    r = subprocess.run(['curl', '-s', '-m', '30', 'https://maisoncroyez.com/products/%s.js' % IDS['handle']], capture_output=True)
+    v = [x for x in json.loads(r.stdout.decode('utf-8'))['variants'] if x['id'] == IDS['scent']['unwind']][0]
+    num = lambda c: ('%.2f' % (c / 100)).rstrip('0').rstrip('.')
+    line = "  var UNIT=%s,WASU=%s," % (num(v['price']), num(v['compare_at_price'] or 0)); js = js.replace(a.group(0), line); print('prices from the store:', line.strip())
+except Exception as e:
+    print('WARNING: the store prices could not be read (%s); the build keeps the values in pdp.src.html and the page still reads the store at every view' % e)
+
 # ---- the script: the page's own, with the real cart ----
 a = "  $('#cta').addEventListener('click',function(){say('Preview only. Nothing was added.')});\n"; assert js.count(a) == 1
 js = js.replace(a, "  $('#cta').addEventListener('click',function(){checkout()});\n")
@@ -118,9 +130,19 @@ CART = r"""
     $$('.step-h .lab').forEach(function(l){l.textContent=l.textContent.replace('of 3','of 2')});
     $$('.faq summary').forEach(function(q){if(/subscription/i.test(q.textContent))q.parentNode.hidden=true})}
   window.addEventListener('pageshow',function(e){if(e.persisted)setBusy(false)});
+  /* prices are Shopify's (owner 2026-12-01): at every page view the bag's price and compare-at price are read from the
+     store, matched by variant id, and the tiles are painted again if anything differs. */
+  function sync(){
+    if(!onStore||!CFG.handle)return;
+    fetch('/products/'+CFG.handle+'.js',{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      var v=(j.variants||[]).filter(function(x){return x.id===CFG.scent.unwind})[0];if(!v)return;
+      var u=v.price/100,w=(v.compare_at_price||0)/100;if(u!==UNIT||w!==WASU){UNIT=u;WASU=w;prices();render()}
+    }).catch(function(){});
+  }
+  sync();
   render();
 })();"""
-js = js.replace(a, CART.replace('__CFG__', json.dumps({'scent': IDS['scent'], 'plans': IDS.get('plans')}, separators=(',', ':'))))
+js = js.replace(a, CART.replace('__CFG__', json.dumps({'scent': IDS['scent'], 'plans': IDS.get('plans'), 'handle': IDS.get('handle')}, separators=(',', ':'))))
 S = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('</script>', '<\\/script>') + '"'
 app = ('/* built by store/build-deploy.py; do not edit by hand */\n(function(){\nvar root=document.getElementById("mcr");if(!root||root.getAttribute("data-up"))return;root.setAttribute("data-up","1");\n'
        'var pre=document.getElementById("mcr-hero"),t=document.createElement("div");t.innerHTML=' + S(body.strip()) + ';\n'

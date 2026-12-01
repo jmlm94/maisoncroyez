@@ -142,7 +142,7 @@ File: `out/diffuser-ad-09-first-scent.jpg`
 
 **Layout:** Headline and sub line, product photo, what comes with it as four checks. **Button:** Get the kit
 
-**On the image:** Your first scent is on us. / With every Maison Croyez home diffuser. Seven organic scents to pick from.
+**On the image:** Your first scent is on us. / With every Maison Croyez home diffuser.
 
 **Primary text:** Not sure how it smells? Your first scent is on us: a free 100 ml bottle with every diffuser, and seven to choose from. Free shipping, a 30-day money-back guarantee, and a lifetime warranty on the diffuser.
 

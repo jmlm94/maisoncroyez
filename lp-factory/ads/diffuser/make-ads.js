@@ -152,8 +152,8 @@ const L = {
   '09-first-scent': (a) => `<div class="ad"><div class="in"><div class="bar">${LOGO}</div>
       <h1 style="font-size:100px;margin-top:30px;max-width:900px">${br(a.h)}</h1>
       <p class="sub" style="margin-top:16px;color:#2E2823">${esc(a.sub)}</p></div>
-    <div class="ph" style="left:48px;right:48px;top:482px;height:512px;border-radius:34px"><img src="${P(14)}" style="object-position:50% 30%"></div>
-    <span class="pill ind abs" style="right:76px;top:510px;font-size:22px;padding:16px 22px 15px">Free 100 ml scent</span>
+    <div class="ph" style="left:48px;right:48px;top:432px;height:566px;border-radius:34px"><img src="${P(14)}" style="object-position:50% 42%"></div>
+    <span class="pill ind abs" style="right:76px;top:460px;font-size:22px;padding:16px 22px 15px">Free 100 ml scent</span>
     <ul class="checks abs" style="left:56px;right:56px;top:1018px;grid-template-columns:1fr 1fr;gap:16px 24px">${['A free organic scent', 'Free shipping', '30-day money back', 'Lifetime warranty'].map(chk).join('')}</ul>
     <div class="abs" style="left:48px;right:48px;bottom:48px">${cta(a.cta, 'ind full')}</div></div>`,
   // 10 photo on top, the seven scents by what they smell like

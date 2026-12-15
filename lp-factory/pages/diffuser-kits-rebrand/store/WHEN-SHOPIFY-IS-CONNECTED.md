@@ -40,3 +40,18 @@ which side is right before the policy is rewritten:
    it is theirs. In the preview since artifact version 40.
 3. "Most popular" on the 2-diffuser tile stays.
 4. "Completely FREE" in the top strip stays.
+
+## 2026-12-15, later: he reconnected Shopify; it reads "Maison Croyez" (patshion.myshopify.com)
+Read only, nothing written. What the store has today:
+- Live theme still "MaisonCroyez — Drawer without offer (Claude)" (189820076141), cart-drawer.liquid md5 2a6d0938….
+- Kits page 163782164589 unchanged since 2026-12-01 (old offer).
+- The seven scents are $39.95 (compare-at $49.95).
+- Subi group "04/10 Sub for Offer #2 and #3": plans every 30 / 60 / 90 days take $39.95 off the FIRST order (scent free)
+  and $10 off after it ($29.95). So the existing 60-day plan does not fit the new offer (scents paid at $39.95 every
+  time); a new plan with no discount is needed, in Subi, his to create.
+- No $69.95 diffuser: "Maison Croyez — Home Scent Diffuser" (8153621921901) is ACTIVE at $89.95.
+- No discount that makes a diffuser free. The four old "FREE SCENT(S) — Diffuser Kit…" discounts are still active.
+- Refund policy last changed 2026-07-28. Backup of its HTML: refund-policy-live-2026-12-15.html. Ready to publish at
+  launch: refund-policy-with-free-diffuser.html (the live text plus his rule as one new section before the warranty;
+  my 14-day charge line is NOT in it). Not published now: scent pages already sell a 60-day plan, so the section would
+  promise a free diffuser that no page gives yet.

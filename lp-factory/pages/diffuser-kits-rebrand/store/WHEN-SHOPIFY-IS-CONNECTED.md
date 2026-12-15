@@ -100,3 +100,16 @@ Read only, nothing written. What the store has today:
   paste the section himself: Settings > Policies. Text in refund-policy-with-free-diffuser.html.
 - Left as they were: the old kit product 15507003506797 and the four "FREE SCENT(S)" discounts; Diffuser Special
   Bundles prices; the 12 diffuser ads (nine still say a scent is free).
+
+## 2026-12-15, ~21:00 UTC: "delete all right? push the policy change come on"
+- Deleted at his word: Product 15507003506797 (the old "Maison Croyez Diffuser Kits", $89 / $139 / $189; its URL now
+  answers 404) and four automatic discounts: 1547759452269, 1547759485037, 1547759517805 ("FREE SCENT(S) — Diffuser
+  Kit (N)") and 1535552684141 ("FREE SCENT — Diffuser Kits (no subscription)", which belonged to the OTHER old kit
+  product 8245945434221; no live page or script names that product, checked on 14 URLs). Product 8245945434221 itself
+  was not named by him and is still there, UNLISTED.
+- Checked before: the live drawer guards every use of its kit_product setting with "kit != blank". After: home page
+  renders, no Liquid error, and the empty drawer no longer says "From $89, first scents free" (that line needed the kit).
+  Carts after the deletion: 4 scents on the plan + 2 diffusers $159.80; one-time $109.90.
+- Refund policy: second try, same refusal ("Access denied for shopPolicyUpdate field. Required access:
+  write_legal_policies access scope"). The connector does not hold that permission; only he can paste it.
+- ids.json "old" still lists the three deleted kit variant ids (the page only uses them to clear leftovers; harmless).

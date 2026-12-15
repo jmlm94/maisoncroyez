@@ -585,3 +585,9 @@ mind when i connect you to shopify."
 - The drawer fix and the refund policy wait for the store connection: store/WHEN-SHOPIFY-IS-CONNECTED.md (the to-do,
   with three contradictions found between the CURRENT refund policy and the kits page) and
   store/refund-policy-draft.md (the wording, not on the store).
+
+Round 31 (2026-12-15), LIVE: owner "FREE diffuser with your scents, only for today. Please change this on the pdp. below
+the gallery". The black strip under the gallery now reads "FREE diffuser with your scents, only for today" (was "every 60
+days"). Store build dkr25-598fdb66 from commit 69a8f08a: js GenericFile 47043376775277 updated, css unchanged, Page
+163782164589 body updated. Checked live at phone size: one line, no errors, button still $159.80 (screenshot in
+lp-factory/qa/2026-12-15/). The line is the owner's wording; told him it has to come off or change when "today" ends.

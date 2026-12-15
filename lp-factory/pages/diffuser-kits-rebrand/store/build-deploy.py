@@ -6,6 +6,14 @@ Reads ../diffuser-kits-rebrand.html (run ../build.py first) and ids.json, writes
   page-body.html    what goes into the Shopify page body: theme overrides, the stylesheet, #mcr, the script
 The theme's own announcement bar, header and footer stay; the preview's are dropped.
 usage: python3 build-deploy.py <key>      (key = cache-bust tag, e.g. dkr1-<commit>)"""
+# HOLD (2026-12-15): pdp.src.html now carries the NEW OFFER (free diffusers with a scent plan, $50 one-time), which the
+# owner wants in the artifact only for now ("Work first on the artifact and we'll deploy later"). The cart code below
+# still belongs to the old offer. Do not deploy from this source until he says so and the store side exists.
+# The live page is the source at git commit 5db1ef7b (store build dkr23-3fe8dce).
+import os as _os, sys as _sys
+if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'HOLD')) and not _os.environ.get('MC_DEPLOY_NEW_OFFER'):
+    _sys.exit('HOLD: this source is the new-offer preview. See store/HOLD before deploying.')
+
 import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 KEY = sys.argv[1] if len(sys.argv) > 1 else 'dev'

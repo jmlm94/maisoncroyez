@@ -1,12 +1,13 @@
 The kits page source (pdp.src.html) is AHEAD of the live page since 2026-12-15.
 
-It shows the new offer, in the artifact only: free diffusers with a scent plan (2 or 4 scents per diffuser, paid today,
-again every 60 days), or a one-time purchase at $50 a diffuser + $39.95 a scent. Owner: "Work first on the artifact and
+It shows the new offer, in the artifact only: 1, 2 or 3 diffusers FREE with 2 scents each every 60 days at $39.95 a
+scent ($79.90 / $159.80 / $239.70), or a one-time purchase of one diffuser + one scent for $89.95. Two steps. Owner: "Work first on the artifact and
 we'll deploy later."
 
 Live today: the kit offer ($89 / $139 / $189 with free scents), store build dkr23-3fe8dce, source at git commit 5db1ef7b.
 A fix to the LIVE page must start from that commit, not from this source.
 
 Before this can go live: a $50 diffuser to sell (product or variant), a prepaid scent plan every 60 days in Subi (his to
-create), the discount that makes the diffuser free with the plan, new cart code in store/build-deploy.py, new gallery
-pictures 1 and 3 (they still say "your first scent is free"), and the cart drawer's kit logic.
+create), the discount that makes the diffuser free with the plan, new cart code in store/build-deploy.py, the three new gallery pictures
+uploaded to the store's files (g-00, g-02, g-06 and the cut-outs), the cancel rule in Subi and in the policies, and the
+cart drawer's kit logic.

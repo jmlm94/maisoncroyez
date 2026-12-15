@@ -500,3 +500,28 @@ do 39.95 + 50 as you're saying. they need to do the scent."
 - Checked in the built preview at 390 and 1280 px: all nine combinations of diffusers and plans (button, tiles, plan
   amounts, sticky bar, scent count), the picks trim when the plan gets smaller, best sellers fill 4, no script errors,
   no sideways overflow, tiles equal height.
+
+Round 26 (2026-12-15), PREVIEW ONLY: his notes on round 25. "Images need to be changed, at least the ones that say free
+scent ... First image should show the free diffuser offer as well. / Below the carousel, add a black strip promoting
+the free diffuser. / Scents will be fixed $39.95 each. I'll change that after. / Add a picture of the diffuser on each
+variant at the top, clean with no background. / For step 2 of 3, feel confused. People won't get double scents ... cut
+the step 1 of 3 and leave 2 steps. The 2 step will have 4 options, 1 diffuser with 2 scents every 60 days, 2 diffusers
+with 4 scents every 60 days and 3 diffusers with 6 scents every 60 days OR one time purchase, one scent + one diffuser
+for $89.95 ... And then they select the scents. / Cancel before the 60 days, return it all, cancel after: diffuser is
+yours."
+- Two steps. Step 1 "Choose your kit and get your diffuser FREE": three tiles (1 / 2 / 3 diffusers, FREE with 2 / 4 / 6
+  scents, every 60 days, $79.90 / $159.80 / $239.70, struck value = the same things one-time) and a one-time row (one
+  diffuser + one scent, $89.95). Step 2: pick the scents. My 4-scents-per-diffuser plan is gone.
+- Scents cost $39.95 on the plan too (LIST); the $29.95 plan price is no longer used anywhere on the page.
+- Cut-outs: img/cut-one / two / three.webp, made from the product render img/dk-one.webp with rembg (isnet-general-use);
+  two and three are the same cut-out repeated so every tile is consistent. The base plate did not survive the cut-out.
+- Black strip under the carousel (.gstrip): "FREE diffuser with your scents, every 60 days"; a tap goes to step 1.
+- Gallery (gallery/make-gallery.js, then img/g-0N.webp at 1400 px): picture 1 has a "FREE diffuser with your scents"
+  seal and "30-day money back" as its third reason; picture 3 says "Pick from seven scents"; picture 7 lost "under $2
+  an evening" (it was worked out at $29.95 a bottle; at $39.95 it is not true) and carries "your diffuser FREE with
+  scents" and the plan's three lines. gallery/hd is not committed: run gallery/prep-shoot.py first.
+- Cancel rule as he gave it: "Cancel before your second delivery and you send the kit back. After it, the diffuser is
+  yours." (step 1 list, "When am I charged?", the subscription FAQ). OPEN: whether an early cancel refunds anything and
+  who pays the return; the page promises neither.
+- Checked in the built preview at 390 and 1280 px: the four options (button, scent count, sticky bar), trimming, best
+  sellers, tiles equal height, no overflow, no script errors, nothing left about free scents or refill prices.

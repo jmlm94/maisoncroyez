@@ -14,19 +14,19 @@ const font = (f, w, file) => `@font-face{font-family:"${f}";font-weight:${w};src
 
 const SLIDES = [
   { id: '00-main', layout: 'main', shoot: 14, label: 'Waterless diffuser & scents', h: 'Leave the day\nat the door.', sub: 'One press. The whole room\nin about ten minutes.',
-    bens: ['Fills the room in 10 min', 'No water. No flame.', 'Your first scent is free'],
-    alt: 'The Maison Croyez waterless diffuser and a 100 ml scent bottle on a stone shelf. Leave the day at the door: one press, the whole room in about ten minutes. No water, no flame, your first scent is free, 30-day money back.' },
+    bens: ['Fills the room in 10 min', 'No water. No flame.', '30-day money back'], seal: ['FREE', 'diffuser with<br>your scents'],
+    alt: 'The Maison Croyez waterless diffuser and a 100 ml scent bottle on a stone shelf. Leave the day at the door: one press, the whole room in about ten minutes. No water, no flame. The diffuser is free with your scents, 30-day money back.' },
   { id: '01-what-it-is', layout: 'what', shoot: 15, label: 'Waterless scent diffuser',
     h: 'Scent for the whole room. No water. No flame.', sub: 'Press once when you walk in. The room does the rest.',
     stats: [['10 min', 'to fill the room'], ['600 sq ft', 'from one diffuser'], ['1 button', 'three strengths']],
     alt: 'The Maison Croyez waterless scent diffuser. Scent for the whole room, no water, no flame. About 10 minutes to fill the room, up to 600 sq ft from one diffuser, one button with three strengths.' },
-  { id: '02-how-it-smells', layout: 'smell', shoot: 5, h: 'Not sure how it smells?\nYour first scent is free.', sub: 'One free 100 ml scent with every diffuser. Seven to choose from.',
+  { id: '02-how-it-smells', layout: 'smell', shoot: 5, h: 'Not sure how it smells?\nPick from seven scents.', sub: 'Each one is described by what it smells like. 100 ml a bottle.',
     scents: [['honey', 'Honey Nectar', 'Ginger milk, white birch, eucalyptus honey', 'Like a café on a slow morning.'], ['golden', 'Golden Blossom Harmony', 'Buttercup, honeysuckle, sunflower', 'Like walking into a florist.'],
       ['euphoric', 'Euphoric Bloom', 'Jasmine tea, white peach, sandalwood crème', 'Fruity and bright, never sugary.'], ['crisp', 'Crisp Citrus Scape', 'Yuzu leaf, green mandarin, cypress', 'Like a clean hotel lobby.'],
       ['wildwood', 'Wildwood Mystique', 'Huckleberry, wild juniper, mountain fern', 'Like a walk in the woods after rain.'], ['chilled', 'Chilled Citrus', 'Chilled lavender, eucalyptus, white citrus', 'Like a day spa.'],
       ['midnight', 'Midnight Sensation', 'Moonflower, night lily, skin musk', 'Like perfume on warm skin.']],
     strip: ['Don’t love one?', 'We swap it, free.'],
-    alt: 'Not sure how it smells? Your first scent is free: one free 100 ml scent with every diffuser. Seven to choose from, each described by what it smells like and its three notes, for example Golden Blossom Harmony, like walking into a florist. Don’t love one? We swap it, free.' },
+    alt: 'Not sure how it smells? Pick from seven scents, each described by what it smells like and its three notes, for example Golden Blossom Harmony, like walking into a florist. Don’t love one? We swap it, free.' },
   { id: '03-safe-to-leave-on', layout: 'safe', shoot: 11, label: 'In the bedroom, all evening', h: 'Made to be left on.',
     nos: ['No flame', 'No water', 'No heat'], timer: ['A timer you set once.', '1, 3, 6 or 12 hours, then it stops on its own.'],
     quote: ['I can go to sleep with it on in our bedroom and feel safe.', 'Verified buyer | customer survey'],
@@ -42,9 +42,9 @@ const SLIDES = [
     levels: ['Subtle', 'Balanced', 'Full'], extras: ['Timer: 1, 3, 6 or 12 hours', 'Night light: on or off'],
     alt: 'How to use it: pour in your 100 ml bottle, press once, exhale. Three strengths: subtle, balanced or full. A timer for 1, 3, 6 or 12 hours and a night light you can switch off.' },
   { id: '06-how-long-it-lasts', layout: 'lasts', shoot: 14, label: 'One 100 ml bottle', big: '15+', h: 'days of scent from every bottle.',
-    seal: ['under', '$2', 'an evening'],
-    ticks: [['Refills are your choice.', 'Today’s scent is free either way.'], ['We email you before every charge.', ''], ['Skip, swap or cancel any time.', '']],
-    alt: 'One 100 ml bottle gives 15+ days of scent, under $2 an evening. Refills are your choice, we email you before every charge, and you can skip, swap or cancel any time.' },
+    seal: ['your diffuser', 'FREE', 'with scents'],
+    ticks: [['Your scents come every 60 days.', 'Two for each diffuser.'], ['We email you before every charge.', ''], ['Skip a delivery or swap scents any time.', '']],
+    alt: 'One 100 ml bottle gives 15+ days of scent. Your diffuser is free with scents: two for each diffuser every 60 days, an email before every charge, skip a delivery or swap scents any time.' },
   { id: '07-the-promise', layout: 'promise', shoot: 6, pos: '100% 50%', label: 'The promise', h: 'Love it in 30 days, or every dollar back.',
     rows: [['truck', 'Free shipping', 'On every order.'], ['rotate-ccw', '30 days to decide', 'Send it back with our prepaid label.'], ['check', 'Free scent swap', 'Don’t love a scent? We change it.'], ['shield-check', 'Lifetime warranty', 'On the diffuser.']],
     alt: 'The promise: love it in 30 days or every dollar back. Free shipping, a prepaid return label, a free scent swap and a lifetime warranty on the diffuser.' },
@@ -76,7 +76,7 @@ svg.i{flex:none}
 .mb div{display:flex;align-items:center;gap:11px;font-weight:600;font-size:25px;letter-spacing:-.02em;white-space:nowrap}
 .mb svg{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--sig);color:#fff;stroke-width:3}
 .seal.m{background:var(--ink);color:#fff;width:150px;height:150px;transform:rotate(8deg)}
-.seal.m b{font-size:56px}.seal.m span{color:#fff;font-size:12.5px}
+.seal.m{width:196px;height:196px}.seal.m b{font-size:56px;letter-spacing:-.03em;margin-bottom:6px}.seal.m span{color:#fff;font-size:14.5px}
 /* 1 what it is: text column, product panel */
 .what .pad{right:440px;padding-right:44px}
 .what .panel{position:absolute;top:0;right:0;bottom:0;width:440px;overflow:hidden}
@@ -165,7 +165,7 @@ svg.i{flex:none}
 `;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
 const L = {
-  main: (s) => `<div class="g main"><img class="bg" src="${sh(s.shoot)}" style="transform:scale(1.06);transform-origin:30% 100%"><div class="wash"></div><div class="pad">${LOGO}</div><div class="mt"><span class="mono" style="color:var(--ink)">${esc(s.label)}</span><h1 style="font-size:72px;margin-top:16px">${esc(s.h)}</h1><p class="sub" style="margin-top:18px;font-size:30px">${esc(s.sub)}</p></div><div class="seal m" style="right:44px;top:40px"><b>30</b><span>day money<br>back</span></div><div class="mb">${s.bens.map((x) => `<div>${icon('check')}<span>${esc(x)}</span></div>`).join('')}</div></div>`,
+  main: (s) => `<div class="g main"><img class="bg" src="${sh(s.shoot)}" style="transform:scale(1.06);transform-origin:30% 100%"><div class="wash"></div><div class="pad">${LOGO}</div><div class="mt"><span class="mono" style="color:var(--ink)">${esc(s.label)}</span><h1 style="font-size:72px;margin-top:16px">${esc(s.h)}</h1><p class="sub" style="margin-top:18px;font-size:30px">${esc(s.sub)}</p></div><div class="seal m" style="right:44px;top:40px"><b>${s.seal[0]}</b><span>${s.seal[1]}</span></div><div class="mb">${s.bens.map((x) => `<div>${icon('check')}<span>${esc(x)}</span></div>`).join('')}</div></div>`,
   what: (s) => `<div class="g what"><div class="panel"><img src="${sh(s.shoot)}" style="object-position:78% 50%"></div><div class="pad">${LOGO}<span class="mono" style="color:var(--ink);margin-top:54px">${esc(s.label)}</span><h1 style="font-size:80px;margin-top:18px">${esc(s.h)}</h1><p class="sub" style="margin-top:22px;color:var(--drift)">${esc(s.sub)}</p><div class="stats">${s.stats.map((x) => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div></div>`,
   smell: (s) => `<div class="g smell"><div class="circle" style="right:52px;top:48px;width:276px;height:276px;border-color:var(--plaster)"><img src="${sh(s.shoot)}" style="transform:scale(1.8);transform-origin:8% 12%"></div><div class="pad" style="padding-bottom:130px">${LOGO}<h1 style="font-size:58px;margin-top:40px">${esc(s.h)}</h1><p class="sub" style="margin-top:16px;font-size:27px;color:#CFC4B1">${esc(s.sub)}</p><div class="sg">${s.scents.map((x) => `<div class="s"><img src="${img('old/pick-' + x[0] + '.webp')}"><div><b>${esc(x[1])}</b><em>${esc(x[3])}</em><span>${esc(x[2])}</span></div></div>`).join('')}<div class="more">100 ml each.<br>15+ days a bottle.</div></div></div><div class="swap">${icon('rotate-ccw')}<span><b>${esc(s.strip[0])}</b> ${esc(s.strip[1])}</span></div></div>`,
   safe: (s) => `<div class="g safe"><img class="bg" src="${sh(s.shoot)}" style="transform:scale(1.2);transform-origin:84% 52%"><div class="pad">${LOGO}</div><div class="card"><span class="mono">${esc(s.label)}</span><h1 style="font-size:80px;margin-top:18px">${esc(s.h)}</h1><div class="nos">${s.nos.map((x) => `<div>${icon('x')}<span>${esc(x)}</span></div>`).join('')}</div><div class="timer"><b>${esc(s.timer[0])}</b>${esc(s.timer[1])}</div><div class="quote"><p>“${esc(s.quote[0])}”</p><span>${esc(s.quote[1])}</span></div></div></div>`,

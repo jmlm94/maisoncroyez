@@ -92,3 +92,20 @@ On the theme copy only (gid://shopify/OnlineStoreTheme/189629628525), saved as v
 - Checked: theme screenshot tool at 1440 and 390 on /pages/contact and at 1440 on the home page
   (shots/header-desktop.png); the preview's HTML lists each link once in the drawer and in the desktop row.
   Not checked at widths between 1150 and 1440 (the tool has only 1440 and 390).
+
+## New offer on the home page (2026-12-15, owner: "Fix home page please. Still old prices and free scents headlines.")
+- Live key home2-8d38389b, from commit 4037e75f. Same two GenericFiles updated in place (css 47158470410349,
+  js 47158474342509), then Page 164803412077 body. Store confirmed as Maison Croyez first.
+- Wording: bar "Your diffusers are completely FREE when you select your first scents!"; kit card "free with two scents each
+  every 60 days" / "Diffusers free with your scents"; room tiles "FREE with 2 / 4 / 6 scents" (no prices); scent price
+  $39.95 only; subscription answer copied from the kits page (30 days refund / day 31 to 60 return and cancel / after 60
+  days theirs; one-time $109.90).
+- Prices are no longer typed: build-deploy.py reads the scent and diffuser prices from the store and stops if it cannot,
+  and the page repaints every [data-pr] from the two product .js files at each view.
+- Checked live at phone size: "/" and /pages/home-2 serve home2, no old wording inside the page, no script errors, no
+  sideways scroll, screenshots in lp-factory/qa/2026-12-15/home-live-*.png.
+- Left in the THEME (cannot write the live theme from here): the burger menu note "Your first scents are free with your
+  diffusers." (Header section setting drawer_note). Fixed on the unpublished copy "MaisonCroyez — Menu note, free diffuser
+  (Claude)" gid://shopify/OnlineStoreTheme/190519902317, a duplicate of live theme 189820076141 with one file changed:
+  sections/header-group.json (source: lp-factory/theme/header-note/header-group.json; the live file was reproduced
+  byte for byte first, md5 ad4a4fdb6dcfc7f9110f5c55fc93dc73). The owner publishes it.

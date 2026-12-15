@@ -1266,11 +1266,11 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
 
 <script>
 (function(){
-  /* NEW OFFER, preview only (owner 2026-12-15). Step 1 has four options: 1, 2 or 3 diffusers FREE with PER scents each
-     every EVERY days, or a one-time purchase of one diffuser and one scent. The scents cost the list price on the plan
-     too ("Scents will be fixed $39.95 each"). DIFFP, the one-time price of a diffuser ("$69.95 + $39.95 really for the one
-     time purchase"), is NOT in the store yet. */
-  var DIFFP=69.95,LIST=39.95,EVERY=60,PER=2;
+  /* NEW OFFER (owner 2026-12-15, live the same day: "Yes, do it all and deploy"). Step 1 has four options: 1, 2 or 3
+     diffusers FREE with PER scents each every EVERY days, or a one-time purchase of one diffuser and one scent.
+     DIFFP = the diffuser's price, LIST = a scent bought once, SUB = a scent on the plan. On the store all three are
+     read from Shopify (store/build-deploy.py at build time, sync() at every page view), never typed. */
+  var DIFFP=69.95,LIST=39.95,SUB=39.95,EVERY=60,PER=2;
   var ORDER=['golden','crisp','chilled','honey','euphoric','wildwood','midnight'];
   var NAME={golden:'Golden Blossom Harmony',crisp:'Crisp Citrus Scape',chilled:'Chilled Citrus',honey:'Honey Nectar',euphoric:'Euphoric Bloom',wildwood:'Wildwood Mystique',midnight:'Midnight Sensation'};
   var AUTO=['midnight','golden','euphoric']; /* the three best sellers by bottles sold (store orders, 2026-11-27); Midnight Sensation first */
@@ -1283,7 +1283,7 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
   function pl(n,w){return n+' '+w+(n===1?'':'s')}
   function isOnce(){return st.opt==='once'}
   function need(){return isOnce()?1:st.opt*PER}
-  function price(o){return o==='once'?DIFFP+LIST:o*PER*LIST}
+  function price(o){return o==='once'?DIFFP+LIST:o*PER*SUB}
   function worth(o){return o*(DIFFP+PER*LIST)} /* the same things bought one-time */
   function trim(){while(count()>need()){var k=ORDER.slice().reverse().reduce(function(b,c){return st.picks[c]>st.picks[b]?c:b});st.picks[k]--}}
   function best(n){var t={},i=0;for(;i<n;i++){var k=AUTO[i%AUTO.length];t[k]=(t[k]||0)+1}return t}
@@ -1296,8 +1296,8 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
     });
     $('#once').setAttribute('aria-pressed',String(once));$('#amt-once').textContent=money(price('once'));
     $('#incl').hidden=once;
-    $$('[data-pr]').forEach(function(e){var k=e.getAttribute('data-pr');e.textContent=money(k==='diff'?DIFFP:k==='once'?price('once'):LIST)});
-    $('#s2-h').textContent='Pick your '+(nd>1?nd+' scents.':'scent.');$('#s-cost').textContent=once?'Your diffuser is '+money(DIFFP)+': '+money(total)+' in all.':pl(nd,'scent')+': '+money(nd*LIST)+'.';
+    $$('[data-pr]').forEach(function(e){var k=e.getAttribute('data-pr');e.textContent=money(k==='diff'?DIFFP:k==='once'?price('once'):once?LIST:SUB)});
+    $('#s2-h').textContent='Pick your '+(nd>1?nd+' scents.':'scent.');$('#s-cost').textContent=once?'Your diffuser is '+money(DIFFP)+': '+money(total)+' in all.':pl(nd,'scent')+': '+money(nd*SUB)+'.';
     var c=$('#count');c.textContent=n+' of '+nd+' picked';c.className='count'+(left===0?' ok':'');
     $$('#scents .row').forEach(function(r){var k=r.dataset.k;r.querySelector('output').textContent=st.picks[k];r.querySelector('.dec').disabled=st.picks[k]===0;r.querySelector('.inc').disabled=left<=0});
     var au=isAuto();$('#each1').disabled=au;$('#each1').classList.toggle('done',au);$('#each1-t').textContent=au?(nd>1?'Best sellers picked.':'Best seller picked.'):(nd>1?'Can’t decide? Take our best sellers.':'Can’t decide? Take our best seller.');
@@ -1308,7 +1308,7 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
     $$('#stick .stick-sw button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===st.opt))});
     $('#charge').textContent=once?
       'Today you pay '+money(total)+': one diffuser at '+money(DIFFP)+' and one scent at '+money(LIST)+'. Nothing renews.':
-      'Today you pay '+money(total)+' for your '+pl(nd,'scent')+' ('+money(LIST)+' each). '+(d>1?'Your '+d+' diffusers are free.':'Your diffuser is free.')+' Every '+EVERY+' days your '+pl(nd,'scent')+' come again for '+money(total)+', and we email you before every charge. Skip a delivery or swap scents any time. Cancel any time. In the first 30 days, you send everything back and we refund you in full. From day 31 to day 60, we send you a return label, you send everything back and we cancel your subscription, with no refund. After 60 days, we cancel right away, no questions asked, and it\u2019s all yours.';
+      'Today you pay '+money(total)+' for your '+pl(nd,'scent')+' ('+money(SUB)+' each). '+(d>1?'Your '+d+' diffusers are free.':'Your diffuser is free.')+' Every '+EVERY+' days your '+pl(nd,'scent')+' come again for '+money(total)+', and we email you before every charge. Skip a delivery or swap scents any time. Cancel any time. In the first 30 days, you send everything back and we refund you in full. From day 31 to day 60, we send you a return label, you send everything back and we cancel your subscription, with no refund. After 60 days, we cancel right away, no questions asked, and it\u2019s all yours.';
   }
   function pick(o){st.opt=o;trim();render()}
   $$('#diffs .cardb').forEach(function(b){b.addEventListener('click',function(){pick(+b.dataset.o)})});

@@ -6,14 +6,7 @@ Reads ../diffuser-kits-rebrand.html (run ../build.py first) and ids.json, writes
   page-body.html    what goes into the Shopify page body: theme overrides, the stylesheet, #mcr, the script
 The theme's own announcement bar, header and footer stay; the preview's are dropped.
 usage: python3 build-deploy.py <key>      (key = cache-bust tag, e.g. dkr1-<commit>)"""
-# HOLD (2026-12-15): pdp.src.html now carries the NEW OFFER (free diffusers with a scent plan, $50 one-time), which the
-# owner wants in the artifact only for now ("Work first on the artifact and we'll deploy later"). The cart code below
-# still belongs to the old offer. Do not deploy from this source until he says so and the store side exists.
-# The live page is the source at git commit 5db1ef7b (store build dkr23-3fe8dce).
-import os as _os, sys as _sys
-if _os.path.exists(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'HOLD')) and not _os.environ.get('MC_DEPLOY_NEW_OFFER'):
-    _sys.exit('HOLD: this source is the new-offer preview. See store/HOLD before deploying.')
-
+# NEW OFFER (live 2026-12-15): free diffusers with scents on the 60-day plan, or one diffuser + one scent one-time.
 import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 KEY = sys.argv[1] if len(sys.argv) > 1 else 'dev'
@@ -36,7 +29,9 @@ assert '#mc-two' not in body and 'Preview' not in body.replace('Preview only. No
 pics = sorted(set(re.findall(r'src="((?:img|old)/[^"]+)"', body)))
 # gallery pictures carry a round tag (g2 = the shoot-photo set, 2026-11-22) so a new set never meets a cached old one
 # photos the owner uploaded to Files himself-named (mc-shoot-NN-<name>.webp) keep that name
-name = lambda p: os.path.basename(p) if os.path.basename(p).startswith('mc-shoot-') else 'mc-dkr-' + p.replace('img/g-', 'g2-').replace('img/', '').replace('old/', 'o-')
+# g3 = the three gallery pictures redone for the free-diffuser offer (2026-12-15); the others keep their g2 file
+NEW_G = ('img/g-00.webp', 'img/g-02.webp', 'img/g-06.webp')
+name = lambda p: os.path.basename(p) if os.path.basename(p).startswith('mc-shoot-') else 'mc-dkr-' + p.replace('img/g-', 'g3-' if p in NEW_G else 'g2-').replace('img/', '').replace('old/', 'o-')
 def sized(p):
     u = B + name(p); f = os.path.basename(p)
     if f.startswith('g-'):   # the gallery: full column width on a phone, about 640 px on a desktop
@@ -44,12 +39,13 @@ def sized(p):
     if f.startswith('ugc-'): return 'src="%s?width=200"' % u
     if f.startswith('pick-'): return 'src="%s?width=160"' % u
     if f.startswith('step'): return 'src="%s?width=300"' % u
+    if f.startswith('cut-'): return 'src="%s?width=360"' % u
     if f in ('hero-frame.webp', 'spaces1.webp', 'goodbye1.webp', 'badge1.webp') or f.startswith('mc-shoot-'):
         return 'src="%s?width=640" srcset="%s?width=400 400w, %s?width=640 640w" sizes="(max-width:860px) 46vw, 560px"' % (u, u, u)
     return 'src="%s"' % u
 for p in pics: body = body.replace('src="%s"' % p, sized(p))
 assert not re.search(r'src="(?:img|old)/', body)
-body = body.replace('<img ', '<img decoding="async" ').replace('<img decoding="async" src="%smc-dkr-g2-00.webp' % B, '<img src="%smc-dkr-g2-00.webp' % B)
+body = body.replace('<img ', '<img decoding="async" ').replace('<img decoding="async" src="%smc-dkr-g3-00.webp' % B, '<img src="%smc-dkr-g3-00.webp' % B)
 json.dump([{'repo': p, 'file': name(p)} for p in pics], open(os.path.join(D, 'files.json'), 'w'), indent=1)
 
 # ---- the styles under #mcr ----
@@ -96,17 +92,17 @@ import subprocess
 def store_json(handle):
     r = subprocess.run(['curl', '-s', '-m', '30', 'https://maisoncroyez.com/products/%s.js' % handle], capture_output=True)
     return json.loads(r.stdout.decode('utf-8'))
-a = re.search(r"  var DIFF=\{[^}]*\},WAS=\{[^}]*\},LIST=[0-9.]+,REFILL=[0-9.]+;", js); assert a, 'the price line moved'
+a = re.search(r"  var DIFFP=[0-9.]+,LIST=[0-9.]+,SUB=[0-9.]+,EVERY=(\d+),PER=(\d+);", js); assert a, 'the price line moved'
 try:
-    kit, scent = store_json(IDS['handles']['kit']), store_json(IDS['handles']['scent'])
+    diff, scent = store_json(IDS['handles']['diffuser']), store_json(IDS['handles']['scent'])
     num = lambda c: ('%.2f' % (c / 100)).rstrip('0').rstrip('.')
-    byid = {v['id']: v for v in kit['variants']}; vs = [byid[IDS['kit'][str(n)]] for n in (1, 2, 3)]
-    sv = scent['variants'][0]; al = [x for x in sv.get('selling_plan_allocations', []) if IDS.get('plans') and x['selling_plan_id'] == IDS['plans']['30']]
-    refill = al[0]['price_adjustments'][-1]['price'] if al else None
-    line = "  var DIFF={%s},WAS={%s},LIST=%s,REFILL=%s;" % (','.join('%d:%s' % (i + 1, num(v['price'])) for i, v in enumerate(vs)), ','.join('%d:%s' % (i + 1, num(v['compare_at_price'] or 0)) for i, v in enumerate(vs)), num(sv['price']), num(refill) if refill is not None else re.search(r'REFILL=([0-9.]+)', a.group(0)).group(1))
+    dv = [v for v in diff['variants'] if v['id'] == IDS['diffuser']][0]; sv = scent['variants'][0]
+    al = [x for x in sv.get('selling_plan_allocations', []) if x['selling_plan_id'] == IDS['plan']]
+    assert al, 'the scent is not on plan %s any more' % IDS['plan']
+    line = "  var DIFFP=%s,LIST=%s,SUB=%s,EVERY=%s,PER=%s;" % (num(dv['price']), num(sv['price']), num(al[0]['price']), a.group(1), a.group(2))
     js = js.replace(a.group(0), line); print('prices from the store:', line.strip())
 except Exception as e:
-    print('WARNING: the store prices could not be read (%s); the build keeps the values in pdp.src.html and the page still reads the store at every view' % e)
+    sys.exit('STOP: the store prices could not be read (%s)' % e)
 
 # ---- the script: the page's own, with the real cart ----
 a = "  $('#cta').addEventListener('click',function(){topUp();say('Preview only. Nothing was added.')});\n"; assert js.count(a) == 1
@@ -114,54 +110,55 @@ js = js.replace(a, "  $('#cta').addEventListener('click',function(){checkout()})
 # round 19: the sticky button only scrolls to step 1 (no cart), so the page's own handler stays as it is
 a = "  render();\n})();"; assert js.count(a) == 1
 CART = r'''
-  /* ---- the store: one kit variant + the picked scents (on the refill plan, or one-time) -> /cart/add.js -> the cart drawer.
-     The free scents come from the automatic discounts "Diffuser kit: N free scent(s)". Lines this page owns are removed
-     first, so the checkout holds exactly what the page shows. No plans yet (CFG.plans = null): step 3 is hidden and the
-     scents go in one-time. ---- */
+  /* ---- the store (new offer, 2026-12-15): the picked scents on the 60-day plan + one diffuser for every PER scents, made
+     free by the automatic discount "FREE DIFFUSER with your scents" (buy 2 scents on subscription, get 1 diffuser, up to
+     3 an order); or one diffuser + one scent, one-time. -> /cart/add.js -> the cart drawer. Lines this page owns, and the
+     old kit's, are removed first, so the checkout holds exactly what the page shows. ---- */
   var CFG=__CFG__;
   var onStore=/(^|\.)maisoncroyez\.com$/.test(location.hostname),busy=false;
   function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json()})}
   function setBusy(v){busy=v;['#cta','#stick-go'].forEach(function(q){var e=$(q);if(e)e.setAttribute('aria-busy',String(v))})}
   function checkout(){
     if(busy)return;topUp();
-    var plan=(CFG.plans&&st.freq>0)?CFG.plans[st.freq]:null,items=[{id:CFG.kit[st.diff],quantity:1}];
-    ORDER.forEach(function(k){if(st.picks[k]>0){var l={id:CFG.scent[k],quantity:st.picks[k]};if(plan)l.selling_plan=plan;items.push(l)}});
+    var once=isOnce(),items=[];
+    ORDER.forEach(function(k){if(st.picks[k]>0){var l={id:CFG.scent[k],quantity:st.picks[k]};if(!once)l.selling_plan=CFG.plan;items.push(l)}});
+    items.push({id:CFG.diffuser,quantity:once?1:st.opt});
     if(!onStore){say('Preview only. Nothing was added.');return}
     setBusy(true);
-    var mine=[CFG.kit[1],CFG.kit[2],CFG.kit[3]].concat(ORDER.map(function(k){return CFG.scent[k]}));
+    var mine=[CFG.diffuser].concat(CFG.old||[],ORDER.map(function(k){return CFG.scent[k]}));
     fetch('/cart.js',{headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(c){
       var u={},n=0;(c.items||[]).forEach(function(l){if(mine.indexOf(l.variant_id)>-1){u[l.key]=0;n++}});
       return n?post('/cart/update.js',{updates:u}):0;
     }).then(function(){return post('/cart/add.js',{items:items})}).then(function(){
-      /* owner 2026-11-30: "Make all the pages go to drawer". The theme's cart drawer reloads and opens with the kit in it.
-         On a theme without that drawer the page goes straight to checkout, as before. The channel pixel sends AddToCart
-         right after /cart/add.js. */
+      /* owner 2026-11-30: "Make all the pages go to drawer". The theme's cart drawer reloads and opens with the order in
+         it. On a theme without that drawer the page goes straight to checkout. The channel pixel sends AddToCart right
+         after /cart/add.js. */
       setTimeout(function(){if(window.MCCart&&window.MCCart.open()){setBusy(false);return}location.href='/checkout'},800);
     }).catch(function(){setBusy(false);say('Something went wrong adding to your cart. Please try again.')});
   }
-  if(!CFG.plans){st.freq=0;var s3=$('#step3');if(s3)s3.hidden=true;
-    $$('.step-h .lab').forEach(function(l){l.textContent=l.textContent.replace('of 3','of 2')});
-    $$('.faq summary').forEach(function(q){if(/subscription/i.test(q.textContent))q.parentNode.hidden=true})}
   window.addEventListener('pageshow',function(e){if(e.persisted)setBusy(false)});
-  /* prices are Shopify's (owner 2026-12-01): at every page view the kit's three variants and one scent are read from the
-     store, matched by variant id, and every price on the page is painted again if anything differs. */
+  /* prices are Shopify's (owner 2026-12-01): at every page view the diffuser and one scent are read from the store and
+     every price on the page is painted again if anything differs. If the plan this page was built with is gone and the
+     scent has exactly one plan, the page takes that one (2026-12-15: a plan replaced in Subi left the old page unable to
+     add to the cart). */
   function sync(){
     if(!onStore||!CFG.handles)return;
     var get=function(h){return fetch('/products/'+h+'.js',{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()})};
-    Promise.all([get(CFG.handles.kit),get(CFG.handles.scent)]).then(function(a){
-      var ch=false,vs=a[0].variants||[];
-      [1,2,3].forEach(function(n){var v=vs.filter(function(x){return x.id===CFG.kit[n]})[0];if(!v)return;var p=v.price/100,w=(v.compare_at_price||0)/100;if(DIFF[n]!==p||WAS[n]!==w){DIFF[n]=p;WAS[n]=w;ch=true}});
+    Promise.all([get(CFG.handles.diffuser),get(CFG.handles.scent)]).then(function(a){
+      var ch=false,dv=(a[0].variants||[]).filter(function(x){return x.id===CFG.diffuser})[0];
+      if(dv){var p=dv.price/100;if(p!==DIFFP){DIFFP=p;ch=true}}
       var sv=(a[1].variants||[])[0];
       if(sv){var l=sv.price/100;if(l!==LIST){LIST=l;ch=true}
-        var al=(sv.selling_plan_allocations||[]).filter(function(x){return CFG.plans&&x.selling_plan_id===CFG.plans[30]})[0];
-        if(al&&al.price_adjustments&&al.price_adjustments.length){var rf=al.price_adjustments[al.price_adjustments.length-1].price/100;if(rf!==REFILL){REFILL=rf;ch=true}}}
+        var all=sv.selling_plan_allocations||[],al=all.filter(function(x){return x.selling_plan_id===CFG.plan})[0];
+        if(!al&&all.length===1){al=all[0];CFG.plan=al.selling_plan_id}
+        if(al){var sp=al.price/100;if(sp!==SUB){SUB=sp;ch=true}}}
       if(ch)render();
     }).catch(function(){});
   }
   sync();
   render();
 })();'''
-js = js.replace(a, CART.replace('__CFG__', json.dumps({'kit': IDS['kit'], 'scent': IDS['scent'], 'plans': IDS.get('plans'), 'handles': IDS.get('handles')}, separators=(',', ':'))))
+js = js.replace(a, CART.replace('__CFG__', json.dumps({'diffuser': IDS['diffuser'], 'scent': IDS['scent'], 'plan': IDS['plan'], 'old': IDS['old'], 'handles': IDS['handles']}, separators=(',', ':'))))
 S = lambda s: '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('</script>', '<\\/script>') + '"'
 # The page body carries the top bar and the main picture as plain HTML (so the largest picture does not wait for this
 # file); this file brings the rest of the page and moves that same <img> into its place in the gallery.
@@ -173,9 +170,9 @@ open(os.path.join(D, 'mc-dkr-app.js'), 'w', encoding='utf-8').write(app)
 
 # ---- the page body ----
 HOLD = open(os.path.join(D, 'third-party-hold.html'), encoding='utf-8').read()   # the kits page's own, proven there: holds Clarity, Klaviyo, Postscript, Gorgias, the Subi SDK and the Meta pixel library until the first touch or a timeout
-G0 = B + 'mc-dkr-g2-00.webp'
+G0 = B + 'mc-dkr-g3-00.webp'
 bar = re.search(r'<div class="bar">.*?</div>', body, re.S).group(0)
-hero = re.search(r'<img [^>]*mc-dkr-g2-00\.webp[^>]*>', body).group(0).replace('<img ', '<img id="mcr-hero" ', 1)
+hero = re.search(r'<img [^>]*mc-dkr-g3-00\.webp[^>]*>', body).group(0).replace('<img ', '<img id="mcr-hero" ', 1)
 page = ('<style>.shopify-section--main-page .page > h1.h1.text-center{display:none}.shopify-section--main-page,.shopify-section--main-page .container,.shopify-section--main-page .page-spacer,.shopify-section--main-page .page,.shopify-section--main-page .prose{margin-top:0 !important;padding-top:0 !important;border-top:0 !important;margin-bottom:0 !important;padding-bottom:0 !important}'
         '.shopify-section--announcement-bar,.announcement-bar{display:none !important}#mcr{width:100vw;margin-left:calc(50% - 50vw);overflow-x:clip;background:#F9F6EE}</style>\n'
         '<link rel="preload" as="image" fetchpriority="high" href="@G@?width=900" imagesrcset="@G@?width=600 600w, @G@?width=900 900w, @G@?width=1400 1400w" imagesizes="(max-width:860px) 100vw, 640px">\n'

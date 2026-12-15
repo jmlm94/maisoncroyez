@@ -559,3 +559,13 @@ selector right next to the title like in that right corner to save even more spa
   so the phone tile is 225 px (was 232) and rating-to-button on a phone 2,044 px (was 2,072).
 - Tried on paper and rejected for the phone: one tile per row with the selector beside the name (about 933 px for the
   seven scents against 918 px now) and the selector beside "Honey Floral / 100 ml" (it leaves that text 49 px).
+
+Round 30 (2026-12-15), PREVIEW ONLY: "add comment changes" (two comments of 19:24, not sent to Claude, so they stay open
+on the page).
+- Kit tiles, his words: "Don't show prices here, just the FREE and include Requires two (2) scents. Same for the others
+  please. And put SAVE cost of diffuser x amount of diffusers." Each tile now reads: FREE / "Requires two (2) scents"
+  (four (4), six (6)) / "SAVE $69.95" ($139.90, $209.85 = DIFFP x diffusers). No price on the tiles; what the buyer
+  pays is on the button, in the sticky bar and in the scent step. The one-time row keeps its $109.90.
+- Scent step, "include the scent costs please": the line under the title reads "100 ml a bottle, $39.95 each. 4 scents:
+  $159.80." (follows the kit picked) and every scent tile shows "100 ml | $39.95".
+- The three kit tiles are 258 px tall on a phone (239 before: the "Requires" line wraps to two lines).

@@ -706,13 +706,15 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .cardb .cut img{width:100%;height:100%;object-fit:contain}
 #diffs .cardb{display:flex;flex-direction:column;text-align:center;align-items:center}
 #diffs .cardb .free{margin:3px 0 4px}
-#diffs .cardb .p{margin-top:2px;font-size:20px}
-#diffs .cardb .was{display:block;margin:1px 0 0;font-size:13px}
+#diffs .cardb .p{margin-top:3px;font-size:24px;line-height:1;color:var(--ink)}
+#diffs .cardb .free{color:var(--night);font-weight:600;font-size:13px;line-height:1.25}
+#diffs .cardb .sv{margin:2px 0 8px;background:var(--night);color:var(--cream);font-size:11px;padding:6px 8px}
 #once{width:100%;margin-top:8px;grid-template-columns:34px minmax(0,1fr) auto;align-items:center}
 #once>span>span{color:var(--night)}
 #once .thumb{display:block;width:34px;height:44px}
 #once .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 #scent-step{scroll-margin-top:16px}
+.row .tx .ml i{font-style:normal}
 /* the black strip under the carousel */
 .gstrip{margin:0;background:var(--night);color:var(--cream);padding:13px 16px;font:500 15.5px/1.3 var(--f);text-align:center}
 .gstrip b{font-weight:700;letter-spacing:.01em}
@@ -730,7 +732,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .pre .def{margin:-2px 0 10px}
 .pre #diffs .cardb{padding:16px 8px 10px}
 .pre #diffs .cut{height:70px;margin-bottom:5px}
-.pre #diffs .free{margin:2px 0}
+.pre #diffs .free{margin:5px 0 6px}
 .pre #diffs .cov{padding-top:6px}
 .pre #once{margin-top:6px;padding:10px 12px}
 .pre .incl3{margin-top:10px;gap:4px}
@@ -1021,8 +1023,9 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
 @media (max-width:400px){
 .smini>.sm>div:last-child span:is(.pre *){font-size:calc(10px * .92)}
 }
-#diffs .cardb .p:is(.pre *){font-size:calc(20px * .92)}
-#diffs .cardb .was:is(.pre *){font-size:calc(13px * .92)}
+#diffs .cardb .p:is(.pre *){font-size:calc(24px * .92)}
+#diffs .cardb .free:is(.pre *){font-size:calc(13px * .92)}
+#diffs .cardb .sv:is(.pre *){font-size:calc(11px * .92)}
 .gstrip:is(.pre *){font-size:calc(15.5px * .92)}
 /* PRE-END */
 </style>
@@ -1085,9 +1088,9 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
       <div class="step-h" id="step1"><span class="lab">Step 1 of 2</span><h2 class="hd">Choose your kit and get your diffuser FREE:</h2></div>
       <p class="def"><b>2 scents for each diffuser, every 60 days, at <span data-pr="list">$39.95</span> a scent.</b></p>
       <div class="cards" id="diffs">
-        <button class="cardb" type="button" data-o="1" aria-pressed="false"><span class="cut"><img src="img/cut-one.webp" alt="" width="750" height="900"></span><b>1 diffuser</b><span class="free">FREE with 2 scents</span><span class="p">$79.90<span class="was">$149.85</span></span><span class="cov"><b>600 sq ft</b><small>coverage</small></span></button>
-        <button class="cardb" type="button" data-o="2" aria-pressed="true"><span class="tag">Most popular</span><span class="cut"><img src="img/cut-two.webp" alt="" width="750" height="900"></span><b>2 diffusers</b><span class="free">FREE with 4 scents</span><span class="p">$159.80<span class="was">$299.70</span></span><span class="cov"><b>1,200 sq ft</b><small>coverage</small></span></button>
-        <button class="cardb" type="button" data-o="3" aria-pressed="false"><span class="tag">Whole home</span><span class="cut"><img src="img/cut-three.webp" alt="" width="750" height="900"></span><b>3 diffusers</b><span class="free">FREE with 6 scents</span><span class="p">$239.70<span class="was">$449.55</span></span><span class="cov"><b>1,800 sq ft</b><small>coverage</small></span></button>
+        <button class="cardb" type="button" data-o="1" aria-pressed="false"><span class="cut"><img src="img/cut-one.webp" alt="" width="750" height="900"></span><b>1 diffuser</b><span class="p">FREE</span><span class="free">Requires two (2) scents</span><span class="sv">SAVE $69.95</span><span class="cov"><b>600 sq ft</b><small>coverage</small></span></button>
+        <button class="cardb" type="button" data-o="2" aria-pressed="true"><span class="tag">Most popular</span><span class="cut"><img src="img/cut-two.webp" alt="" width="750" height="900"></span><b>2 diffusers</b><span class="p">FREE</span><span class="free">Requires four (4) scents</span><span class="sv">SAVE $139.90</span><span class="cov"><b>1,200 sq ft</b><small>coverage</small></span></button>
+        <button class="cardb" type="button" data-o="3" aria-pressed="false"><span class="tag">Whole home</span><span class="cut"><img src="img/cut-three.webp" alt="" width="750" height="900"></span><b>3 diffusers</b><span class="p">FREE</span><span class="free">Requires six (6) scents</span><span class="sv">SAVE $209.85</span><span class="cov"><b>1,800 sq ft</b><small>coverage</small></span></button>
       </div>
       <button class="plan" type="button" id="once" data-o="once" aria-pressed="false"><span class="thumb"><img src="img/cut-one.webp" alt="" width="750" height="900"></span><span><b>One-time purchase</b><span>1 Diffuser + 1 Scent. No subscription required.</span></span><span class="amt" id="amt-once">$109.90</span></button>
       <ul class="incl3" id="incl"><li>{{i:check}}<span>Your scents come every 60 days. We email you before every charge.</span></li><li>{{i:check}}<span>Skip a delivery or swap scents any time.</span></li><li>{{i:check}}<span id="keep">Cancel anytime. Before 60 days you send your kit back, after 60 days it’s all yours.</span></li></ul>
@@ -1095,15 +1098,15 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
 
     <div class="step" id="scent-step">
       <div class="step-h"><span class="lab">Step 2 of 2</span><h2 class="hd" id="s2-h">Pick your 4 scents.</h2><span class="count" id="count">0 of 4 picked</span></div>
-      <p class="def"><b>Scent oil for your diffuser.</b> 100 ml a bottle.</p>
+      <p class="def"><b>Scent oil for your diffuser.</b> 100 ml a bottle, <span data-pr="list">$39.95</span> each. <b id="s-cost">4 scents: $159.80.</b></p>
       <div class="rows" id="scents">
-        <div class="row" data-k="golden"><div class="ph"><img src="old/pick-golden.webp" alt="Golden Blossom Harmony" loading="lazy" width="400" height="400"></div><div class="tx"><b>Golden Blossom Harmony</b><span>Honey Floral</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Golden Blossom Harmony">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Golden Blossom Harmony">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Fresh flowers and a little honey. Like walking into a florist.</span><span><i>Notes</i>Buttercup, honeysuckle &amp; sunflower.</span></p></div>
-        <div class="row" data-k="honey"><div class="ph"><img src="old/pick-honey.webp" alt="Honey Nectar" loading="lazy" width="400" height="400"></div><div class="tx"><b>Honey Nectar</b><span>Milk &amp; Honey</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Honey Nectar">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Honey Nectar">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Warm milk and honey. Like a café on a slow morning.</span><span><i>Notes</i>Ginger milk, white birch &amp; eucalyptus honey.</span></p></div>
-        <div class="row" data-k="crisp"><div class="ph"><img src="old/pick-crisp.webp" alt="Crisp Citrus Scape" loading="lazy" width="400" height="400"></div><div class="tx"><b>Crisp Citrus Scape</b><span>Fresh Citrus</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Crisp Citrus Scape">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Crisp Citrus Scape">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Fresh citrus peel and green leaves. Like a clean hotel lobby.</span><span><i>Notes</i>Yuzu leaf, green mandarin &amp; cypress.</span></p></div>
-        <div class="row" data-k="euphoric"><div class="ph"><img src="old/pick-euphoric.webp" alt="Euphoric Bloom" loading="lazy" width="400" height="400"></div><div class="tx"><b>Euphoric Bloom</b><span>Peach &amp; Tea</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Euphoric Bloom">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Euphoric Bloom">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>White peach and jasmine tea. Fruity and bright, never sugary.</span><span><i>Notes</i>Jasmine tea, white peach &amp; sandalwood crème.</span></p></div>
-        <div class="row" data-k="wildwood"><div class="ph"><img src="old/pick-wildwood.webp" alt="Wildwood Mystique" loading="lazy" width="400" height="400"></div><div class="tx"><b>Wildwood Mystique</b><span>Pine Forest</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Wildwood Mystique">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Wildwood Mystique">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Pine and juniper. Like a walk in the woods after rain.</span><span><i>Notes</i>Huckleberry, wild juniper &amp; mountain fern.</span></p></div>
-        <div class="row" data-k="chilled"><div class="ph"><img src="old/pick-chilled.webp" alt="Chilled Citrus" loading="lazy" width="400" height="400"></div><div class="tx"><b>Chilled Citrus</b><span>Lavender</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Chilled Citrus">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Chilled Citrus">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Lavender and eucalyptus. Like a day spa.</span><span><i>Notes</i>Chilled lavender, eucalyptus &amp; white citrus.</span></p></div>
-        <div class="row" data-k="midnight"><div class="ph"><img src="old/pick-midnight.webp" alt="Midnight Sensation" loading="lazy" width="400" height="400"></div><div class="tx"><b>Midnight Sensation</b><span>Floral Musk</span><span class="ml">100 ml</span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Midnight Sensation">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Midnight Sensation">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>White flowers and soft musk. Like perfume on warm skin.</span><span><i>Notes</i>Moonflower, night lily &amp; skin musk.</span></p></div>
+        <div class="row" data-k="golden"><div class="ph"><img src="old/pick-golden.webp" alt="Golden Blossom Harmony" loading="lazy" width="400" height="400"></div><div class="tx"><b>Golden Blossom Harmony</b><span>Honey Floral</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Golden Blossom Harmony">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Golden Blossom Harmony">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Fresh flowers and a little honey. Like walking into a florist.</span><span><i>Notes</i>Buttercup, honeysuckle &amp; sunflower.</span></p></div>
+        <div class="row" data-k="honey"><div class="ph"><img src="old/pick-honey.webp" alt="Honey Nectar" loading="lazy" width="400" height="400"></div><div class="tx"><b>Honey Nectar</b><span>Milk &amp; Honey</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Honey Nectar">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Honey Nectar">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Warm milk and honey. Like a café on a slow morning.</span><span><i>Notes</i>Ginger milk, white birch &amp; eucalyptus honey.</span></p></div>
+        <div class="row" data-k="crisp"><div class="ph"><img src="old/pick-crisp.webp" alt="Crisp Citrus Scape" loading="lazy" width="400" height="400"></div><div class="tx"><b>Crisp Citrus Scape</b><span>Fresh Citrus</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Crisp Citrus Scape">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Crisp Citrus Scape">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Fresh citrus peel and green leaves. Like a clean hotel lobby.</span><span><i>Notes</i>Yuzu leaf, green mandarin &amp; cypress.</span></p></div>
+        <div class="row" data-k="euphoric"><div class="ph"><img src="old/pick-euphoric.webp" alt="Euphoric Bloom" loading="lazy" width="400" height="400"></div><div class="tx"><b>Euphoric Bloom</b><span>Peach &amp; Tea</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Euphoric Bloom">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Euphoric Bloom">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>White peach and jasmine tea. Fruity and bright, never sugary.</span><span><i>Notes</i>Jasmine tea, white peach &amp; sandalwood crème.</span></p></div>
+        <div class="row" data-k="wildwood"><div class="ph"><img src="old/pick-wildwood.webp" alt="Wildwood Mystique" loading="lazy" width="400" height="400"></div><div class="tx"><b>Wildwood Mystique</b><span>Pine Forest</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Wildwood Mystique">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Wildwood Mystique">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Pine and juniper. Like a walk in the woods after rain.</span><span><i>Notes</i>Huckleberry, wild juniper &amp; mountain fern.</span></p></div>
+        <div class="row" data-k="chilled"><div class="ph"><img src="old/pick-chilled.webp" alt="Chilled Citrus" loading="lazy" width="400" height="400"></div><div class="tx"><b>Chilled Citrus</b><span>Lavender</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Chilled Citrus">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Chilled Citrus">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>Lavender and eucalyptus. Like a day spa.</span><span><i>Notes</i>Chilled lavender, eucalyptus &amp; white citrus.</span></p></div>
+        <div class="row" data-k="midnight"><div class="ph"><img src="old/pick-midnight.webp" alt="Midnight Sensation" loading="lazy" width="400" height="400"></div><div class="tx"><b>Midnight Sensation</b><span>Floral Musk</span><span class="ml">100 ml | <i data-pr="list">$39.95</i></span></div><div class="stepper"><button type="button" class="dec" aria-label="One less Midnight Sensation">{{i:minus}}</button><output>0</output><button type="button" class="inc" aria-label="One more Midnight Sensation">{{i:plus}}</button></div><p class="more"><span><i>Smells like</i>White flowers and soft musk. Like perfume on warm skin.</span><span><i>Notes</i>Moonflower, night lily &amp; skin musk.</span></p></div>
         <button class="each1" type="button" id="each1"><span id="each1-t">Can’t decide? Take our best sellers.</span> {{i:arrow-right}}</button>
       </div>
     </div>
@@ -1271,6 +1274,7 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
   var ORDER=['golden','crisp','chilled','honey','euphoric','wildwood','midnight'];
   var NAME={golden:'Golden Blossom Harmony',crisp:'Crisp Citrus Scape',chilled:'Chilled Citrus',honey:'Honey Nectar',euphoric:'Euphoric Bloom',wildwood:'Wildwood Mystique',midnight:'Midnight Sensation'};
   var AUTO=['midnight','golden','euphoric']; /* the three best sellers by bottles sold (store orders, 2026-11-27); Midnight Sensation first */
+  var WORD={2:'two',4:'four',6:'six'};
   var st={opt:2,picks:{}}; /* opt: 1, 2 or 3 diffusers on the plan, or 'once' */
   ORDER.forEach(function(k){st.picks[k]=0});
   var $=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
@@ -1287,13 +1291,13 @@ h1.hd:is(.pre *){font-size:calc(23px * .92)}
   function render(){
     var once=isOnce(),d=once?1:st.opt,nd=need(),n=count(),left=nd-n,total=price(st.opt);
     $$('#diffs .cardb').forEach(function(b){var k=+b.dataset.o;b.setAttribute('aria-pressed',String(st.opt===k));
-      b.querySelector('.free').textContent='FREE with '+pl(k*PER,'scent');
-      b.querySelector('.p').innerHTML=money(price(k))+'<span class="was">'+money(worth(k))+'</span>'
+      b.querySelector('.free').textContent='Requires '+(WORD[k*PER]||k*PER)+' ('+k*PER+') scents';
+      b.querySelector('.sv').textContent='SAVE '+money(k*DIFFP);
     });
     $('#once').setAttribute('aria-pressed',String(once));$('#amt-once').textContent=money(price('once'));
     $('#incl').hidden=once;
     $$('[data-pr]').forEach(function(e){var k=e.getAttribute('data-pr');e.textContent=money(k==='diff'?DIFFP:k==='once'?price('once'):LIST)});
-    $('#s2-h').textContent='Pick your '+(nd>1?nd+' scents.':'scent.');
+    $('#s2-h').textContent='Pick your '+(nd>1?nd+' scents.':'scent.');$('#s-cost').textContent=pl(nd,'scent')+': '+money(nd*LIST)+'.';
     var c=$('#count');c.textContent=n+' of '+nd+' picked';c.className='count'+(left===0?' ok':'');
     $$('#scents .row').forEach(function(r){var k=r.dataset.k;r.querySelector('output').textContent=st.picks[k];r.querySelector('.dec').disabled=st.picks[k]===0;r.querySelector('.inc').disabled=left<=0});
     var au=isAuto();$('#each1').disabled=au;$('#each1').classList.toggle('done',au);$('#each1-t').textContent=au?(nd>1?'Best sellers picked.':'Best seller picked.'):(nd>1?'Can’t decide? Take our best sellers.':'Can’t decide? Take our best seller.');

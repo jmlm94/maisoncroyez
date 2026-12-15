@@ -296,3 +296,9 @@ language, emojis, board scope, where it goes live first, decision makers and dea
   list; he added it again himself and it now reads the Maison store: get-shop-info = "Maison Croyez", maisoncroyez.com.
   Only that read was made. The rule stands: confirm the store name before any write, and create or deploy nothing on
   Shopify until he says so. Triple Whale and Klaviyo were not rechecked (last seen on Carbinox).
+
+## 2026-12-15: the board as a PDF (owner: "Hand me the brand book pdf please")
+board/Maison-Croyez-Brand-Board.pdf: the published board (v1.2, board/maison-brand-board.html) printed with Chromium at
+1440 px wide, one page per part (cover with the "what changed" strip, 01 brand, 02 logo, 03 color, 04 type, 05 imagery,
+06 icons, 07 UI with the footer), 8 pages, 5.4 MB. The pictures were re-saved as JPEG (1600 px, quality 86) for the PDF
+only, because Chromium embeds WebP uncompressed (the first try was 43 MB). Rebuild it after any change to the board.

@@ -573,3 +573,15 @@ on the page).
 Round 31 (2026-12-15), PREVIEW ONLY: QA against the new offer, lp-factory/qa/2026-12-15/REPORT.md. Two wordings fixed
 ("Prefer no subscription?", the one-time cost line in step 2). Four open decisions and the list of what is wrong outside
 the page are in the report.
+
+Round 32 (2026-12-15), PREVIEW ONLY: his answers to the QA. "1. NP, still say they last 15+ days. 2. well if they do it
+before 30 days we can give them full refund but if its between 30 and 60, they need to return and we just cancel.
+3. Yes ok. 4. It's free anyway, shut oup. 5. fix drawer too, drop 2 and 3 AND update refund policy. Just keep this in
+mind when i connect you to shopify."
+- "When am I charged?" and the subscription FAQ now carry the rule in three parts: first 30 days = everything back, full
+  refund; day 31 to 60 = return label, everything back, plan cancelled, no refund; after 60 days = theirs, cancelled at
+  once. His short line under the options is unchanged.
+- Nothing else changed on the page (1, 3 and 4 stay as they are).
+- The drawer fix and the refund policy wait for the store connection: store/WHEN-SHOPIFY-IS-CONNECTED.md (the to-do,
+  with three contradictions found between the CURRENT refund policy and the kits page) and
+  store/refund-policy-draft.md (the wording, not on the store).

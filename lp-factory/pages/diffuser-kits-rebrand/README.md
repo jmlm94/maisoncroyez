@@ -548,3 +548,14 @@ and margin". One block of tighter gaps before the PRE block in the stylesheet (s
 bullets, both steps, tiles, one-time row, list, scent tiles, the button's top margin). No type size or tap target
 changed. On a 390 px phone the distance from the rating to the button went from 2,330 to 2,072 px (258 px, 11%); the
 three kit tiles 263 to 239 px, the scent tiles 261 to 232 px. Checked: tiles equal, no overflow, no script errors.
+
+Round 29 (2026-12-15), PREVIEW ONLY: with a picture of a scent tile about 300 px wide, "can't you put the quantity
+selector right next to the title like in that right corner to save even more space?"
+- Done where the tile has room: a container query on the info column (590 px or more, so two tiles of about 290 px:
+  tablets and the artifact's side pane he was looking at). There the - 0 + sits to the right of the name and the tile
+  is 127 px tall instead of about 170.
+- NOT on a phone (tile 176 px) or a 1280 px+ desktop (tile 240 px, the page is capped at 1240): the - 0 + needs 99 px,
+  which would leave the name 59 px or less. There it stays under the name. A leftover 7 px above "Smells like" is gone,
+  so the phone tile is 225 px (was 232) and rating-to-button on a phone 2,044 px (was 2,072).
+- Tried on paper and rejected for the phone: one tile per row with the selector beside the name (about 933 px for the
+  seven scents against 918 px now) and the selector beside "Honey Floral / 100 ml" (it leaves that text 49 px).

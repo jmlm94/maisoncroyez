@@ -55,3 +55,20 @@ Read only, nothing written. What the store has today:
   launch: refund-policy-with-free-diffuser.html (the live text plus his rule as one new section before the warranty;
   my 14-day charge line is NOT in it). Not published now: scent pages already sell a 60-day plan, so the section would
   promise a free diffuser that no page gives yet.
+
+## 2026-12-15, evening: "Changes on Subi are done, check. Change the prices on Shopify for the diffusers too"
+- Subi: the group "04/10 Sub for Offer #2 and #3" (5188911213, seven scents) now has ONE plan: 7883882605, renamed
+  "Every 60 days" (60 days, 0% off, so $39.95 every time). It is the id that used to be the 90-day plan. Plans
+  7883817069 (30) and 7883849837 (60) no longer exist.
+- Price: "Maison Croyez — Home Scent Diffuser" (8153621921901, variant 45450822778989) changed from $89.95 to $69.95 by
+  me, at his request. Nothing else repriced (Diffuser Special Bundles 7936904855661 and the kit product 15507003506797
+  are as they were).
+- BROKEN LIVE since his Subi edit: pages that still send the deleted plan ids. Real-cart test on /pages/diffuser-kits-2:
+  30-day (the default) and 60-day choices answer 422 "Cannot apply selling plan to variant" (the page says "Something
+  went wrong adding to your cart"); the 90-day choice adds on the new 60-day plan at $128.95 instead of $89; one-time
+  works. Same ids and a 30-day default in the live scripts of /pages/supply (sp10), /pages/diffuser-kits (dk13) and
+  /pages/living-room-bedroom-bundle (lb6); those three were not cart-tested.
+- Traffic, last 7 days (ShopifyQL, landing page): /pages/diffuser-kits 10 sessions; the other three under 8.
+- Bath soak plan 8146026605 is intact.
+- New-offer cart, as the store now stands: scents on plan 7883882605 + diffuser variant 45450822778989 ($69.95). Still
+  missing: the discount that makes the diffuser free with two scents on the plan. Not created; waiting for his go.

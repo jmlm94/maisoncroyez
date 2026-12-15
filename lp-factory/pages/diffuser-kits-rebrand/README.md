@@ -542,3 +542,9 @@ threads stay open on the page):
   label, they send everything back and we cancel; after 60 days we cancel right away, no questions asked.
 - One-time purchase: $69.95 a diffuser + $39.95 a scent = $109.90 (DIFFP=69.95). The struck values on the tiles follow:
   $149.85 / $299.70 / $449.55.
+
+Round 28 (2026-12-15), PREVIEW ONLY: "adjust the above the add to cart to save on spacing ... in generla reduce padding
+and margin". One block of tighter gaps before the PRE block in the stylesheet (strip, rating, product line, photo row,
+bullets, both steps, tiles, one-time row, list, scent tiles, the button's top margin). No type size or tap target
+changed. On a 390 px phone the distance from the rating to the button went from 2,330 to 2,072 px (258 px, 11%); the
+three kit tiles 263 to 239 px, the scent tiles 261 to 232 px. Checked: tiles equal, no overflow, no script errors.

@@ -569,3 +569,7 @@ on the page).
 - Scent step, "include the scent costs please": the line under the title reads "100 ml a bottle, $39.95 each. 4 scents:
   $159.80." (follows the kit picked) and every scent tile shows "100 ml | $39.95".
 - The three kit tiles are 258 px tall on a phone (239 before: the "Requires" line wraps to two lines).
+
+Round 31 (2026-12-15), PREVIEW ONLY: QA against the new offer, lp-factory/qa/2026-12-15/REPORT.md. Two wordings fixed
+("Prefer no subscription?", the one-time cost line in step 2). Four open decisions and the list of what is wrong outside
+the page are in the report.

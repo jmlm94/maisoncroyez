@@ -72,3 +72,31 @@ Read only, nothing written. What the store has today:
 - Bath soak plan 8146026605 is intact.
 - New-offer cart, as the store now stands: scents on plan 7883882605 + diffuser variant 45450822778989 ($69.95). Still
   missing: the discount that makes the diffuser free with two scents on the plan. Not created; waiting for his go.
+
+## 2026-12-15, 20:2x–20:45 UTC: NEW OFFER LIVE ("Yes, do it all and deploy")
+- Discount: DiscountAutomaticNode 1554132107373 "FREE DIFFUSER with your scents": buy 2 of the seven scent products on
+  subscription (isSubscription true, isOneTimePurchase false), get 1 x diffuser variant 45450822778989 100% off,
+  usesPerOrderLimit 3, combines with product / order / shipping discounts, active from 2026-12-15. TRAP (see
+  pages/diffuser-kits/README.md): any later update of customerBuys must send both flags again.
+- Real carts on the live store (qa/2026-12-15/cart-totals.py): 2 scents + 1 diffuser $79.90; 4 + 2 $159.80; 6 + 3
+  $239.70; one-time 1 scent + 1 diffuser $109.90, no discount.
+- Page: store build dkr24-3837d2ac from commit 834f68ba (css GenericFile 47043376742509, js 47043376775277, six new
+  MediaImages 47657993601133…47657993764973: mc-dkr-g3-00/02/06.webp, mc-dkr-cut-one/two/three.webp), pageUpdate
+  163782164589 at 20:37:02Z. The HOLD file and guard are gone. ids.json now holds the diffuser, the plan and the discount.
+  The store minifies files it serves from /cdn/shop/files, so a byte comparison with the built file never matches;
+  check for a string instead.
+- Tested before the switch inside the real theme with the built files swapped in by the browser
+  (qa/2026-12-15/pre-deploy-in-theme.js): 2 diffusers -> cart $159.80, the LIVE drawer opens and reads: diffuser line
+  FREE (was $139.90), scent lines "Refills every 60 days, $39.95", subtotal $299.70 -> $159.80, "Then $159.80 every 60
+  days for your refills. Cancel any time." So the live drawer needs no change for this offer: its old free-scent texts
+  only show for the old kit product, which no page sells now. No theme copy was made.
+- After the switch: the live page serves dkr24, the nine gallery pictures and three cut-outs load, option 1 reads
+  $79.90 everywhere. The click-to-cart on the deployed page could not be repeated: the store's bot check answered 429
+  to this session's cart and page requests from then on. Not worked around.
+- Redirects: pages supply (163021881453), diffuser-kits (161846919277) and living-room-bedroom-bundle (161848623213)
+  unpublished; /pages/supply and /pages/living-room-bedroom-bundle -> /pages/diffuser-kits-2 created (619294687341,
+  619294720109); /pages/diffuser-kits already had one (616441020525). All three answer 301.
+- Refund policy: NOT changed. shopPolicyUpdate was refused ("Required access: write_legal_policies"). The owner has to
+  paste the section himself: Settings > Policies. Text in refund-policy-with-free-diffuser.html.
+- Left as they were: the old kit product 15507003506797 and the four "FREE SCENT(S)" discounts; Diffuser Special
+  Bundles prices; the 12 diffuser ads (nine still say a scent is free).

@@ -30,6 +30,25 @@ cut(r'<div class="w"><header class="hdr">.*?</header></div>\s*')
 cut(r'<footer>.*?</footer>\s*')
 assert '#mc-two' not in body and 'Proposal' not in body, 'preview chrome left'
 
+# ---- prices: Shopify's, never typed in (owner 2026-12-01). Every <span data-pr="scent|diff|once"> is written from the
+# store's product data at build time, and painted again at every page view by the small script added to the app file.
+import subprocess
+SCENT_H, DIFF_H = 'golden-blossom-harmony-for-love-100ml', 'maison-croyez-home-scent-diffuser'
+def store_price(handle):
+    r = subprocess.run(['curl', '-s', '-m', '30', 'https://maisoncroyez.com/products/%s.js' % handle], capture_output=True)
+    return json.loads(r.stdout.decode('utf-8'))['variants'][0]['price']
+try: SC, DF = store_price(SCENT_H), store_price(DIFF_H)
+except Exception as e: sys.exit('STOP: the store prices could not be read (%s)' % e)
+money = lambda c: '$' + ('%.2f' % (c / 100)).rstrip('0').rstrip('.') if c % 100 == 0 else '$%.2f' % (c / 100)
+for k, v in (('scent', SC), ('diff', DF), ('once', SC + DF)):
+    body = re.sub(r'(<span data-pr="%s">)[^<]*(</span>)' % k, lambda m: m.group(1) + money(v) + m.group(2), body)
+print('prices from the store: scent', money(SC), '| diffuser', money(DF), '| one-time', money(SC + DF))
+SYNC = ('(function(){if(!/(^|\\.)maisoncroyez\\.com$/.test(location.hostname))return;'
+        'var g=function(h){return fetch("/products/"+h+".js",{headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0;return r.json()})},'
+        'm=function(c){var v=c/100;return "$"+(v%%1?v.toFixed(2):v)};'
+        'Promise.all([g("%s"),g("%s")]).then(function(a){var s=a[0].variants[0].price,d=a[1].variants[0].price;'
+        '[].forEach.call(document.querySelectorAll("#mch [data-pr]"),function(e){var k=e.getAttribute("data-pr");e.textContent=m(k==="scent"?s:k==="once"?s+d:d)})}).catch(function(){})})();\n') % (SCENT_H, DIFF_H)
+
 # ---- pictures and video: the ones the kits page already put in Files keep that name, the rest are mc-home-* ----
 KD = os.path.join(D, '..', '..', 'diffuser-kits-rebrand')
 md5 = lambda p: hashlib.md5(open(p, 'rb').read()).hexdigest()
@@ -107,7 +126,7 @@ first, rest = body[:cutat], body[cutat:-len('</main>')]
 assert first.count('<main>') == 1 and '<div class="hero">' in first and '</main>' not in rest
 S = lambda t: '"' + t.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('</script>', '<\\/script>') + '"'
 app = ('/* built by store/build-deploy.py; do not edit by hand */\n(function(){\nvar slot=document.getElementById("mch-rest");if(!slot)return;\n'
-       'slot.insertAdjacentHTML("beforebegin",' + S(rest.strip()) + ');slot.parentNode.removeChild(slot);\n})();\n' + js.strip() + '\n')
+       'slot.insertAdjacentHTML("beforebegin",' + S(rest.strip()) + ');slot.parentNode.removeChild(slot);\n})();\n' + js.strip() + '\n' + SYNC)
 open(os.path.join(D, 'mc-home-app.js'), 'w', encoding='utf-8').write(app)
 # ---- the page body ----
 HOLD = open(os.path.join(KD, 'store', 'third-party-hold.html'), encoding='utf-8').read()

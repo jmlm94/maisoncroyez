@@ -525,3 +525,20 @@ yours."
   who pays the return; the page promises neither.
 - Checked in the built preview at 390 and 1280 px: the four options (button, scent count, sticky bar), trimming, best
   sellers, tiles equal height, no overflow, no script errors, nothing left about free scents or refill prices.
+
+Round 27 (2026-12-15), PREVIEW ONLY: "Add comment changes. If they cancel before 60 days, return label is sent, they
+return everything, we cancel subscription. if it's after 60 days, we cancel right away no questions aesked. Let's do
+$69.95 + $39.95 really for the one time purchase". His eight comments on the artifact (none sent to Claude, so the
+threads stay open on the page):
+- Top strip: "Your diffusers are completely FREE when you select your first scents!"
+- Strip under the carousel: plain text, not a button, edge to edge, square corners.
+- "every 60 days" removed from the three tiles (it stays in the line above them and in the list below).
+- One-time row: "1 Diffuser + 1 Scent. No subscription required." in black.
+- "One bottle lasts 15 to 21 days on the everyday setting." deleted under "Pick your scents".
+- Scent tiles: "Notes" sits 5 px under "Smells like" (they were two shared grid rows, so a shorter text left a gap).
+  The tiles stay the same height; the spare room is now at the bottom of the shorter ones.
+- Cancel line, his wording: "Cancel anytime. Before 60 days you send your kit back, after 60 days it's all yours."
+  The full rule from the chat is in "When am I charged?" and the subscription FAQ: before 60 days we send a return
+  label, they send everything back and we cancel; after 60 days we cancel right away, no questions asked.
+- One-time purchase: $69.95 a diffuser + $39.95 a scent = $109.90 (DIFFP=69.95). The struck values on the tiles follow:
+  $149.85 / $299.70 / $449.55.

@@ -591,3 +591,5 @@ the gallery". The black strip under the gallery now reads "FREE diffuser with yo
 days"). Store build dkr25-598fdb66 from commit 69a8f08a: js GenericFile 47043376775277 updated, css unchanged, Page
 163782164589 body updated. Checked live at phone size: one line, no errors, button still $159.80 (screenshot in
 lp-factory/qa/2026-12-15/). The line is the owner's wording; told him it has to come off or change when "today" ends.
+Round 31b: owner "Add the . pls." The strip now ends with a period: "FREE diffuser with your scents, only for today."
+Store build dkr26-baa7cfb9 from commit 5ad03fd8 (js file and page body). Checked live at phone size, one line.

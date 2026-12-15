@@ -50,12 +50,12 @@ json.dump([{'repo': p, 'file': name(p)} for p in pics], open(os.path.join(D, 'fi
 
 # ---- the styles under #mcr ----
 css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-css = re.sub(r'\}', '}\n', css); css = re.sub(r'(@(?:media|supports)[^{]*\{)', r'\1\n', css)
+css = re.sub(r'\}', '}\n', css); css = re.sub(r'(@(?:media|supports|container)[^{]*\{)', r'\1\n', css)
 out = []
 for ln in css.split('\n'):
     t = ln.strip()
     if not t: continue
-    if t.startswith('@media') or t.startswith('@supports') or t == '}': out.append(t); continue
+    if t.startswith('@media') or t.startswith('@supports') or t.startswith('@container') or t == '}': out.append(t); continue
     assert not t.startswith('@'), t[:60]
     if '{' not in t: out.append(t); continue        # a continuation line inside a declaration block
     sel, rest = t.split('{', 1)

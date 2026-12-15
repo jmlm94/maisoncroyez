@@ -692,13 +692,10 @@ color-scheme:light;
 #mcr .s.tight .lede{font-size:clamp(17px,1.6vw,19px);margin-top:14px}
 #mcr .feel,#mcr .how,#mcr .smini,#mcr .faq,#mcr .fnd,#mcr .rating.wide,#mcr .pic.wide{margin-top:var(--gh)}
 @supports (grid-template-rows:subgrid){
-#mcr .row{grid-row:span 4;grid-template-rows:subgrid;grid-template-areas:"ph tx" "st st" "m1 m1" "m2 m2";row-gap:8px}
+#mcr .row{grid-row:span 3;grid-template-rows:subgrid;grid-template-areas:"ph tx" "st st" "mm mm";row-gap:8px}
 #mcr .row .ph,#mcr .row .tx{align-self:center}
-#mcr .row .more{display:contents}
-#mcr .row .more span:first-child{grid-area:m1;border-top:1px solid var(--sand);padding-top:8px}
-#mcr .row .more span:last-child{grid-area:m2}
-#mcr .row .more span{align-self:start}
-#mcr .rows>.each1{grid-row:span 4}
+#mcr .row .more{grid-area:mm;display:grid;gap:5px;align-self:start;align-content:start;border-top:1px solid var(--sand);padding-top:8px}
+#mcr .rows>.each1{grid-row:span 3}
 #mcr .fc{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
 }
 #mcr .rows>.each1{margin:0;width:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 14px;border:1.5px dashed var(--ink);border-radius:12px;background:rgba(97,105,223,.07);text-decoration:none;text-align:center;font-size:16px;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
@@ -811,6 +808,48 @@ color-scheme:light;
 #mcr .bname{font-weight:700;font-size:15px;line-height:1.3;letter-spacing:-.01em;color:var(--night);margin:0 0 7px}
 @media (max-width:860px){
 #mcr .bname{font-size:14px;margin-bottom:6px}
+}
+#mcr .cardb .cut{display:block;width:100%;height:78px;margin:0 0 8px}
+#mcr .cardb .cut img{width:100%;height:100%;object-fit:contain}
+#mcr #diffs .cardb{display:flex;flex-direction:column;text-align:center;align-items:center}
+#mcr #diffs .cardb .free{margin:3px 0 4px}
+#mcr #diffs .cardb .p{margin-top:3px;font-size:24px;line-height:1;color:var(--ink)}
+#mcr #diffs .cardb .free{color:var(--night);font-weight:600;font-size:13px;line-height:1.25}
+#mcr #diffs .cardb .sv{margin:2px 0 8px;background:var(--night);color:var(--cream);font-size:11px;padding:6px 8px}
+#mcr #once{width:100%;margin-top:8px;grid-template-columns:34px minmax(0,1fr) auto;align-items:center}
+#mcr #once>span>span{color:var(--night)}
+#mcr #once .thumb{display:block;width:34px;height:44px}
+#mcr #once .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#mcr #scent-step{scroll-margin-top:16px}
+#mcr .row .tx .ml i{font-style:normal}
+#mcr .gstrip{margin:0;background:var(--night);color:var(--cream);padding:13px 16px;font:500 15.5px/1.3 var(--f);text-align:center}
+#mcr .gstrip b{font-weight:700;letter-spacing:.01em}
+#mcr .gstrip{padding:10px 16px}
+@media (max-width:860px){
+#mcr .bb{gap:14px}
+}
+#mcr .pre .rate{margin-bottom:6px}
+#mcr .pre .bname{margin-bottom:4px}
+#mcr .pre .ugc{margin-top:12px}
+#mcr .pre .ugc-h{margin-bottom:8px}
+#mcr .pre .chk{margin-top:12px;gap:6px}
+#mcr .pre .step{margin-top:16px;padding-top:14px}
+#mcr .pre .step-h{margin-bottom:8px;gap:3px 14px}
+#mcr .pre .def{margin:-2px 0 10px}
+#mcr .pre #diffs .cardb{padding:16px 8px 10px}
+#mcr .pre #diffs .cut{height:70px;margin-bottom:5px}
+#mcr .pre #diffs .free{margin:5px 0 6px}
+#mcr .pre #diffs .cov{padding-top:6px}
+#mcr .pre #once{margin-top:6px;padding:10px 12px}
+#mcr .pre .incl3{margin-top:10px;gap:4px}
+#mcr .pre .rows{gap:6px}
+#mcr .pre .row{padding:7px;row-gap:5px}
+#mcr .pre .row .more{padding-top:6px;gap:3px}
+#mcr .bb .cta{margin-top:14px}
+#mcr .pre .row .more span:first-child{padding-top:0}
+@container (min-width:590px){
+#mcr .pre .rows .row{grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"ph tx st" "mm mm mm";grid-template-rows:auto auto}
+#mcr .pre .row .stepper{justify-content:flex-end;align-self:center}
 }
 #mcr .pre{display:contents}
 #mcr .pre{font-size:calc(17px * .92)}
@@ -1084,6 +1123,10 @@ color-scheme:light;
 @media (max-width:400px){
 #mcr .smini>.sm>div:last-child span:is(.pre *){font-size:calc(10px * .92)}
 }
+#mcr #diffs .cardb .p:is(.pre *){font-size:calc(24px * .92)}
+#mcr #diffs .cardb .free:is(.pre *){font-size:calc(13px * .92)}
+#mcr #diffs .cardb .sv:is(.pre *){font-size:calc(11px * .92)}
+#mcr .gstrip:is(.pre *){font-size:calc(15.5px * .92)}
 #mcr .stick{z-index:60}
 #mcr #step1{scroll-margin-top:96px}
 #mcr .stick .stick-go{display:flex;align-items:center;justify-content:center;text-align:center}
